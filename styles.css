@@ -57,3 +57,14 @@ footer p:last-of-type a{font-family:'Playfair Display',Georgia,serif;font-weight
 /* Match the developer credit typography to the Fabzora brand wordmark */
 footer p:last-of-type a{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-1.2px;font-size:19px}
 @media(max-width:760px){footer p:last-of-type a{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-1.2px;font-size:19px}}
+
+/* Larger product cards and clear Shop Now action */
+.product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 22px}
+.product-image{aspect-ratio:3/3.9}
+.product-meta{align-items:flex-start;margin-top:15px;font-size:15px;gap:12px}
+.product-meta strong{font-size:15px;line-height:1.45;font-weight:700}
+.product-meta>span{font-size:16px;font-weight:700;white-space:nowrap}
+.product-category{font-size:11px;margin-top:7px}
+.quick-add.shop-now{display:flex;align-items:center;justify-content:space-between;background:#20201d;color:#fff;padding:14px 16px;font-size:12px;font-weight:700;letter-spacing:1.2px}
+.quick-add.shop-now span{font-size:18px}
+@media(max-width:760px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 13px}.product-meta{font-size:13px;margin-top:12px}.product-meta strong{font-size:13px}.product-meta>span{font-size:14px}.product-category{font-size:10px}.quick-add.shop-now{padding:12px 10px;font-size:10px}}
