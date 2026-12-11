@@ -171,3 +171,22 @@ footer p:last-of-type a{font-family:Manrope,sans-serif;font-weight:800;letter-sp
  .product-page-actions .primary-button,.product-page-actions .secondary-detail{font-size:9px;padding:10px 8px;min-height:40px}
  .product-page-delivery,.product-page-message{font-size:9px}
 }
+
+
+/* Narrow the product information column evenly from both sides */
+.product-page-info{
+  width:88%;
+  max-width:520px;
+  margin-left:auto;
+  margin-right:auto;
+}
+@media(max-width:700px){
+  .product-page-info{
+    width:88%;
+    max-width:420px;
+    margin-left:auto;
+    margin-right:auto;
+    padding-left:0;
+    padding-right:0;
+  }
+}
