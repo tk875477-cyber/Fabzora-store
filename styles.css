@@ -190,3 +190,13 @@ footer p:last-of-type a{font-family:Manrope,sans-serif;font-weight:800;letter-sp
     padding-right:0;
   }
 }
+
+
+/* Product card price and Shop Now styling only — matched to Mohasagor reference */
+.product-card{border:1px solid #eee;background:#fff;padding:8px;border-radius:3px;min-width:0}
+.product-meta{display:block;margin-top:10px;min-height:43px}
+.product-meta strong{display:block;font-size:13px;line-height:1.4;font-weight:600;color:#333}
+.product-meta>span{display:block;font-size:15px;color:#111;font-weight:700;margin-top:5px}
+.product-card>.quick-add.shop-now{position:static;display:flex;width:100%;justify-content:center;align-items:center;margin:9px 0 0;padding:10px;background:#0874bd;color:#fff;font-size:12px;font-weight:700;letter-spacing:0;border:0;border-radius:2px;cursor:pointer;min-height:40px}
+.product-card>.quick-add.shop-now span{display:none}
+@media(max-width:760px){.product-card{padding:6px}.product-meta{min-height:46px;margin-top:8px}.product-meta strong{font-size:12px}.product-meta>span{font-size:14px}.product-card>.quick-add.shop-now{padding:9px 5px;font-size:11px;min-height:38px}}
