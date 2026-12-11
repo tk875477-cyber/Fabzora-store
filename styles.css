@@ -315,3 +315,11 @@ footer p:last-of-type a{font-family:Manrope,sans-serif;font-weight:800;letter-sp
 .fabzora-cart-popup-actions button:last-child{background:#222;color:#fff}
 body.cart-popup-open{overflow:hidden}
 @media(max-width:420px){.fabzora-cart-popup-card{padding:30px 17px 19px}.fabzora-cart-popup-actions{grid-template-columns:1fr}.fabzora-cart-popup-actions button{min-height:42px}}
+
+
+/* Checkout delivery area choices */
+.delivery-choice{border:0;padding:14px 0 4px;margin:8px 0 12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 22px}
+.delivery-choice legend{font-size:12px;font-weight:700;padding:0 0 10px}
+.delivery-choice label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;padding:12px 14px;font-size:12px;cursor:pointer;min-width:135px}
+.delivery-choice input{accent-color:var(--ink);width:16px;height:16px;margin:0}
+.delivery-choice label:has(input:checked){border-color:var(--ink);background:var(--cream);font-weight:700}
