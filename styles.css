@@ -323,3 +323,10 @@ body.cart-popup-open{overflow:hidden}
 .delivery-choice label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;padding:12px 14px;font-size:12px;cursor:pointer;min-width:135px}
 .delivery-choice input{accent-color:var(--ink);width:16px;height:16px;margin:0}
 .delivery-choice label:has(input:checked){border-color:var(--ink);background:var(--cream);font-weight:700}
+
+
+/* Checkout item remove action */
+.checkout-item{align-items:start}
+.checkout-item-info{min-width:0}
+.checkout-remove{display:inline-block;margin-top:5px;padding:0;border:0;background:none;color:#a34e3b;text-decoration:underline;font-size:10px;cursor:pointer}
+.checkout-remove:hover{color:#722f22}
