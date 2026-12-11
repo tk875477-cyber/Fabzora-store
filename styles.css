@@ -203,3 +203,7 @@ footer p:last-of-type a{font-family:Manrope,sans-serif;font-weight:800;letter-sp
 
 /* Ensure the reference Shop Now spacing wins over the previous auto-push rule */
 .product-card>.quick-add.shop-now{margin-top:9px!important;justify-content:center!important}
+
+/* Compact premium cover photo below the header */
+.fabzora-cover{width:100%;height:190px;background-image:url("https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1600&q=85");background-position:center 35%;background-size:cover;background-repeat:no-repeat}
+@media(max-width:760px){.fabzora-cover{height:118px;background-position:center 32%}}
