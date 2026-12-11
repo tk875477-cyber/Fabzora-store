@@ -25,3 +25,12 @@
  .product-thumbnails button{width:34px;height:40px}
 }
 @media(min-width:761px) and (max-width:1050px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.product-image{max-height:340px}}
+
+
+/* Keep contact and developer links visible in the mobile footer */
+@media(max-width:760px){
+  footer{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;padding:28px 5%}
+  footer p{display:block;margin:0;font-size:11px;letter-spacing:.2px;color:var(--muted)}
+  footer p a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+  footer small{font-size:9px}
+}
