@@ -42,3 +42,4 @@
  .premium-story{grid-template-columns:1fr}
  .premium-story-image{min-height:250px;grid-row:1}
 }
+.order-tracking{background:#eeece5;padding:28px;margin:45px 0}.order-tracking h2{font:700 24px Manrope;margin:0 0 8px}.order-tracking p{font-size:11px;color:#77766f}.order-track-form{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;margin-top:16px}.order-track-form input{min-width:0;padding:12px;border:1px solid #dedbd2;background:white;font-size:12px}.order-track-result{display:flex;flex-direction:column;gap:6px;font-size:12px;margin-top:14px}.order-track-result span{color:#77766f;font-size:11px}@media(max-width:650px){.order-tracking{padding:22px 16px;margin:32px 0}.order-track-form{grid-template-columns:1fr}.order-track-form button{width:100%}}
