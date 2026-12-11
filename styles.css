@@ -215,3 +215,7 @@ footer p:last-of-type a{font-family:Manrope,sans-serif;font-weight:800;letter-sp
 /* Fabzora cover: authentic Bangladeshi traditional fashion, two men and one woman; keep full outfits visible */
 .fabzora-cover{height:220px;background-color:#2b2926;background-image:url("https://mcprod.aarong.com/media/collateral/aarong/department_thumbnail/200-8-D-aarong-wedding-dept-thumb-19-07-2025.png"),url("https://mcprod.aarong.com/media/collateral/aarong/department_thumbnail/200-8-D-aarong-wedding-dept-thumb-19-07-2025.png");background-position:center,center;background-size:auto 100%,cover;background-repeat:no-repeat}
 @media(max-width:760px){.fabzora-cover{height:150px;background-position:center,center;background-size:auto 100%,cover}}
+
+/* Fabzora cover update: exactly two male and two female models in Bangladeshi festive wear */
+.fabzora-cover{height:220px;background-color:#f4eee7;background-image:url("https://i.pinimg.com/736x/29/fe/e1/29fee19d89fe73457ca48cf7b06a115c.jpg");background-position:center center;background-size:cover;background-repeat:no-repeat}
+@media(max-width:760px){.fabzora-cover{height:150px;background-position:center center;background-size:cover}}
