@@ -256,3 +256,46 @@ footer p:last-of-type a{font-family:Manrope,sans-serif;font-weight:800;letter-sp
 .product-page-thumbs{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;width:100%;}
 .product-page-thumbs button{flex:0 0 56px;}
 @media(max-width:700px){.product-page-main{margin-left:auto;margin-right:auto;}.product-page-thumbs{justify-content:center;gap:8px;}}
+
+/* Mohasagor-inspired product details page layout only */
+.product-page-wrap{max-width:1240px;margin:0 auto;padding:28px 22px 60px}
+.product-page-wrap>.text-link{display:inline-block;margin-bottom:8px}
+.product-page-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:38px;align-items:start;margin-top:12px}
+.product-page-gallery{min-width:0}
+.product-page-image-frame{background:#f3f1ec;display:flex;justify-content:center;align-items:center;min-height:420px}
+.product-page-main{display:block;width:100%;max-height:680px;aspect-ratio:4/5;object-fit:contain;object-position:center;background:#f3f1ec}
+.product-page-thumbs{display:flex;justify-content:flex-start;gap:9px;overflow-x:auto;margin-top:12px;padding-bottom:3px}
+.product-page-thumbs button{width:65px;height:76px;padding:0;border:1px solid var(--line);background:#fff;flex:0 0 65px;cursor:pointer}
+.product-page-thumbs button.selected{border:2px solid var(--ink)}
+.product-page-thumbs img{width:100%;height:100%;object-fit:contain}
+.product-page-info{padding:8px 0}
+.product-page-stock{font-size:11px;color:#39734b;margin:0 0 12px}
+.product-page-stock span{padding:0 5px;color:#aaa}
+.product-page-info h1{font:600 clamp(26px,3vw,36px)/1.2 Manrope,sans-serif;letter-spacing:-.8px;margin:0 0 15px}
+.product-page-price-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:25px}
+.product-page-price{font-size:23px;font-weight:700}
+.product-page-price-row del{font-size:14px;color:var(--muted)}
+.product-page-discount{font-size:11px;font-weight:700;color:#fff;background:#b44b3e;padding:5px 8px}
+.product-page-options{border:0;border-top:1px solid var(--line);padding:18px 0 0;margin:0 0 20px}
+.product-page-options legend{font-size:13px;font-weight:700;padding:0 0 12px}
+.product-page-size-list{display:flex;gap:9px;flex-wrap:wrap}
+.product-page-size-list label{cursor:pointer}
+.product-page-size-list input{position:absolute;opacity:0;pointer-events:none}
+.product-page-size-list span{display:grid;place-items:center;min-width:43px;height:40px;padding:0 10px;border:1px solid var(--line);background:#fff;font-size:12px}
+.product-page-size-list input:checked+span{border:1.5px solid var(--ink);background:var(--cream);font-weight:700}
+.product-page-color{display:block;font-size:12px;font-weight:700;margin:0 0 18px}
+.product-page-color select{display:block;width:100%;margin-top:8px;padding:12px;border:1px solid var(--line);background:#fff}
+.product-page-quantity{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:16px 0;font-size:12px;font-weight:700}
+.product-page-quantity>div{display:flex;align-items:center;border:1px solid var(--line);height:38px}
+.product-page-quantity button{width:38px;height:36px;border:0;background:#fff;font-size:19px;cursor:pointer}
+.product-page-quantity output{min-width:35px;text-align:center;font-size:12px}
+.product-page-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:5px 0 12px}
+.product-page-actions .primary-button{width:100%;min-width:0;min-height:48px;justify-content:center;background:var(--ink);padding:13px}
+.product-page-actions .secondary-detail{min-height:48px;background:#fff}
+.product-page-message{font-size:12px;color:#39734b;min-height:16px}
+.product-page-promises{list-style:none;margin:18px 0;padding:15px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:10px}
+.product-page-promises li{font-size:12px;color:#555}
+.product-page-promises li:before{content:"✓";color:#39734b;font-weight:700;margin-right:10px}
+.product-page-description-title{font:700 15px Manrope;margin:20px 0 8px}
+.product-page-description{font-size:12px;line-height:1.8;color:#666;white-space:pre-wrap;margin:0}
+@media(max-width:700px){.product-page-wrap{padding:18px 5% 40px}.product-page-content{grid-template-columns:1fr;gap:18px;margin-top:10px}.product-page-image-frame{min-height:0}.product-page-main{max-height:420px;aspect-ratio:1/1;object-fit:contain}.product-page-thumbs{justify-content:center;gap:8px}.product-page-thumbs button{width:55px;height:64px;flex-basis:55px}.product-page-info{padding:2px 0}.product-page-info h1{font-size:25px;margin-bottom:10px}.product-page-price-row{margin-bottom:18px}.product-page-price{font-size:21px}.product-page-options{padding-top:14px}.product-page-actions{grid-template-columns:1fr 1fr;gap:8px}.product-page-actions .primary-button,.product-page-actions .secondary-detail{font-size:11px;padding:12px 6px;min-height:46px}.product-page-promises{margin:14px 0;padding:12px 0}}
