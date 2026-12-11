@@ -219,3 +219,20 @@ footer p:last-of-type a{font-family:Manrope,sans-serif;font-weight:800;letter-sp
 /* Fabzora cover update: exactly two male and two female models in Bangladeshi festive wear */
 .fabzora-cover{height:220px;background-color:#f4eee7;background-image:url("https://i.pinimg.com/736x/29/fe/e1/29fee19d89fe73457ca48cf7b06a115c.jpg");background-position:center center;background-size:cover;background-repeat:no-repeat}
 @media(max-width:760px){.fabzora-cover{height:150px;background-position:center center;background-size:cover}}
+
+
+/* Fabzora cover: four Bangladeshi models, each in a distinct clothing category.
+   Use contain so the complete original photograph remains visible without cropping. */
+.fabzora-cover{
+  width:100%;
+  height: min(100vw, 420px);
+  min-height: 260px;
+  background-color:#eee9e1;
+  background-image:url("https://media.prothomalo.com/prothomalo-bangla%2F2026-03-30%2Fq34gcgrz%2FDSC8263.PNG?auto=format%2Ccompress&fmt=webp&w=1200");
+  background-position:center center;
+  background-size:contain;
+  background-repeat:no-repeat;
+}
+@media(min-width:761px){
+  .fabzora-cover{height:min(48vw,520px);min-height:300px}
+}
