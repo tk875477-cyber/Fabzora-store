@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css?v=20261212-2">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="./supabase-config.js" defer></script><script src="./checkout.js?v=20261212-5" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="./supabase-config.js" defer></script><script src="./checkout.js?v=20261212-6" defer></script>
 </head>
 <body class="fabzora-checkout">
 <div class="announcement">SECURE CHECKOUT · THANK YOU FOR SHOPPING WITH FABZORA</div>
@@ -24,8 +24,7 @@
 </div></section>
 <section class="checkout-section"><div class="checkout-section-title"><span>02</span><div><h2>Delivery address</h2><p>Where should we deliver your order?</p></div></div>
 <div class="checkout-grid">
-<label class="checkout-field">Division<select name="division" id="division" required><option value="">Select division</option></select></label>
-<label class="checkout-field">District<select name="district" id="district" required disabled><option value="">Select district</option></select></label>
+<label class="checkout-field full">District<select name="district" id="district" required disabled><option value="">Select district</option></select></label>
 <label class="checkout-field full">Upazila / Thana<select name="upazila" id="upazila" required disabled><option value="">Select upazila</option></select></label>
 <label class="checkout-field full">Full delivery address<textarea name="address" required placeholder="House, road, area, village / market, nearby landmark"></textarea></label>
 </div></section>
