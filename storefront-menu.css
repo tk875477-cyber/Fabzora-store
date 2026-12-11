@@ -28,3 +28,20 @@
  .product-card>.quick-add.shop-now{padding:11px 10px;font-size:10px}
  .product-image .product-category{left:7px;bottom:7px;padding:5px 7px;font-size:8px}
 }
+
+/* Header name search sits between the menu and Fabzora wordmark */
+.site-header{gap:12px}
+.site-header .search-toggle{order:1;flex:0 0 auto;font-size:25px;width:32px;height:36px;padding:0}
+.site-header .menu-toggle{order:0}
+.site-header .header-name-search{order:2;width:0;min-width:0;max-width:0;opacity:0;padding:0;border:0;background:transparent;outline:none;transition:all .2s;font-size:11px}
+.site-header .header-name-search.is-open{width:clamp(90px,22vw,190px);max-width:190px;opacity:1;padding:9px 10px;border:1px solid var(--line);background:#fff}
+.site-header>.brand{order:3;margin-right:auto!important;white-space:nowrap}
+.site-header>.header-actions{order:4;margin-left:auto;gap:12px}
+.site-header .header-actions .search-toggle{display:none}
+@media(max-width:760px){
+ .site-header{gap:7px}
+ .site-header .search-toggle{width:28px;font-size:23px}
+ .site-header .header-name-search.is-open{width:clamp(75px,25vw,125px);font-size:10px;padding:8px 6px}
+ .site-header>.brand{font-size:25px}
+ .site-header>.header-actions{gap:8px}
+}
