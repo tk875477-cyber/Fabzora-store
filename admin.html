@@ -22,7 +22,7 @@
 <div class="two"><label>Category<select name="category"><option>Men</option><option>Women</option><option>Accessories</option></select></label><label>Price (৳)<input name="price" type="number" min="1" required placeholder="890"></label></div>
 <label>Old price (৳), optional<input name="sale_price" type="number" min="0" placeholder="Optional"></label>
 <label>Description / badge<input name="description" placeholder="New arrival / Product details"></label>
-<label>Product photo<input name="photo" id="product-photo" type="file" accept="image/*"></label><p class="upload-hint">Choose a photo from your phone gallery. JPG, PNG or WebP recommended.</p><label>Or paste image URL<input name="image" type="url" placeholder="https://..."></label><img id="photo-preview" class="photo-preview" alt="Selected product preview" hidden>
+<label>Product photos (up to 5)<input name="photos" id="product-photos" type="file" accept="image/*" multiple></label><p class="upload-hint">Select up to 5 photos from your phone Gallery at once. Selecting new photos while editing replaces the existing gallery.</p><label>Or paste main image URL<input name="image" type="url" placeholder="https://..."></label><div id="photo-preview" class="photo-preview-grid"></div>
 <div class="form-actions"><button type="button" id="cancel-edit" class="secondary">Cancel</button><button class="primary" type="submit">Save product</button></div><p id="form-message" role="status"></p></form>
 <div id="products-list" class="products-list"><p class="empty">Loading products…</p></div></section>
 <section class="panel"><h2>Customer orders</h2><div id="orders-list"><p class="empty">Loading orders…</p></div></section>
