@@ -12,22 +12,18 @@
 <header class="top"><a class="brand" href="./">fabzora<span>.</span></a><span>STORE MANAGER</span><a href="./">View store ↗</a></header>
 <main class="wrap">
 <section class="welcome"><p class="eyebrow">FABZORA CONTROL CENTER</p><h1>Manage your store.</h1><p>Products, inventory and orders — all in one place.</p></section>
-<section class="stats"><article><span>Total products</span><strong id="product-count">0</strong></article><article><span>In stock</span><strong id="stock-count">0</strong></article><article><span>Orders</span><strong id="order-count">—</strong></article></section>
-<section class="panel">
-<div class="panel-head"><div><p class="eyebrow">YOUR CATALOGUE</p><h2>Products</h2></div><button id="add-toggle" class="primary">＋ Add product</button></div>
-<form id="product-form" class="product-form" hidden>
-<input type="hidden" name="id">
+<section id="admin-login" class="panel login-panel" hidden><h2>Admin sign in</h2><p>Sign in with your Supabase admin account.</p><form id="admin-login-form"><label>Email address<input name="email" type="email" required autocomplete="username" placeholder="Admin email"></label><label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="Password"></label><button class="primary" type="submit">Sign in</button><p id="login-message" role="status"></p></form></section>
+<div id="admin-content" hidden>
+<div class="admin-toolbar"><span>Signed in as administrator</span><button id="admin-logout" class="secondary">Sign out</button></div>
+<section class="stats"><article><span>Total products</span><strong id="product-count">0</strong></article><article><span>Stock tracking</span><strong id="stock-count">—</strong></article><article><span>Orders</span><strong id="order-count">0</strong></article></section>
+<section class="panel"><div class="panel-head"><div><p class="eyebrow">YOUR CATALOGUE</p><h2>Products</h2></div><button id="add-toggle" class="primary">＋ Add product</button></div>
+<form id="product-form" class="product-form" hidden><input type="hidden" name="id">
 <label>Product name<input name="name" required placeholder="e.g. Classic Cotton Tee"></label>
 <div class="two"><label>Category<select name="category"><option>Men</option><option>Women</option><option>Accessories</option></select></label><label>Price (৳)<input name="price" type="number" min="1" required placeholder="890"></label></div>
-<div class="two"><label>Sale price (৳)<input name="sale_price" type="number" min="0" placeholder="Optional"></label><label>Stock quantity<input name="stock" type="number" min="0" required value="10"></label></div>
+<label>Old price (৳), optional<input name="sale_price" type="number" min="0" placeholder="Optional"></label>
+<label>Description / badge<input name="description" placeholder="New arrival / Product details"></label>
 <label>Image URL<input name="image" type="url" required placeholder="https://..."></label>
-<label>Badge (optional)<input name="tag" placeholder="NEW / BESTSELLER"></label>
-<div class="form-actions"><button type="button" id="cancel-edit" class="secondary">Cancel</button><button class="primary" type="submit">Save product</button></div>
-<p id="form-message" role="status"></p>
-</form>
-<div id="products-list" class="products-list"><p class="empty">Loading products…</p></div>
-</section>
-<section class="panel note"><h2>Orders</h2><p>Order management will appear here after the store database and checkout are connected.</p></section>
-</main>
-<footer>FABZORA · YOUR STYLE. YOUR STORY.</footer>
-</body></html>
+<div class="form-actions"><button type="button" id="cancel-edit" class="secondary">Cancel</button><button class="primary" type="submit">Save product</button></div><p id="form-message" role="status"></p></form>
+<div id="products-list" class="products-list"><p class="empty">Loading products…</p></div></section>
+<section class="panel"><h2>Customer orders</h2><div id="orders-list"><p class="empty">Loading orders…</p></div></section>
+</div></main><footer>FABZORA · YOUR STYLE. YOUR STORY.</footer></body></html>
