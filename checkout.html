@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5f0"><title>Checkout | Fabzora</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="./styles.css?v=20261212-1">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="./supabase-config.js" defer></script><script src="./checkout.js?v=20261212-3" defer></script></head>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="./supabase-config.js" defer></script><script src="./checkout.js?v=20261212-4" defer></script></head>
 <body><div class="announcement">THANK YOU FOR SHOPPING WITH FABZORA</div><header class="site-header"><a class="brand" href="./index.html">fabzora<span>.</span></a><nav class="desktop-nav"><a href="./index.html#popular-categories">Categories</a><a href="./index.html#shop">New Arrivals</a><a href="./index.html#order-tracking">Track Order</a></nav><a class="cart-button" href="./index.html#shop">Continue Shopping</a></header>
 <main class="checkout-page"><a class="checkout-back" href="./index.html">← Back to store</a><div class="checkout-layout"><section class="checkout-panel"><h1>Checkout</h1><p class="checkout-subtitle">Enter your delivery details to place your order.</p>
 <form id="checkout-form"><div class="checkout-grid">
@@ -11,7 +11,7 @@
 <label class="checkout-field">District<select name="district" id="district" required disabled><option value="">Select district</option></select></label>
 <label class="checkout-field full">Upazila / Thana<select name="upazila" id="upazila" required disabled><option value="">Select upazila</option></select></label>
 <label class="checkout-field full">Full delivery address<textarea name="address" required placeholder="House, road, area, village / market, landmark"></textarea></label>
-<fieldset class="delivery-choice full"><legend>Delivery Area</legend><label><input type="radio" name="delivery_area" value="inside" required> Dhaka Inside — ৳70</label><label><input type="radio" name="delivery_area" value="outside" required> Outside — ৳120</label></fieldset>
+
 </div><div class="checkout-cod"><strong>Payment method</strong><br>Cash on Delivery (COD) — Pay when your order arrives.</div>
 <div class="checkout-payable" style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 12px;padding:14px 16px;border:1px solid #d8d2c8;border-radius:10px;font-size:17px;font-weight:700;">Amount to Pay <strong id="checkout-payable" style="font-size:20px;">৳0</strong></div><button class="primary-button checkout-submit" id="place-order" type="submit">Place Order <span>→</span></button><p id="checkout-error" class="checkout-error" role="status"></p></form></section>
 <aside class="order-summary"><h2>Order Summary</h2><div id="checkout-items"><p class="checkout-subtitle">Loading your bag…</p></div><div class="checkout-totals"><span>Products Price</span><strong id="checkout-subtotal">৳0</strong></div><div class="checkout-totals"><span>Delivery Charge</span><strong id="checkout-delivery">Select district</strong></div><div class="checkout-totals checkout-total"><span>Total</span><strong id="checkout-total">৳0</strong></div></aside></div></main>
