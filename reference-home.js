@@ -4,15 +4,19 @@
   const categoryGrid=document.getElementById("category-card-grid");
   if(!grid||!categoryGrid)return;
   let lastSignature="";
+  let allCategoryEntries=null;
   const paint=()=>{
     const cards=[...grid.querySelectorAll(".product-card")];
-    const byCategory=new Map();
-    cards.forEach(card=>{
-      const name=card.querySelector(".product-category")?.textContent?.trim();
-      const img=card.querySelector(".product-image img")?.getAttribute("src");
-      if(name&&!byCategory.has(name))byCategory.set(name,img||"https://placehold.co/600x800?text=Fabzora");
-    });
-    const entries=[...byCategory.entries()];
+    if(allCategoryEntries===null&&cards.length){
+      const byCategory=new Map();
+      cards.forEach(card=>{
+        const name=card.querySelector(".product-category")?.textContent?.trim();
+        const img=card.querySelector(".product-image img")?.getAttribute("src");
+        if(name&&!byCategory.has(name))byCategory.set(name,img||"https://placehold.co/600x800?text=Fabzora");
+      });
+      allCategoryEntries=[...byCategory.entries()];
+    }
+    const entries=allCategoryEntries||[];
     const signature=entries.map(([name,img])=>name+"|"+img).join(";");
     if(signature===lastSignature)return;
     lastSignature=signature;
