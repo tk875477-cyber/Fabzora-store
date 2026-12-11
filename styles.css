@@ -6,3 +6,22 @@
 .product-page-wrap{padding-top:22px;padding-bottom:55px}.product-page-content{gap:32px;margin-top:18px}.product-page-main{max-height:490px;aspect-ratio:4/4.6}.product-page-info{padding:8px 0}.product-page-info h1{font-size:clamp(25px,3vw,34px);margin-bottom:8px}.product-page-price{font-size:19px}.product-page-category{padding-bottom:12px}.product-page-info h2{margin:17px 0 6px}.product-page-description{font-size:12px;line-height:1.65}.product-page-thumbs{margin-top:8px;gap:7px}.product-page-thumbs button{width:56px;height:65px}.product-page-actions{gap:8px;margin-top:18px}.product-page-actions .primary-button,.secondary-detail{padding:13px 16px;min-height:44px}@media(max-width:700px){.product-page-wrap{padding:18px 5% 36px}.product-page-content{gap:5px;margin-top:14px}.product-page-main{max-height:330px;aspect-ratio:1/1;object-fit:contain;background:#eeeae2}.product-page-thumbs button{width:48px;height:56px}.product-page-info{padding:8px 0}.product-page-info h1{font-size:24px}.product-page-info h2{margin:13px 0 5px}.product-page-description{font-size:11px;line-height:1.6}.product-page-actions{grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.product-page-actions .primary-button,.secondary-detail{min-width:0;padding:12px 10px;font-size:10px;justify-content:center}.product-page-delivery{margin-top:12px}}
 /* Separate compact checkout */
 .checkout-page{max-width:920px;margin:0 auto;padding:26px 18px 55px}.checkout-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:24px;align-items:start}.checkout-panel,.order-summary{background:#fff;border:1px solid var(--line);padding:22px}.checkout-panel h1{font:700 25px Manrope;margin:0 0 6px}.checkout-subtitle{font-size:11px;color:var(--muted);margin:0 0 20px}.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checkout-field{display:block;font-size:11px;font-weight:600}.checkout-field.full{grid-column:1/-1}.checkout-field input,.checkout-field select,.checkout-field textarea{display:block;width:100%;margin-top:6px;border:1px solid var(--line);background:#fff;padding:12px;font-size:12px;border-radius:2px;min-height:43px}.checkout-field textarea{min-height:78px;resize:vertical}.checkout-field select:disabled{background:#f2f0eb;color:#999}.checkout-submit{width:100%;margin-top:16px}.order-summary h2{font:700 17px Manrope;margin:0 0 15px}.checkout-item{display:grid;grid-template-columns:54px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:11px}.checkout-item img{width:54px;height:64px;object-fit:cover}.checkout-item p{margin:5px 0;color:var(--muted);font-size:10px}.checkout-totals{display:flex;justify-content:space-between;font-size:12px;margin-top:16px}.checkout-total{font-weight:700;font-size:15px}.checkout-cod{background:#f3f1eb;padding:12px;font-size:11px;margin-top:16px}.checkout-error{font-size:11px;color:#a33;margin-top:10px}.checkout-back{display:inline-block;margin-bottom:15px;font-size:11px;text-decoration:underline}@media(max-width:700px){.checkout-page{padding:18px 12px 35px}.checkout-layout{grid-template-columns:1fr;gap:14px}.checkout-panel,.order-summary{padding:16px}.checkout-panel h1{font-size:22px}.checkout-grid{grid-template-columns:1fr 1fr;gap:10px}.checkout-field.full{grid-column:1/-1}.order-summary{order:-1}}
+
+
+/* Homepage product cards: balanced image size and spacing */
+.product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 16px}
+.product-image{aspect-ratio:4/5;max-height:390px}
+.product-image img{width:100%;height:100%;object-fit:cover;object-position:center}
+.product-thumbnails{display:flex;gap:6px;margin-top:7px;overflow-x:auto}
+.product-thumbnails button{width:42px;height:50px;flex:0 0 auto;padding:0;border:1px solid var(--line);background:none}
+.product-thumbnails img{width:100%;height:100%;object-fit:cover}
+.product-meta{font-size:10px;margin-top:9px}
+@media(max-width:760px){
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}
+ .product-image{aspect-ratio:1/1;max-height:240px}
+ .product-meta{font-size:10px;gap:5px;flex-wrap:wrap}
+ .quick-add{bottom:7px;left:7px;right:7px;padding:9px;font-size:9px}
+ .product-tag{top:7px;left:7px;padding:5px 6px;font-size:7px}
+ .product-thumbnails button{width:34px;height:40px}
+}
+@media(min-width:761px) and (max-width:1050px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.product-image{max-height:340px}}
