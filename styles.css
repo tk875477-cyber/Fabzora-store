@@ -236,3 +236,17 @@ footer p:last-of-type a{font-family:Manrope,sans-serif;font-weight:800;letter-sp
 @media(min-width:761px){
   .fabzora-cover{height:min(48vw,520px);min-height:300px}
 }
+
+
+/* Premium Bangladeshi festive collection cover: two men and two women; preserve the entire photo */
+.fabzora-cover{
+  width:100%;
+  height:min(100vw,420px);
+  min-height:260px;
+  background-color:#eee9e1;
+  background-image:url("https://i.pinimg.com/736x/f8/e6/73/f8e673578c40e66f8f5865860d0db6b4.jpg");
+  background-position:center;
+  background-size:contain;
+  background-repeat:no-repeat;
+}
+@media(min-width:761px){.fabzora-cover{height:min(48vw,520px);min-height:300px}}
