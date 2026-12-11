@@ -250,3 +250,9 @@ footer p:last-of-type a{font-family:Manrope,sans-serif;font-weight:800;letter-sp
   background-repeat:no-repeat;
 }
 @media(min-width:761px){.fabzora-cover{height:min(48vw,520px);min-height:300px}}
+
+/* Center the product photo and every thumbnail option on Product page */
+.product-page-main{display:block;margin-left:auto;margin-right:auto;object-position:center center;}
+.product-page-thumbs{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;width:100%;}
+.product-page-thumbs button{flex:0 0 56px;}
+@media(max-width:700px){.product-page-main{margin-left:auto;margin-right:auto;}.product-page-thumbs{justify-content:center;gap:8px;}}
