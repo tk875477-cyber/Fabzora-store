@@ -207,3 +207,7 @@ footer p:last-of-type a{font-family:Manrope,sans-serif;font-weight:800;letter-sp
 /* Compact premium cover photo below the header */
 .fabzora-cover{width:100%;height:190px;background-image:url("https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1600&q=85");background-position:center 35%;background-size:cover;background-repeat:no-repeat}
 @media(max-width:760px){.fabzora-cover{height:118px;background-position:center 32%}}
+
+/* Updated cover: three real fashion models, full-length wide campaign photo */
+.fabzora-cover{height:220px;background-image:url("https://manufacture-perrin.com/cdn/shop/files/IMG_4208_3200x1200_acf0d06a-3a1e-458f-9fb5-7b811024fd79.jpg?v=1726500872");background-position:center center;background-size:cover;background-repeat:no-repeat}
+@media(max-width:760px){.fabzora-cover{height:150px;background-position:center center;background-size:cover}}
