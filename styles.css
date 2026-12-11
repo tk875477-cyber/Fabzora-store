@@ -68,3 +68,6 @@ footer p:last-of-type a{font-family:Manrope,sans-serif;font-weight:800;letter-sp
 .quick-add.shop-now{display:flex;align-items:center;justify-content:space-between;background:#20201d;color:#fff;padding:14px 16px;font-size:12px;font-weight:700;letter-spacing:1.2px}
 .quick-add.shop-now span{font-size:18px}
 @media(max-width:760px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 13px}.product-meta{font-size:13px;margin-top:12px}.product-meta strong{font-size:13px}.product-meta>span{font-size:14px}.product-category{font-size:10px}.quick-add.shop-now{padding:12px 10px;font-size:10px}}
+
+/* Product page has one primary action: keep Shop Now full width on phones. */
+@media(max-width:700px){.product-page-actions{grid-template-columns:1fr}.product-page-actions .primary-button{width:100%;min-height:48px}}
