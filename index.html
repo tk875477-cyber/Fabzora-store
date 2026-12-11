@@ -1,55 +1,13 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f5f0">
-  <meta name="description" content="Shop Fabzora products.">
-  <title>Products | Fabzora</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="./supabase-config.js" defer></script>
-  <script src="./app.js" defer></script>
-</head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="./" aria-label="Fabzora home">fabzora<span>.</span></a>
-    <div class="header-actions">
-      <button class="icon-button search-toggle" aria-label="Search">⌕</button>
-      <button class="cart-button" id="cart-open" aria-label="Open cart"><svg class="cart-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="cart-label">Cart</span><span id="cart-count">0</span></button>
-    </div>
-  </header>
-  <main class="section-wrap" style="padding-top:28px;min-height:75vh">
-    <section class="collection" id="shop">
-      <div class="section-heading"><div><p class="eyebrow">FABZORA STORE</p><h2>Products</h2></div></div>
-      <div class="filter-row">
-        <div class="filters" id="filters"><button class="filter active" data-filter="All">All</button></div>
-        <label class="sort-label">SORT BY <select id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
-      </div>
-      <div class="product-grid" id="product-grid" aria-live="polite"></div>
-    </section>
-  </main>
-  <footer><a class="brand" href="./">fabzora<span>.</span></a><p>Contact: <a href="tel:09611332822">09611332822</a></p><p>Website developed by <a href="https://www.facebook.com/share/1CXVMSJ7ay/" target="_blank" rel="noopener noreferrer">Tahir Khan</a></p><small>© 2026 Fabzora. All rights reserved.</small></footer>
-  <div class="drawer-backdrop" id="drawer-backdrop"></div>
-  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
-    <div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your cart <span id="drawer-count">(0)</span></h2></div><button id="cart-close" class="close-button" aria-label="Close cart">×</button></div>
-    <div id="cart-items" class="cart-items"><p class="empty-cart">Your cart is empty.</p></div>
-    <div class="drawer-bottom"><div class="subtotal"><span>Subtotal</span><strong id="subtotal">৳0</strong></div><button id="checkout-button" class="primary-button checkout-button">Continue to checkout <span>→</span></button><p class="drawer-hint">Cash on Delivery (COD)</p></div>
-  </aside>
-  <dialog id="product-dialog" class="product-dialog"><button type="button" id="product-close" class="close-button detail-close" aria-label="Close product details">×</button><div id="product-detail-content" class="product-detail-content"></div></dialog>
-  <dialog id="checkout-dialog" class="checkout-dialog">
-    <form id="checkout-form">
-      <div class="drawer-head"><div><p class="eyebrow">ALMOST YOURS</p><h2>Delivery details</h2></div><button type="button" id="checkout-close" class="close-button">×</button></div>
-      <label>Full name<input name="name" required autocomplete="name" placeholder="Your name"></label>
-      <label>Phone number<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></label>
-      <label>Delivery address<textarea name="address" required rows="3" placeholder="House, road, area, city"></textarea></label>
-      <div class="payment-note"><strong>Payment method</strong><span>Cash on Delivery (COD)</span></div>
-      <button class="primary-button checkout-button" type="submit">Place order <span>→</span></button>
-      <p class="drawer-hint">Payment is Cash on Delivery (COD).</p><p id="checkout-message" class="checkout-message" role="status"></p>
-    </form>
-  </dialog>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fff"><meta name="description" content="Shop Fabzora fashion and everyday essentials online."><title>Fabzora | Online Shopping</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./premium.css"><link rel="stylesheet" href="./reference-home.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="./supabase-config.js" defer></script><script src="./app.js" defer></script><script src="./premium.js" defer></script><script src="./reference-home.js" defer></script><script src="./tracking.js" defer></script></head><body>
+<div class="reference-topbar"><div><a href="#order-tracking">Order Tracking</a><a href="tel:09611332822">Help &amp; Support</a></div><span>WELCOME TO FABZORA — EVERYDAY FASHION, MADE EASY</span></div>
+<header class="site-header reference-header"><a class="brand" href="./" aria-label="Fabzora home">fabzora<span>.</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="#popular-categories">Categories</a><a href="#new-arrivals">New Arrivals</a><a href="#top-selling">Top Selling</a></nav><div class="header-actions"><button class="icon-button search-toggle" aria-label="Search products">⌕</button><button class="cart-button" id="cart-open">Cart <span id="cart-count">0</span></button></div></header>
+<nav class="reference-category-nav" aria-label="Shop categories"><a href="#popular-categories">All Categories</a><a href="#new-arrivals">New Arrivals</a><a href="#top-selling">Top Selling Products</a><a href="#order-tracking">Track Order</a></nav>
+<main class="reference-main"><section class="reference-search"><h1>Search Products</h1><p>Find your favourite products at Fabzora</p></section>
+<section class="reference-section popular-section" id="popular-categories"><div class="reference-heading"><h2>Browse Popular Categories</h2><a href="#new-arrivals">View all products</a></div><div class="category-card-grid" id="category-card-grid"><p class="category-loading">Loading categories…</p></div></section>
+<section class="reference-section" id="new-arrivals"><div class="reference-heading"><h2>New Arrival Products</h2><a href="#product-grid">Shop all</a></div><div class="filter-row"><div class="filters" id="filters"><button class="filter active" data-filter="All">All</button></div><label class="sort-label">SORT BY <select id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label></div><div class="product-grid" id="product-grid" aria-live="polite"></div></section>
+<section class="reference-section" id="top-selling"><div class="reference-heading"><h2>Top Selling Products</h2><a href="#new-arrivals">View all</a></div><div class="product-grid reference-top-selling-grid" id="top-selling-grid"><p class="category-loading">Popular picks from Fabzora.</p></div></section>
+<section class="reference-section reference-services" id="order-tracking"><div class="reference-heading"><h2>Order Tracking</h2></div><p>Enter the order number and phone number used at checkout.</p><form id="order-track-form" class="order-track-form"><input name="order_no" required placeholder="Order number"><input name="phone" required inputmode="tel" placeholder="Phone number"><button class="primary-button" type="submit">Track order</button></form><div id="order-track-result" class="order-track-result" role="status" aria-live="polite"></div></section></main>
+<footer class="reference-footer"><div class="footer-main"><div><a class="brand" href="./">fabzora<span>.</span></a><p>Discover everyday fashion and essentials at Fabzora.</p></div><div><h3>Contact Us</h3><p>Hotline Support: <a href="tel:09611332822">09611332822</a></p><p>Help &amp; Support</p></div><div><h3>Quick Links</h3><p><a href="#order-tracking">Order Tracking</a></p><p><a href="#popular-categories">Categories</a></p></div></div><div class="footer-bottom"><span>© 2026 Fabzora. All rights reserved.</span><span>Website developed by <a href="https://www.facebook.com/share/1CXVMSJ7ay/" target="_blank" rel="noopener noreferrer">Tahir Khan</a></span></div></footer>
+<div class="drawer-backdrop" id="drawer-backdrop"></div><aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart" aria-hidden="true"><div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your cart <span id="drawer-count">(0)</span></h2></div><button id="cart-close" class="close-button" aria-label="Close cart">×</button></div><div id="cart-items" class="cart-items"><p class="empty-cart">Your cart is empty.</p></div><div class="drawer-bottom"><div class="subtotal"><span>Subtotal</span><strong id="subtotal">৳0</strong></div><button id="checkout-button" class="primary-button checkout-button">Continue to checkout</button><p class="drawer-hint">Cash on Delivery (COD)</p></div></aside>
+<dialog id="product-dialog" class="product-dialog"><button type="button" id="product-close" class="close-button detail-close" aria-label="Close product details">×</button><div id="product-detail-content" class="product-detail-content"></div></dialog>
+<dialog id="checkout-dialog" class="checkout-dialog"><form id="checkout-form"><div class="drawer-head"><div><p class="eyebrow">ALMOST YOURS</p><h2>Delivery details</h2></div><button type="button" id="checkout-close" class="close-button">×</button></div><label>Full name<input name="name" required autocomplete="name" placeholder="Your name"></label><label>Phone number<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></label><label>Delivery address<textarea name="address" required rows="3" placeholder="House, road, area, city"></textarea></label><div class="payment-note"><strong>Payment method</strong><span>Cash on Delivery (COD)</span></div><button class="primary-button checkout-button" type="submit">Place order</button><p class="drawer-hint">Payment is Cash on Delivery (COD).</p><p id="checkout-message" class="checkout-message" role="status"></p></form></dialog></body></html>
