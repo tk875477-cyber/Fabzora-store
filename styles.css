@@ -211,3 +211,7 @@ footer p:last-of-type a{font-family:Manrope,sans-serif;font-weight:800;letter-sp
 /* Bangladeshi fashion cover: two men in Panjabi and one woman in saree */
 .fabzora-cover{height:220px;background-image:url("https://www.observerbd.com/2025/01/31/ob_1738344006.jpg");background-position:center center;background-size:cover;background-repeat:no-repeat}
 @media(max-width:760px){.fabzora-cover{height:150px;background-position:center center;background-size:cover}}
+
+/* Fabzora cover: authentic Bangladeshi traditional fashion, two men and one woman; keep full outfits visible */
+.fabzora-cover{height:220px;background-color:#2b2926;background-image:url("https://mcprod.aarong.com/media/collateral/aarong/department_thumbnail/200-8-D-aarong-wedding-dept-thumb-19-07-2025.png"),url("https://mcprod.aarong.com/media/collateral/aarong/department_thumbnail/200-8-D-aarong-wedding-dept-thumb-19-07-2025.png");background-position:center,center;background-size:auto 100%,cover;background-repeat:no-repeat}
+@media(max-width:760px){.fabzora-cover{height:150px;background-position:center,center;background-size:auto 100%,cover}}
