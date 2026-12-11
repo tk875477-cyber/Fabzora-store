@@ -299,3 +299,19 @@ footer p:last-of-type a{font-family:Manrope,sans-serif;font-weight:800;letter-sp
 .product-page-description-title{font:700 15px Manrope;margin:20px 0 8px}
 .product-page-description{font-size:12px;line-height:1.8;color:#666;white-space:pre-wrap;margin:0}
 @media(max-width:700px){.product-page-wrap{padding:18px 5% 40px}.product-page-content{grid-template-columns:1fr;gap:18px;margin-top:10px}.product-page-image-frame{min-height:0}.product-page-main{max-height:420px;aspect-ratio:1/1;object-fit:contain}.product-page-thumbs{justify-content:center;gap:8px}.product-page-thumbs button{width:55px;height:64px;flex-basis:55px}.product-page-info{padding:2px 0}.product-page-info h1{font-size:25px;margin-bottom:10px}.product-page-price-row{margin-bottom:18px}.product-page-price{font-size:21px}.product-page-options{padding-top:14px}.product-page-actions{grid-template-columns:1fr 1fr;gap:8px}.product-page-actions .primary-button,.product-page-actions .secondary-detail{font-size:11px;padding:12px 6px;min-height:46px}.product-page-promises{margin:14px 0;padding:12px 0}}
+
+/* Add-to-cart success popup on Product Details page */
+.fabzora-cart-popup{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
+.fabzora-cart-popup.show{opacity:1;visibility:visible}
+.fabzora-cart-popup-card{position:relative;width:min(100%,410px);padding:32px 24px 24px;background:#fff;text-align:center;box-shadow:0 18px 60px rgba(0,0,0,.2);transform:translateY(12px);transition:transform .2s ease}
+.fabzora-cart-popup.show .fabzora-cart-popup-card{transform:translateY(0)}
+.fabzora-cart-popup-close{position:absolute;top:8px;right:12px;border:0;background:none;font-size:27px;line-height:1;cursor:pointer;color:#555}
+.fabzora-cart-popup-check{width:54px;height:54px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:#e8f4eb;color:#287a42;font-size:29px;font-weight:700}
+.fabzora-cart-popup-card h2{margin:0 0 8px;font-size:22px;color:#222}
+.fabzora-cart-popup-name{font-size:14px;font-weight:700;margin:0 0 7px;color:#333}
+.fabzora-cart-popup-note{font-size:12px;line-height:1.6;color:#777;margin:0 0 22px}
+.fabzora-cart-popup-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fabzora-cart-popup-actions button{min-height:44px;padding:10px 8px;border:1px solid #222;background:#fff;color:#222;font-size:11px;font-weight:700;cursor:pointer}
+.fabzora-cart-popup-actions button:last-child{background:#222;color:#fff}
+body.cart-popup-open{overflow:hidden}
+@media(max-width:420px){.fabzora-cart-popup-card{padding:30px 17px 19px}.fabzora-cart-popup-actions{grid-template-columns:1fr}.fabzora-cart-popup-actions button{min-height:42px}}
