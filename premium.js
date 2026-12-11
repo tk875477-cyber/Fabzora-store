@@ -9,16 +9,21 @@
   let showSaved = false;
   const tools = document.createElement("div");
   tools.className = "premium-tools";
-  tools.innerHTML = '<input class="premium-search" id="premium-search" type="search" placeholder="Search products by name or category…" aria-label="Search products"><button class="premium-wishlist-toggle" id="wishlist-filter" type="button">♡ Wishlist <span id="wishlist-count">0</span></button>';
+  tools.innerHTML = '<input class="premium-search" id="premium-search" type="search" placeholder="Search products by name or category…" aria-label="Search products"><div class="price-filter"><input id="price-min" type="number" min="0" placeholder="Min ৳" aria-label="Minimum price"><input id="price-max" type="number" min="0" placeholder="Max ৳" aria-label="Maximum price"></div><button class="premium-wishlist-toggle" id="wishlist-filter" type="button">♡ Wishlist <span id="wishlist-count">0</span></button>';
   const filterRow = document.querySelector(".filter-row");
   if (filterRow) filterRow.insertAdjacentElement("afterend", tools);
   const count = () => { const el = document.getElementById("wishlist-count"); if (el) el.textContent = saved.length; };
   const apply = () => {
     const term = (document.getElementById("premium-search")?.value || "").trim().toLowerCase();
+    const min = Number(document.getElementById("price-min")?.value || 0);
+    const maxRaw = document.getElementById("price-max")?.value || "";
+    const max = maxRaw === "" ? Infinity : Number(maxRaw);
     grid.querySelectorAll(".product-card").forEach(card => {
       const id = card.querySelector("[data-detail]")?.dataset.detail;
       const text = card.textContent.toLowerCase();
-      card.hidden = (term && !text.includes(term)) || (showSaved && !saved.includes(String(id)));
+      const priceText = card.querySelector(".product-meta span")?.textContent || "";
+      const price = Number(priceText.replace(/[^0-9.]/g, "")) || 0;
+      card.hidden = (term && !text.includes(term)) || (showSaved && !saved.includes(String(id))) || price < min || price > max;
     });
     const visible = [...grid.querySelectorAll(".product-card")].some(x => !x.hidden);
     let empty = grid.querySelector(".premium-empty");
@@ -51,6 +56,8 @@
     apply();
   };
   document.getElementById("premium-search")?.addEventListener("input", apply);
+  document.getElementById("price-min")?.addEventListener("input", apply);
+  document.getElementById("price-max")?.addEventListener("input", apply);
   document.getElementById("wishlist-filter")?.addEventListener("click", () => {
     showSaved = !showSaved;
     document.getElementById("wishlist-filter").classList.toggle("active", showSaved);
