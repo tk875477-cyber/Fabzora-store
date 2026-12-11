@@ -3,3 +3,5 @@
 .upload-hint{font-size:11px;color:var(--muted);margin:6px 0}.photo-preview{display:block;max-width:150px;max-height:170px;object-fit:contain;margin:10px 0;border:1px solid var(--line);padding:4px}.product-form input[type=file]{padding:10px;background:#faf9f6}
 
 .upload-hint{font-size:11px;color:var(--muted);margin:6px 0}.product-form input[type=file]{padding:10px;background:#faf9f6}.photo-preview-grid{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.photo-preview-grid img{width:68px;height:78px;object-fit:cover;border:1px solid var(--line);padding:3px}
+
+.photo-picker{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:12px 0}.field-label{font-size:13px;font-weight:600}.photo-picker input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}.photo-picker button{min-height:44px;padding:10px 16px;touch-action:manipulation}
