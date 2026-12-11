@@ -477,3 +477,7 @@ body.cart-popup-open{overflow:hidden}
  .fabzora-checkout .summary-delivery-note{font-size:12px}
  .fabzora-checkout .checkout-submit{font-size:15px}
 }
+
+/* Small developer credit shown only in the homepage footer */
+.developer-credit{font-size:8px!important;letter-spacing:.5px!important;margin:0}
+.developer-credit a{font-size:8px!important}
