@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5f0">
-  <meta name="description" content="Fabzora — modern everyday fashion. Discover your next favorite look.">
-  <title>Fabzora — Your Style, Your Story</title>
+  <meta name="description" content="Shop Fabzora products.">
+  <title>Products | Fabzora</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,68 +15,29 @@
   <script src="./app.js" defer></script>
 </head>
 <body>
-  <div class="announcement">COMPLIMENTARY DELIVERY ON ORDERS OVER ৳3,000</div>
   <header class="site-header">
-    <a class="brand" href="#" aria-label="Fabzora home">fabzora<span>.</span></a>
-    <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="#new">New arrivals</a><a href="#shop">Shop</a><a href="#story">Our story</a>
-    </nav>
+    <a class="brand" href="./" aria-label="Fabzora home">fabzora<span>.</span></a>
     <div class="header-actions">
       <button class="icon-button search-toggle" aria-label="Search">⌕</button>
-      <button class="cart-button" id="cart-open" aria-label="Open shopping bag">Bag <span id="cart-count">0</span></button>
+      <button class="cart-button" id="cart-open" aria-label="Open shopping bag">Cart <span id="cart-count">0</span></button>
     </div>
   </header>
-  <main>
-    <section class="hero" id="new">
-      <div class="hero-copy">
-        <p class="eyebrow">THE NEW EVERYDAY</p>
-        <h1>Find your<br><em>own</em> kind of style.</h1>
-        <p class="hero-description">Thoughtful essentials and fresh pieces made to move with you.</p>
-        <a class="primary-button" href="#shop">Explore the collection <span>↗</span></a>
-        <div class="hero-note"><span class="note-line"></span> NEW SEASON · 2026</div>
-      </div>
-      <div class="hero-image" role="img" aria-label="Fashion editorial featuring a neutral modern outfit">
-        <div class="image-label">STYLE THAT<br>FEELS LIKE YOU.</div>
-      </div>
-      <div class="hero-index">01 / 03</div>
-    </section>
-    <section class="category-strip" aria-label="Shop categories">
-      <a href="#shop" data-category="All">All pieces <span>↗</span></a>
-      <a href="#shop" data-category="Men">Men <span>↗</span></a>
-      <a href="#shop" data-category="Women">Women <span>↗</span></a>
-      <a href="#shop" data-category="Accessories">Accessories <span>↗</span></a>
-    </section>
-    <section class="collection section-wrap" id="shop">
-      <div class="section-heading">
-        <div><p class="eyebrow">CURATED FOR YOU</p><h2>Pieces to live in.</h2></div>
-        <a class="text-link" href="#shop">View all products ↗</a>
-      </div>
+  <main class="section-wrap" style="padding-top:28px;min-height:75vh">
+    <section class="collection" id="shop">
+      <div class="section-heading"><div><p class="eyebrow">FABZORA STORE</p><h2>Products</h2></div></div>
       <div class="filter-row">
-        <div class="filters" id="filters">
-          <button class="filter active" data-filter="All">All</button>
-          <button class="filter" data-filter="Men">Men</button>
-          <button class="filter" data-filter="Women">Women</button>
-          <button class="filter" data-filter="Accessories">Accessories</button>
-        </div>
+        <div class="filters" id="filters"><button class="filter active" data-filter="All">All</button></div>
         <label class="sort-label">SORT BY <select id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
       </div>
       <div class="product-grid" id="product-grid" aria-live="polite"></div>
     </section>
-    <section class="story-banner" id="story">
-      <div class="story-photo"></div>
-      <div class="story-copy"><p class="eyebrow">LESS, BUT BETTER</p><h2>Good style.<br>Good feeling.</h2><p>Fabzora brings together easy-to-wear pieces, considered details and a little room to express yourself.</p><a href="#shop" class="text-link">Get to know the collection ↗</a></div>
-    </section>
-    <section class="newsletter section-wrap">
-      <p class="eyebrow">A NOTE FROM FABZORA</p><h2>Good things look<br>better together.</h2><p>Follow along for new drops, style notes and more.</p>
-      <a class="primary-button dark-button" href="#shop">Shop the latest <span>↗</span></a>
-    </section>
   </main>
-  <footer><a class="brand" href="#">fabzora<span>.</span></a><p>YOUR STYLE. YOUR STORY.</p><small>© 2026 Fabzora. All rights reserved.</small></footer>
+  <footer><a class="brand" href="./">fabzora<span>.</span></a><small>© 2026 Fabzora. All rights reserved.</small></footer>
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
-  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping bag" aria-hidden="true">
-    <div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your bag <span id="drawer-count">(0)</span></h2></div><button id="cart-close" class="close-button" aria-label="Close bag">×</button></div>
-    <div id="cart-items" class="cart-items"><p class="empty-cart">Your bag is waiting for something good.</p></div>
-    <div class="drawer-bottom"><div class="subtotal"><span>Subtotal</span><strong id="subtotal">৳0</strong></div><button id="checkout-button" class="primary-button checkout-button">Continue to checkout <span>→</span></button><p class="drawer-hint">Cash on delivery availability will be confirmed at checkout.</p></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your cart <span id="drawer-count">(0)</span></h2></div><button id="cart-close" class="close-button" aria-label="Close cart">×</button></div>
+    <div id="cart-items" class="cart-items"><p class="empty-cart">Your cart is empty.</p></div>
+    <div class="drawer-bottom"><div class="subtotal"><span>Subtotal</span><strong id="subtotal">৳0</strong></div><button id="checkout-button" class="primary-button checkout-button">Continue to checkout <span>→</span></button><p class="drawer-hint">Cash on Delivery (COD)</p></div>
   </aside>
   <dialog id="product-dialog" class="product-dialog"><button type="button" id="product-close" class="close-button detail-close" aria-label="Close product details">×</button><div id="product-detail-content" class="product-detail-content"></div></dialog>
   <dialog id="checkout-dialog" class="checkout-dialog">
@@ -87,8 +48,7 @@
       <label>Delivery address<textarea name="address" required rows="3" placeholder="House, road, area, city"></textarea></label>
       <div class="payment-note"><strong>Payment method</strong><span>Cash on Delivery (COD)</span></div>
       <button class="primary-button checkout-button" type="submit">Place order <span>→</span></button>
-      <p class="drawer-hint">Your order will be submitted securely. Payment is Cash on Delivery (COD).</p>
-      <p id="checkout-message" class="checkout-message" role="status"></p>
+      <p class="drawer-hint">Payment is Cash on Delivery (COD).</p><p id="checkout-message" class="checkout-message" role="status"></p>
     </form>
   </dialog>
 </body>
