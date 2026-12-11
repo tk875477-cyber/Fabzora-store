@@ -12,7 +12,7 @@ function renderSummary(){
  }
  document.getElementById("checkout-subtotal").textContent=money(total);
  const fee=getDeliveryCharge();
- document.getElementById("checkout-delivery").textContent=fee===null?"Select district":money(fee);
+ document.getElementById("checkout-delivery").textContent=fee===null?"Dhaka Inside ৳70 · Dhaka Outside ৳120":(district.value==="Dhaka"?"Dhaka Inside ":"Dhaka Outside ")+money(fee);
  document.getElementById("checkout-total").textContent=fee===null?"Select district":money(total+fee);
  document.getElementById("checkout-payable").textContent=fee===null?"Select district":money(total+fee);
 }
