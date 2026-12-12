@@ -532,3 +532,8 @@ body.cart-popup-open{overflow:hidden}
  .fabzora-checkout .checkout-panel{padding:17px 13px}
  .fabzora-checkout .checkout-heading h1{font-size:32px}
 }
+
+
+/* Confirmation call note above checkout submit button */
+.fabzora-checkout .checkout-confirm-note{margin:14px 0 9px;text-align:center;font-size:15px;line-height:1.6;font-weight:600;color:#5e5d57}
+@media(max-width:760px){.fabzora-checkout .checkout-confirm-note{font-size:14px;margin:12px 0 8px}}
