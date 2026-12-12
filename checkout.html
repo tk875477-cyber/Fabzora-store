@@ -1,44 +1,44 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5f0">
 <title>Checkout | Fabzora</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css?v=20261212-4">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="./supabase-config.js" defer></script><script src="./checkout.js?v=20261212-7" defer></script>
 </head>
 <body class="fabzora-checkout">
-<div class="announcement">SECURE CHECKOUT · THANK YOU FOR SHOPPING WITH FABZORA</div>
-<header class="site-header checkout-header"><a class="brand" href="./index.html">fabzora<span>.</span></a><span class="checkout-secure">SECURE CHECKOUT</span></header>
+<div class="announcement">নিরাপদ চেকআউট · Fabzora-তে কেনাকাটার জন্য ধন্যবাদ</div>
+<header class="site-header checkout-header"><a class="brand" href="./index.html">fabzora<span>.</span></a><span class="checkout-secure">নিরাপদ অর্ডার</span></header>
 <main class="checkout-page">
-<a class="checkout-back" href="./index.html">← Continue shopping</a>
-<div class="checkout-heading"><div><p class="checkout-kicker">ALMOST YOURS</p><h1>Checkout</h1><p class="checkout-subtitle">Complete your details below to place your order.</p></div><div class="checkout-step"><span>01</span> INFORMATION <i></i><span>02</span> CONFIRM</div></div>
+<a class="checkout-back" href="./index.html">← কেনাকাটায় ফিরে যান</a>
+<div class="checkout-heading"><div><p class="checkout-kicker">আর মাত্র এক ধাপ</p><h1>অর্ডার সম্পন্ন করুন</h1><p class="checkout-subtitle">অর্ডার নিশ্চিত করতে নিচের তথ্যগুলো পূরণ করুন।</p></div><div class="checkout-step"><span>০১</span> তথ্য <i></i><span>০২</span> নিশ্চিতকরণ</div></div>
 <div class="checkout-layout">
 <section class="checkout-panel">
 <form id="checkout-form">
-<section class="checkout-section"><div class="checkout-section-title"><span>01</span><div><h2>Customer information</h2><p>Who should we contact about your order?</p></div></div>
+<section class="checkout-section"><div class="checkout-section-title"><span>01</span><div><h2>ক্রেতার তথ্য</h2><p>অর্ডার সংক্রান্ত প্রয়োজনে যোগাযোগের তথ্য দিন।</p></div></div>
 <div class="checkout-grid">
-<label class="checkout-field full">Full name<input name="name" required autocomplete="name" placeholder="Enter your full name"></label>
-<label class="checkout-field full">Mobile number<input name="phone" required inputmode="tel" autocomplete="tel" pattern="01[3-9][0-9]{8}" placeholder="01XXXXXXXXX"></label>
+<label class="checkout-field full">পূর্ণ নাম<input name="name" required autocomplete="name" placeholder="আপনার পূর্ণ নাম লিখুন"></label>
+<label class="checkout-field full">মোবাইল নম্বর<input name="phone" required inputmode="tel" autocomplete="tel" pattern="01[3-9][0-9]{8}" placeholder="01XXXXXXXXX"></label>
 </div></section>
-<section class="checkout-section"><div class="checkout-section-title"><span>02</span><div><h2>Delivery address</h2><p>Where should we deliver your order?</p></div></div>
+<section class="checkout-section"><div class="checkout-section-title"><span>02</span><div><h2>ডেলিভারির ঠিকানা</h2><p>আপনার অর্ডার কোথায় পৌঁছে দিতে হবে?</p></div></div>
 <div class="checkout-grid">
-<label class="checkout-field full">District<input type="search" id="district-search" class="location-search" placeholder="Type district name in English or বাংলা..." autocomplete="off" aria-controls="district-results" aria-autocomplete="list" disabled><div class="location-results" id="district-results" role="listbox"></div><select name="district" id="district" class="location-value" aria-label="Selected district"><option value="">Select district</option></select></label>
-<label class="checkout-field full">Upazila / Thana<input type="search" id="upazila-search" class="location-search" placeholder="Select district, then type upazila / thana..." autocomplete="off" aria-controls="upazila-results" aria-autocomplete="list" disabled><div class="location-results" id="upazila-results" role="listbox"></div><select name="upazila" id="upazila" class="location-value" aria-label="Selected upazila or thana"><option value="">Select upazila</option></select></label>
-<label class="checkout-field full">Full delivery address<textarea name="address" required placeholder="House, road, area, village / market, nearby landmark"></textarea></label>
+<label class="checkout-field full">জেলা<input type="search" id="district-search" class="location-search" placeholder="জেলার নাম লিখে সার্চ করুন..." autocomplete="off" aria-controls="district-results" aria-autocomplete="list" disabled><div class="location-results" id="district-results" role="listbox"></div><select name="district" id="district" class="location-value" aria-label="Selected district"><option value="">জেলা নির্বাচন করুন</option></select></label>
+<label class="checkout-field full">উপজেলা / থানা<input type="search" id="upazila-search" class="location-search" placeholder="জেলা নির্বাচন করুন, then type upazila / thana..." autocomplete="off" aria-controls="upazila-results" aria-autocomplete="list" disabled><div class="location-results" id="upazila-results" role="listbox"></div><select name="upazila" id="upazila" class="location-value" aria-label="Selected upazila or thana"><option value="">উপজেলা / থানা নির্বাচন করুন</option></select></label>
+<label class="checkout-field full">সম্পূর্ণ ঠিকানা<textarea name="address" required placeholder="বাড়ি, রোড, এলাকা, গ্রাম / বাজার ও পরিচিত স্থান লিখুন"></textarea></label>
 </div></section>
-<section class="checkout-section checkout-payment"><div class="checkout-section-title"><span>03</span><div><h2>Payment method</h2><p>Simple and secure payment on delivery.</p></div></div><div class="checkout-cod"><span class="cod-radio"></span><div><strong>Cash on Delivery (COD)</strong><small>Pay cash when your order arrives.</small></div><b>COD</b></div></section>
-<div class="checkout-payable"><span>Amount to Pay</span><strong id="checkout-payable">৳0</strong></div>
-<button class="primary-button checkout-submit" id="place-order" type="submit">Confirm Order <span>→</span></button>
+<section class="checkout-section checkout-payment"><div class="checkout-section-title"><span>03</span><div><h2>পেমেন্ট পদ্ধতি</h2><p>পণ্য হাতে পেয়ে মূল্য পরিশোধ করুন।</p></div></div><div class="checkout-cod"><span class="cod-radio"></span><div><strong>ক্যাশ অন ডেলিভারি (COD)</strong><small>পণ্য হাতে পেয়ে নগদ টাকা দিন।</small></div><b>COD</b></div></section>
+<div class="checkout-payable"><span>সর্বমোট পরিশোধযোগ্য</span><strong id="checkout-payable">৳0</strong></div>
+<button class="primary-button checkout-submit" id="place-order" type="submit">অর্ডার নিশ্চিত করুন <span>→</span></button>
 <p id="checkout-error" class="checkout-error" role="status"></p>
-<p class="checkout-terms">By placing your order, you agree to our store policies.</p>
+<p class="checkout-terms">অর্ডার নিশ্চিত করার মাধ্যমে আপনি আমাদের স্টোরের নীতিমালায় সম্মতি দিচ্ছেন।</p>
 </form></section>
-<aside class="order-summary"><div class="summary-heading"><div><p class="checkout-kicker">YOUR SELECTION</p><h2>Order Summary</h2></div><span class="summary-lock">SECURE</span></div>
-<div id="checkout-items"><p class="checkout-subtitle">Loading your bag…</p></div>
-<div class="checkout-summary-lines"><div class="checkout-totals"><span>Products Price</span><strong id="checkout-subtotal">৳0</strong></div><div class="checkout-totals"><span>Delivery Charge</span><strong id="checkout-delivery">Dhaka Inside ৳70 · Dhaka Outside ৳120</strong></div><div class="checkout-totals checkout-total"><span>Total</span><strong id="checkout-total">৳0</strong></div></div>
-<div class="summary-delivery-note"><span>✓</span> Delivery across Bangladesh</div>
+<aside class="order-summary"><div class="summary-heading"><div><p class="checkout-kicker">আপনার পছন্দের পণ্য</p><h2>অর্ডারের বিবরণ</h2></div><span class="summary-lock">SECURE</span></div>
+<div id="checkout-items"><p class="checkout-subtitle">কার্টের পণ্য লোড হচ্ছে…</p></div>
+<div class="checkout-summary-lines"><div class="checkout-totals"><span>পণ্যের মূল্য</span><strong id="checkout-subtotal">৳0</strong></div><div class="checkout-totals"><span>ডেলিভারি চার্জ</span><strong id="checkout-delivery">ঢাকার ভিতরে ৳৭০ · ঢাকার বাইরে ৳১২০</strong></div><div class="checkout-totals checkout-total"><span>Total</span><strong id="checkout-total">৳0</strong></div></div>
+<div class="summary-delivery-note"><span>✓</span> সারা বাংলাদেশে ডেলিভারি</div>
 </aside>
 </div></main>
-<footer><a class="brand" href="./index.html">fabzora<span>.</span></a><p>Contact: <a href="tel:09611332822">09611332822</a></p><small>© 2026 Fabzora. All rights reserved.</small></footer>
+<footer><a class="brand" href="./index.html">fabzora<span>.</span></a><p>যোগাযোগ: <a href="tel:09611332822">09611332822</a></p><small>© 2026 Fabzora. সর্বস্বত্ব সংরক্ষিত।</small></footer>
 </body></html>
