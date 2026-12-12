@@ -537,3 +537,6 @@ body.cart-popup-open{overflow:hidden}
 /* Confirmation call note above checkout submit button */
 .fabzora-checkout .checkout-confirm-note{margin:14px 0 9px;text-align:center;font-size:15px;line-height:1.6;font-weight:600;color:#5e5d57}
 @media(max-width:760px){.fabzora-checkout .checkout-confirm-note{font-size:14px;margin:12px 0 8px}}
+
+/* Make the checkout confirmation-call note red */
+.fabzora-checkout .checkout-confirm-note{color:#d00000}
