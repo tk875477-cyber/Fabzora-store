@@ -481,3 +481,31 @@ body.cart-popup-open{overflow:hidden}
 /* Small developer credit shown only in the homepage footer */
 .developer-credit{font-size:8px!important;letter-spacing:.5px!important;margin:0}
 .developer-credit a{font-size:8px!important}
+
+
+/* Bengali checkout readability overrides */
+.fabzora-checkout{font-family:"Noto Sans Bengali","DM Sans",sans-serif}
+.fabzora-checkout .checkout-back{font-size:16px}
+.fabzora-checkout .checkout-kicker{font-size:13px}
+.fabzora-checkout .checkout-heading h1{font-size:40px}
+.fabzora-checkout .checkout-subtitle{font-size:17px}
+.fabzora-checkout .checkout-section-title h2{font-size:21px}
+.fabzora-checkout .checkout-section-title p{font-size:16px}
+.fabzora-checkout .checkout-field{font-size:16px}
+.fabzora-checkout .checkout-field input,.fabzora-checkout .checkout-field select,.fabzora-checkout .checkout-field textarea,.fabzora-checkout .location-search{font-size:17px;min-height:54px}
+.fabzora-checkout .location-result{font-size:16px}
+.fabzora-checkout .checkout-cod strong{font-size:17px}
+.fabzora-checkout .checkout-cod small{font-size:15px}
+.fabzora-checkout .checkout-payable{font-size:18px}
+.fabzora-checkout .checkout-payable strong{font-size:28px}
+.fabzora-checkout .checkout-submit{font-size:18px;min-height:60px}
+.fabzora-checkout .checkout-terms{font-size:14px}
+.fabzora-checkout .summary-heading h2{font-size:24px}
+.fabzora-checkout .checkout-item-info strong{font-size:16px}
+.fabzora-checkout .checkout-item-info p{font-size:14px}
+.fabzora-checkout .checkout-remove{font-size:15px}
+.fabzora-checkout .checkout-totals{font-size:16px}
+.fabzora-checkout .checkout-total{font-size:19px}
+.fabzora-checkout .checkout-total strong{font-size:24px}
+.fabzora-checkout .summary-delivery-note,.fabzora-checkout .checkout-error{font-size:15px}
+@media(max-width:760px){.fabzora-checkout .checkout-heading h1{font-size:34px}.fabzora-checkout .checkout-subtitle{font-size:16px}.fabzora-checkout .checkout-section-title h2{font-size:20px}.fabzora-checkout .checkout-section-title p{font-size:15px}.fabzora-checkout .checkout-field{font-size:16px}.fabzora-checkout .checkout-field input,.fabzora-checkout .checkout-field select,.fabzora-checkout .checkout-field textarea,.fabzora-checkout .location-search{font-size:16px;min-height:52px}.fabzora-checkout .checkout-item-info strong{font-size:15px}.fabzora-checkout .checkout-item-info p{font-size:14px}.fabzora-checkout .checkout-totals{font-size:15px}.fabzora-checkout .checkout-submit{font-size:17px}}
