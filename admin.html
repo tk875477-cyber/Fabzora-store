@@ -7,6 +7,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="./supabase-config.js" defer></script>
 <script src="./admin.js" defer></script>
+<script src="./demo-products.js" defer></script>
 </head>
 <body>
 <header class="top"><a class="brand" href="./">fabzora<span>.</span></a><span>STORE MANAGER</span><a href="./">View store ↗</a></header>
@@ -16,7 +17,7 @@
 <div id="admin-content" hidden>
 <div class="admin-toolbar"><span>Signed in as administrator</span><button id="admin-logout" class="secondary">Sign out</button></div>
 <section class="stats"><article><span>Total products</span><strong id="product-count">0</strong></article><article><span>Stock tracking</span><strong id="stock-count">—</strong></article><article><span>Orders</span><strong id="order-count">0</strong></article><article><span>Revenue (all orders)</span><strong id="revenue-total">৳0</strong></article></section>
-<section class="panel"><div class="panel-head"><div><p class="eyebrow">YOUR CATALOGUE</p><h2>Products</h2></div><button id="add-toggle" class="primary">＋ Add product</button></div>
+<section class="panel"><div class="panel-head"><div><p class="eyebrow">YOUR CATALOGUE</p><h2>Products</h2></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="seed-demo-products" class="secondary" type="button">＋ Add 12 demo products</button><button id="add-toggle" class="primary">＋ Add product</button></div></div>
 <form id="product-form" class="product-form" hidden><input type="hidden" name="id">
 <label>Product name<input name="name" required placeholder="e.g. Classic Cotton Tee"></label>
 <div class="two"><label>Category<select name="category"><option>Men</option><option>Women</option><option>Accessories</option></select></label><label>Price (৳)<input name="price" type="number" min="1" required placeholder="890"></label></div>
