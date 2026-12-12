@@ -509,3 +509,26 @@ body.cart-popup-open{overflow:hidden}
 .fabzora-checkout .checkout-total strong{font-size:24px}
 .fabzora-checkout .summary-delivery-note,.fabzora-checkout .checkout-error{font-size:15px}
 @media(max-width:760px){.fabzora-checkout .checkout-heading h1{font-size:34px}.fabzora-checkout .checkout-subtitle{font-size:16px}.fabzora-checkout .checkout-section-title h2{font-size:20px}.fabzora-checkout .checkout-section-title p{font-size:15px}.fabzora-checkout .checkout-field{font-size:16px}.fabzora-checkout .checkout-field input,.fabzora-checkout .checkout-field select,.fabzora-checkout .checkout-field textarea,.fabzora-checkout .location-search{font-size:16px;min-height:52px}.fabzora-checkout .checkout-item-info strong{font-size:15px}.fabzora-checkout .checkout-item-info p{font-size:14px}.fabzora-checkout .checkout-totals{font-size:15px}.fabzora-checkout .checkout-submit{font-size:17px}}
+
+
+/* Checkout refinement: cleaner, compact order-first layout */
+.fabzora-checkout .checkout-page{max-width:1120px;padding-top:24px}
+.fabzora-checkout .checkout-heading{margin-bottom:20px}
+.fabzora-checkout .checkout-panel,.fabzora-checkout .order-summary{border:1px solid #e5e2dc;border-radius:5px;box-shadow:0 8px 28px rgba(32,32,29,.045)}
+.fabzora-checkout .checkout-section-title>span{border-radius:3px;background:#f3eee8;color:#8b5a42}
+.fabzora-checkout .checkout-field input,.fabzora-checkout .checkout-field textarea,.fabzora-checkout .location-search{border-radius:3px;border-color:#d8d6d0;background:#fff}
+.fabzora-checkout .checkout-field input:focus,.fabzora-checkout .checkout-field textarea:focus,.fabzora-checkout .location-search:focus{border-color:#a65e43;box-shadow:0 0 0 2px rgba(166,94,67,.10)}
+.fabzora-checkout .checkout-submit{background:#a65e43;border-radius:3px;letter-spacing:.1px}
+.fabzora-checkout .checkout-submit:hover{background:#874a34}
+.fabzora-checkout .checkout-cod{border-radius:3px}
+.fabzora-checkout .checkout-item img{border-radius:2px;object-fit:contain;background:#f7f5f0}
+.fabzora-checkout .checkout-remove{color:#a65e43}
+.fabzora-checkout .location-results{border-radius:3px}
+.fabzora-checkout .location-result:hover,.fabzora-checkout .location-result:focus{background:#f7f2ed}
+@media(max-width:760px){
+ .fabzora-checkout .checkout-page{padding:16px 10px 32px}
+ .fabzora-checkout .checkout-panel,.fabzora-checkout .order-summary{border-radius:4px}
+ .fabzora-checkout .order-summary{padding:16px}
+ .fabzora-checkout .checkout-panel{padding:17px 13px}
+ .fabzora-checkout .checkout-heading h1{font-size:32px}
+}
