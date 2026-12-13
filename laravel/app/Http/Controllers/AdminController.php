@@ -158,6 +158,9 @@ class AdminController extends Controller
             $lockedOrder = Order::whereKey($order->id)->lockForUpdate()->firstOrFail();
             $wasCancelled = $lockedOrder->status === 'cancelled';
             $willCancel = $data['status'] === 'cancelled';
+            if ($wasCancelled && ! $willCancel) {
+                abort(422, 'A cancelled order cannot be reopened. Create a new order instead.');
+            }
 
             if ($willCancel && ! $wasCancelled) {
                 foreach ($lockedOrder->items as $item) {
