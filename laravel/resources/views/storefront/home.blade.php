@@ -12,7 +12,7 @@
 <header class="site-header">
     <a class="wordmark" href="{{ route('home') }}">F<span>Z</span></a>
     <nav><a href="#collections">Collections</a><a href="#products">Shop</a><a href="#footer">Contact</a></nav>
-    <a class="header-cta" href="#products">Explore store <span>↗</span></a>
+    <a class="header-cta" href="{{ route('cart.index') }}">Cart ({{ $cartCount }}) ↗</a>
 </header>
 <main>
     <section class="hero">
