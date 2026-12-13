@@ -1,0 +1,40 @@
+name: Build Fabzora WordPress Theme
+
+on:
+  push:
+    branches: [wordpress-rebuild]
+    paths:
+      - 'wordpress-theme/fabzora/**'
+      - '.github/workflows/build-wordpress-theme.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate theme files
+        run: |
+          test -f wordpress-theme/fabzora/style.css
+          test -f wordpress-theme/fabzora/functions.php
+          test -f wordpress-theme/fabzora/index.php
+          grep -q "Theme Name: Fabzora" wordpress-theme/fabzora/style.css
+          php -l wordpress-theme/fabzora/functions.php
+          php -l wordpress-theme/fabzora/header.php
+          php -l wordpress-theme/fabzora/footer.php
+          php -l wordpress-theme/fabzora/front-page.php
+          php -l wordpress-theme/fabzora/index.php
+      - name: Package theme
+        run: |
+          cd wordpress-theme
+          zip -r ../fabzora-theme.zip fabzora
+      - name: Upload theme ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fabzora-WordPress-Theme
+          path: fabzora-theme.zip
+          retention-days: 30
