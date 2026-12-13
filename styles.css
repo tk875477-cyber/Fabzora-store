@@ -1186,3 +1186,38 @@ body.fabzora-checkout{background:#f5f6f8;color:#252525;font-family:"Noto Sans Be
   .reference-topbar>span:nth-child(2){font-size:11px!important}
   .site-header.reference-header{position:sticky!important;top:0!important;z-index:8000!important}
 }
+
+
+/* Keep only the Fabzora wordmark visible while scrolling; menu/search/cart scroll normally */
+.site-header.reference-header{
+  position:relative!important;
+  top:auto!important;
+  z-index:auto!important;
+  box-shadow:none!important;
+}
+.site-header.reference-header>.brand{
+  position:fixed!important;
+  top:0!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  z-index:10000!important;
+  display:block!important;
+  padding:8px 14px 9px!important;
+  margin:0!important;
+  background:#fff!important;
+  border-radius:0 0 8px 8px!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.09)!important;
+  line-height:1.2!important;
+  white-space:nowrap!important;
+}
+@media(max-width:760px){
+  .site-header.reference-header{position:relative!important}
+  .site-header.reference-header>.brand{
+    position:fixed!important;
+    top:0!important;
+    left:50%!important;
+    transform:translateX(-50%)!important;
+    padding:7px 12px 8px!important;
+    z-index:10000!important;
+  }
+}
