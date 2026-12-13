@@ -9,24 +9,24 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="./supabase-config.js" defer></script><script src="./checkout.js?v=20261212-7" defer></script>
 </head>
 <body class="fabzora-checkout">
-<div class="announcement">নিরাপদ চেকআউট · Fabzora-তে কেনাকাটার জন্য ধন্যবাদ</div>
-<header class="site-header checkout-header"><a class="brand" href="./index.html">fabzora<span>.</span></a><span class="checkout-secure">নিরাপদ অর্ডার</span></header>
+
+
 <main class="checkout-page">
-<a class="checkout-back" href="./index.html">← কেনাকাটায় ফিরে যান</a>
-<div class="checkout-heading"><div><h1>অর্ডার নিশ্চিত করুন</h1></div></div>
+
+
 <div class="checkout-layout">
 <section class="checkout-panel">
 <form id="checkout-form">
-<section class="checkout-section"><div class="checkout-section-title"><div><h2>আপনার তথ্য</h2></div></div>
+<section class="checkout-section"><div class="checkout-section-title"><div><h2>ডেলিভারি তথ্য</h2></div></div>
 <div class="checkout-grid">
-<label class="checkout-field full">নাম<input name="name" required autocomplete="name" placeholder="আপনার পূর্ণ নাম লিখুন"></label>
+<label class="checkout-field full">নাম<input name="name" required autocomplete="name" placeholder="আপনার নাম লিখুন"></label>
 <label class="checkout-field full">ফোন নম্বর<input name="phone" required inputmode="tel" autocomplete="tel" pattern="01[3-9][0-9]{8}" placeholder="01XXXXXXXXX"></label>
 </div></section>
 <section class="checkout-section"><div class="checkout-section-title"><div><h2>ডেলিভারির ঠিকানা</h2></div></div>
 <div class="checkout-grid">
-<label class="checkout-field full">জেলা<input type="search" id="district-search" class="location-search" placeholder="জেলার নাম লিখে সার্চ করুন..." autocomplete="off" aria-controls="district-results" aria-autocomplete="list" disabled><div class="location-results" id="district-results" role="listbox"></div><select name="district" id="district" class="location-value" aria-label="Selected district"><option value="">জেলা নির্বাচন করুন</option></select></label>
-<label class="checkout-field full">উপজেলা<input type="search" id="upazila-search" class="location-search" placeholder="উপজেলা বা থানার নাম লিখে সার্চ করুন..." autocomplete="off" aria-controls="upazila-results" aria-autocomplete="list" disabled><div class="location-results" id="upazila-results" role="listbox"></div><select name="upazila" id="upazila" class="location-value" aria-label="Selected upazila or thana"><option value="">উপজেলা / থানা নির্বাচন করুন</option></select></label>
-<label class="checkout-field full">সম্পূর্ণ ঠিকানা<textarea name="address" required placeholder="বাড়ি, রোড, এলাকা, গ্রাম / বাজার ও পরিচিত স্থান লিখুন"></textarea></label>
+<label class="checkout-field full">জেলা<input type="search" id="district-search" class="location-search" placeholder="জেলা নির্বাচন করুন" autocomplete="off" aria-controls="district-results" aria-autocomplete="list" disabled><div class="location-results" id="district-results" role="listbox"></div><select name="district" id="district" class="location-value" aria-label="নির্বাচিত জেলা"><option value="">জেলা নির্বাচন করুন</option></select></label>
+<label class="checkout-field full">উপজেলা<input type="search" id="upazila-search" class="location-search" placeholder="উপজেলা নির্বাচন করুন" autocomplete="off" aria-controls="upazila-results" aria-autocomplete="list" disabled><div class="location-results" id="upazila-results" role="listbox"></div><select name="upazila" id="upazila" class="location-value" aria-label="নির্বাচিত উপজেলা"><option value="">উপজেলা / থানা নির্বাচন করুন</option></select></label>
+<label class="checkout-field full">সম্পূর্ণ ঠিকানা<textarea name="address" required placeholder="বাড়ি, রোড, এলাকা ও সম্পূর্ণ ঠিকানা লিখুন"></textarea></label>
 </div></section>
 
 <button class="primary-button checkout-submit" id="place-order" type="submit">অর্ডার নিশ্চিত করুন</button>
@@ -35,9 +35,9 @@
 </form></section>
 <aside class="order-summary"><div class="summary-heading"><div><h2>অর্ডারের বিবরণ</h2></div></div>
 <div id="checkout-items"><p class="checkout-subtitle">কার্টের পণ্য লোড হচ্ছে…</p></div>
-<div class="checkout-summary-lines"><div class="checkout-totals"><span>সাবটোটাল</span><strong id="checkout-subtotal">৳0</strong></div><div class="checkout-totals"><span>ডেলিভারি চার্জ</span><strong id="checkout-delivery">ঢাকার ভিতরে Tk 80.00 · ঢাকার বাইরে Tk 130.00</strong></div><div class="checkout-totals checkout-total"><span>মোট</span><strong id="checkout-total">৳0</strong></div></div>
+<div class="checkout-summary-lines"><div class="checkout-totals"><span>সাবটোটাল</span><strong id="checkout-subtotal">৳0</strong></div><div class="checkout-totals"><span>ডেলিভারি চার্জ</span><strong id="checkout-delivery">ঢাকার ভিতরে Tk 80.00<br>ঢাকার বাইরে Tk 130.00</strong></div><div class="checkout-totals checkout-total"><span>সর্বমোট</span><strong id="checkout-total">৳0</strong></div></div>
 
 </aside>
 </div></main>
-<footer><a class="brand" href="./index.html">fabzora<span>.</span></a><p>যোগাযোগ: <a href="tel:09611332822">09611332822</a></p><small>© 2026 Fabzora. সর্বস্বত্ব সংরক্ষিত।</small></footer>
+
 </body></html>
