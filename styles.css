@@ -624,3 +624,35 @@ body.cart-popup-open{overflow:hidden}
  .fabzora-product .product-related-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
  .fabzora-product .product-related-card strong{font-size:12px}
 }
+
+
+/* Product page layout refinement: keep purchase controls directly under variants */
+.fabzora-product .product-page-layout{grid-template-columns:minmax(0,1fr) minmax(360px,.78fr);gap:36px}
+.fabzora-product .product-page-info{padding:0}
+.fabzora-product .product-page-stock{margin:0 0 10px}
+.fabzora-product .product-page-info h1{font-size:clamp(24px,2.5vw,32px);line-height:1.25;margin:0 0 12px}
+.fabzora-product .product-page-price-row{margin:0 0 22px}
+.fabzora-product .product-page-options{margin:0 0 18px;padding-top:16px}
+.fabzora-product .product-page-color{margin:0 0 16px}
+.fabzora-product .product-page-quantity{padding:13px 0}
+.fabzora-product .product-page-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 4px}
+.fabzora-product .product-page-actions button{width:100%;min-height:52px;padding:12px 10px;font-size:12px;font-weight:700;letter-spacing:.7px;cursor:pointer}
+.fabzora-product .product-add-cart{background:#fff;border:1px solid #24231f;color:#24231f}
+.fabzora-product .product-add-cart:hover{background:#f5f2ed}
+.fabzora-product .product-shop-now{justify-content:center;background:#24231f;border:1px solid #24231f;color:#fff}
+.fabzora-product .product-shop-now:hover{background:#a65e43;border-color:#a65e43}
+.fabzora-product .product-page-benefits{margin-top:12px}
+.fabzora-product .product-page-benefits>div{padding:10px 0}
+.fabzora-product .product-detail-description{margin-top:36px}
+@media(max-width:760px){
+ .fabzora-product .product-page-layout{grid-template-columns:minmax(0,1fr);gap:15px}
+ .fabzora-product .product-page-main{aspect-ratio:4/5;max-height:none}
+ .fabzora-product .product-page-info h1{font-size:24px;margin-bottom:9px}
+ .fabzora-product .product-page-price-row{margin-bottom:15px}
+ .fabzora-product .product-page-options{padding-top:13px;margin-bottom:14px}
+ .fabzora-product .product-page-quantity{padding:11px 0}
+ .fabzora-product .product-page-actions{gap:8px;margin-top:6px}
+ .fabzora-product .product-page-actions button{min-height:49px;font-size:11px}
+ .fabzora-product .product-page-benefits{margin-top:10px}
+ .fabzora-product .product-detail-description{margin-top:27px}
+}
