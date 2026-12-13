@@ -15,7 +15,7 @@ public class MainActivity extends Activity {
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
     private static final int FILE_CHOOSER_REQUEST = 1001;
-    private static final String ADMIN_URL = "https://fabzora-store.pages.dev/admin.html";
+    private static final String ADMIN_URL = BuildConfig.ADMIN_URL;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,8 +28,9 @@ public class MainActivity extends Activity {
         webView.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 String host = request.getUrl().getHost();
-                if (host != null && (host.equals("fabzora-store.pages.dev") || host.endsWith(".pages.dev"))) return false;
-                return true;
+                String allowedHost = Uri.parse(ADMIN_URL).getHost();
+                String scheme = request.getUrl().getScheme();
+                return host == null || allowedHost == null || !host.equalsIgnoreCase(allowedHost) || !"https".equalsIgnoreCase(scheme);
             }
         });
         webView.setWebChromeClient(new WebChromeClient() {
