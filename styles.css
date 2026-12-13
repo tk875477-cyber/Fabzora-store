@@ -885,3 +885,32 @@ body.cart-popup-open{overflow:hidden}
  .fabzora-checkout .checkout-field input,.fabzora-checkout .checkout-field select,.fabzora-checkout .checkout-field textarea,.fabzora-checkout .location-search{font-size:9px;padding:4px 5px}
  .fabzora-checkout .checkout-item{max-width:150px}
 }
+
+/* Fabzora checkout: simplified Bengali-only layout */
+.fabzora-checkout .checkout-page{max-width:920px;padding-top:24px}
+.fabzora-checkout .checkout-layout{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
+.fabzora-checkout .checkout-panel,.fabzora-checkout .order-summary{padding:18px}
+.fabzora-checkout .checkout-section-title h2,.fabzora-checkout .summary-heading h2{font-family:"Noto Sans Bengali",sans-serif}
+.fabzora-checkout .checkout-grid{grid-template-columns:1fr 1fr;gap:12px}
+.fabzora-checkout .checkout-field.full{grid-column:span 1}
+.fabzora-checkout .checkout-field:has(textarea){grid-column:1/-1}
+.fabzora-checkout .checkout-summary-lines{display:block}
+.fabzora-checkout .checkout-totals{display:flex;flex-direction:row;justify-content:space-between;align-items:center;padding:9px 0;font-size:13px}
+.fabzora-checkout .checkout-totals strong{text-align:right;font-size:13px}
+.fabzora-checkout #checkout-delivery{line-height:1.8}
+.fabzora-checkout .checkout-total{border-top:1px solid var(--line);font-weight:800}
+.fabzora-checkout .checkout-submit{width:100%;justify-content:center;margin-top:12px}
+@media(max-width:760px){
+ .fabzora-checkout .checkout-page{padding:12px 10px 18px}
+ .fabzora-checkout .checkout-layout{display:flex;flex-direction:column;gap:10px}
+ .fabzora-checkout .order-summary{order:0;width:100%;padding:12px}
+ .fabzora-checkout .checkout-panel{order:1;width:100%;padding:12px}
+ .fabzora-checkout .checkout-grid{grid-template-columns:1fr 1fr;gap:8px}
+ .fabzora-checkout .checkout-field.full{grid-column:span 1}
+ .fabzora-checkout .checkout-field:has(textarea){grid-column:1/-1}
+ .fabzora-checkout .checkout-totals{flex-direction:row;align-items:center;font-size:11px;padding:5px 0}
+ .fabzora-checkout .checkout-totals strong{font-size:11px;text-align:right}
+ .fabzora-checkout .checkout-total strong{font-size:14px}
+ .fabzora-checkout #checkout-delivery{line-height:1.5}
+ .fabzora-checkout .checkout-item-info p{font-size:9px}
+}
