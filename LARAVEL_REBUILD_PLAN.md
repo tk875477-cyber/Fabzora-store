@@ -53,7 +53,18 @@ This branch is a separate, non-production rebuild. Do not modify or delete the c
 8. Plan a reversible production cutover only after user approval.
 
 ## Current status
+
+Admin dashboard route: `/admin` (requires `FABZORA_ADMIN_EMAIL` and `FABZORA_ADMIN_PASSWORD` set privately in the Laravel host environment). Product images currently accept public image URLs; direct uploads are not implemented yet. The branch is not deployed and the live store remains untouched.
+
 - [x] Created isolated `laravel-rebuild` branch from `main`.
 - [ ] Review existing schemas and app API needs.
-- [ ] Scaffold Laravel application.
-- [ ] Implement and test features.
+- [x] Scaffold Laravel application.
+- [x] Implement core database models and migrations.
+- [x] Build storefront, product detail, guest COD checkout and order persistence.
+- [x] Add private admin login, product/category management, order status management, stock adjustments and homepage banner setting.
+- [x] Add automated feature tests for storefront checkout and admin workflows (GitHub Actions green).
+- [ ] Review and implement secure Android Manager API authentication and endpoints.
+- [ ] Update the existing Android Manager app to consume the Laravel API.
+- [ ] Add product image upload/storage and finish storefront settings UI.
+- [ ] Test on a separate free-tier-capable PHP host; document sleep, storage and uptime limits.
+- [ ] Plan a reversible production cutover only after storefront, checkout, admin, Android API and backups are verified.
