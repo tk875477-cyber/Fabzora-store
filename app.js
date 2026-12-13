@@ -1,4 +1,4 @@
-let products=[];let activeFilter="All";let searchTerm="";let cart=(()=>{try{return JSON.parse(localStorage.getItem("fabzora-cart")||"[]");}catch{return [];}})();
+let products=[];let activeFilter="All";let searchTerm=new URLSearchParams(location.search).get("search")||"";let cart=(()=>{try{return JSON.parse(localStorage.getItem("fabzora-cart")||"[]");}catch{return [];}})();
 const db=window.fabzoraSupabase;
 const money=n=>"৳"+Number(n||0).toLocaleString("en-BD");
 const grid=document.getElementById("product-grid");
