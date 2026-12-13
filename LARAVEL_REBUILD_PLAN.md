@@ -64,7 +64,8 @@ Admin dashboard route: `/admin` (requires `FABZORA_ADMIN_EMAIL` and `FABZORA_ADM
 - [x] Add private admin login, product/category management, order status management, stock adjustments and homepage banner setting.
 - [x] Add automated feature tests for storefront checkout and admin workflows (GitHub Actions green).
 - [ ] Review and implement secure Android Manager API authentication and endpoints.
-- [x] Make the existing Android Manager app's admin URL configurable at build time while preserving its current Pages URL by default; WebView now allows only the configured HTTPS host.\n- [ ] Update the existing Android Manager app to consume the Laravel admin/API after the new host is deployed.
+- [x] Make the existing Android Manager app's admin URL configurable at build time while preserving its current Pages URL by default; WebView now allows only the configured HTTPS host.
+- [ ] Update the existing Android Manager app to consume the Laravel admin/API after the new host is deployed.
 - [x] Add product and homepage banner image uploads with validation and public storage; storefront displays uploaded banner paths.\n- [ ] Finish remaining storefront settings UI and add robust persistent storage for the selected host.
 - [ ] Test on a separate free-tier-capable PHP host; document sleep, storage and uptime limits.
 - [ ] Plan a reversible production cutover only after storefront, checkout, admin, Android API and backups are verified.
