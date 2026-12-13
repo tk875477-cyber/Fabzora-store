@@ -1151,3 +1151,38 @@ body.fabzora-checkout{background:#f5f6f8;color:#252525;font-family:"Noto Sans Be
   .reference-topbar{min-height:42px!important;padding:5px 10px!important}
   .reference-topbar>span{display:block!important;font-size:10px!important}
 }
+
+
+/* Larger centered welcome message + sticky Fabzora header on both storefront pages */
+.reference-topbar{
+  min-height:58px!important;
+  padding:8px 12px!important;
+  gap:3px!important;
+}
+.reference-topbar>span:first-child{
+  font-size:15px!important;
+  font-weight:800!important;
+  line-height:1.35!important;
+  color:#242424!important;
+  letter-spacing:.2px!important;
+}
+.reference-topbar>span:nth-child(2){
+  font-size:12px!important;
+  font-weight:500!important;
+  line-height:1.35!important;
+  color:#666!important;
+  letter-spacing:.35px!important;
+}
+.site-header.reference-header{
+  position:sticky!important;
+  top:0!important;
+  z-index:8000!important;
+  background:#fff!important;
+  box-shadow:0 2px 9px rgba(0,0,0,.07)!important;
+}
+@media(max-width:760px){
+  .reference-topbar{min-height:54px!important;padding:7px 10px!important}
+  .reference-topbar>span:first-child{font-size:14px!important}
+  .reference-topbar>span:nth-child(2){font-size:11px!important}
+  .site-header.reference-header{position:sticky!important;top:0!important;z-index:8000!important}
+}
