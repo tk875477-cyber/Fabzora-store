@@ -1238,3 +1238,51 @@ body.fabzora-checkout{background:#f5f6f8;color:#252525;font-family:"Noto Sans Be
 }
 .site-header.reference-header>.menu-toggle{margin-right:0!important}
 .site-header.reference-header>.header-actions{margin-left:auto!important}
+
+
+/* Final header behavior: keep the complete header visible while scrolling.
+   Preserve the original centered logo and the original Menu/Search/Cart positions. */
+.site-header.reference-header{
+  position:sticky!important;
+  position:-webkit-sticky!important;
+  top:0!important;
+  z-index:8000!important;
+  background:#fff!important;
+  box-shadow:0 2px 9px rgba(0,0,0,.07)!important;
+}
+.site-header.reference-header>.brand{
+  position:absolute!important;
+  top:50%!important;
+  left:50%!important;
+  transform:translate(-50%,-50%)!important;
+  z-index:1!important;
+  margin:0!important;
+  padding:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+.site-header.reference-header>.menu-toggle,
+.site-header.reference-header>.search-toggle,
+.site-header.reference-header>.header-actions,
+.site-header.reference-header .cart-button{
+  position:relative!important;
+  top:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  left:auto!important;
+  transform:none!important;
+  z-index:2!important;
+}
+.site-header.reference-header>.header-actions{margin-left:auto!important}
+.checkout-brandbar{
+  position:sticky!important;
+  top:0!important;
+  z-index:8000!important;
+  background:#fff!important;
+}
+@media(max-width:760px){
+  .site-header.reference-header{position:sticky!important;top:0!important}
+  .site-header.reference-header>.brand{position:absolute!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%)!important}
+  .checkout-brandbar{position:sticky!important;top:0!important}
+}
