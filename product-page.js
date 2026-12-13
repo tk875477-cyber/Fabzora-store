@@ -17,8 +17,8 @@ function render(){
    <div class="product-page-price-row"><strong class="product-page-price">${money(p.price)}</strong>${p.oldPrice>p.price?`<del>${money(p.oldPrice)}</del><span class="product-page-discount">${discount}% OFF</span>`:""}</div>
    ${p.sizes.length?`<fieldset class="product-page-options"><legend>Size <span id="selected-size-label">— Select size</span></legend><div class="product-page-size-list">${p.sizes.map(v=>`<label><input type="radio" name="page-size" value="${esc(v)}"><span>${esc(v)}</span></label>`).join("")}</div></fieldset>`:""}
    ${p.colors.length?`<label class="product-page-color">Color<select id="page-color"><option value="">Choose a color</option>${p.colors.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("")}</select></label>`:""}
-   <div class="product-page-quantity"><span>Quantity</span><div><button type="button" id="qty-minus" aria-label="Decrease quantity">−</button><output id="page-qty">1</output><button type="button" id="qty-plus" aria-label="Increase quantity">+</button></div></div>
-   <div class="product-page-actions"><button type="button" class="product-add-cart" id="page-add-to-cart">ADD TO CART</button><button type="button" class="product-shop-now" id="page-shop-now">ORDER NOW</button></div>
+   <div class="product-page-quantity product-page-quantity-actions"><span>Quantity</span><div class="product-page-quantity-control"><button type="button" id="qty-minus" aria-label="Decrease quantity">−</button><output id="page-qty">1</output><button type="button" id="qty-plus" aria-label="Increase quantity">+</button></div><button type="button" class="product-add-cart" id="page-add-to-cart">ADD TO CART</button></div>
+   <div class="product-page-actions"><button type="button" class="product-shop-now" id="page-shop-now">SHOP NOW</button></div>
    <p id="page-cart-message" class="product-page-message" role="status"></p>
    <div class="product-page-benefits"><div><b>✓</b><span>Cash on Delivery<small>Pay when your order arrives</small></span></div><div><b>↗</b><span>Delivery Available<small>Across Bangladesh</small></span></div></div>
   </section>
