@@ -6,6 +6,10 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [StorefrontController::class, 'index'])->name('home');
 Route::get('/product/{slug}', [StorefrontController::class, 'show'])->name('product.show');
+Route::get('/cart', [StorefrontController::class, 'cart'])->name('cart.index');
+Route::post('/cart/add', [StorefrontController::class, 'addToCart'])->name('cart.add');
+Route::patch('/cart/{productId}', [StorefrontController::class, 'updateCart'])->name('cart.update');
+Route::delete('/cart/{productId}', [StorefrontController::class, 'removeFromCart'])->name('cart.remove');
 Route::post('/checkout', [StorefrontController::class, 'checkout'])->name('checkout');
 Route::get('/order/{orderNumber}/success', [StorefrontController::class, 'success'])->name('order.success');
 
