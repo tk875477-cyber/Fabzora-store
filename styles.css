@@ -984,3 +984,8 @@ footer .developer-credit a,
 .checkout-footer .developer-credit a{display:inline!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;color:inherit!important;font-family:Manrope,Arial,sans-serif!important;font-size:10px!important;font-weight:700!important;letter-spacing:.1px!important;text-decoration:none!important}
 .checkout-footer{max-width:1120px;margin:0 auto;padding:22px 18px 26px;text-align:center;color:#777;font-family:Manrope,Arial,sans-serif;font-size:10px}
 .checkout-footer .developer-credit{color:#777!important}
+
+
+/* Yellow highlight behind the uppercase developer name */
+footer .developer-credit a,
+.checkout-footer .developer-credit a{display:inline-block!important;padding:2px 5px!important;background:#f5df62!important;color:#171717!important;font-family:Manrope,Arial,sans-serif!important;font-size:10px!important;font-weight:800!important;letter-spacing:.35px!important;text-transform:uppercase!important;text-decoration:none!important;border-radius:0!important}
