@@ -821,3 +821,67 @@ body.cart-popup-open{overflow:hidden}
  .site-header.reference-header .cart-button .cart-icon{width:17px;height:17px}
  .product-page-main,.product-page-image-frame{aspect-ratio:4/5!important}
 }
+
+
+/* Mobile checkout: compact single-screen order form through confirmation */
+@media(max-width:760px){
+ .fabzora-checkout .announcement{padding:5px 8px;font-size:8px;letter-spacing:.5px}
+ .fabzora-checkout .checkout-header{height:46px;padding:0 12px}
+ .fabzora-checkout .checkout-header .brand{font-size:23px}
+ .fabzora-checkout .checkout-secure{font-size:8px}
+ .fabzora-checkout .checkout-page{padding:7px 9px 10px;max-width:100%}
+ .fabzora-checkout .checkout-back{display:none}
+ .fabzora-checkout .checkout-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px}
+ .fabzora-checkout .checkout-kicker{display:none}
+ .fabzora-checkout .checkout-heading h1{font-size:20px;line-height:1.15;letter-spacing:-.4px}
+ .fabzora-checkout .checkout-heading .checkout-subtitle{display:none}
+ .fabzora-checkout .checkout-step{font-size:7px;gap:4px;padding:0;margin:0;white-space:nowrap}
+ .fabzora-checkout .checkout-step span{width:18px;height:18px;font-size:7px}
+ .fabzora-checkout .checkout-step i{width:13px}
+ .fabzora-checkout .checkout-layout{display:flex;flex-direction:column;gap:7px}
+ .fabzora-checkout .order-summary{order:0;width:100%;padding:7px 9px}
+ .fabzora-checkout .summary-heading{padding:0 0 4px;margin:0 0 3px}
+ .fabzora-checkout .summary-heading h2{font-size:12px;margin:0}
+ .fabzora-checkout .summary-lock{font-size:6px;padding:3px 5px}
+ .fabzora-checkout #checkout-items{display:flex;gap:7px;overflow-x:auto;max-width:100%;padding:1px 0 4px}
+ .fabzora-checkout .checkout-item{flex:0 0 auto;display:flex;align-items:center;gap:5px;padding:2px 0;border:0;font-size:8px;max-width:180px}
+ .fabzora-checkout .checkout-item img{width:30px;height:36px}
+ .fabzora-checkout .checkout-item-info{min-width:0;max-width:95px}
+ .fabzora-checkout .checkout-item-info strong{display:block;font-size:8px;line-height:1.15;max-height:18px;overflow:hidden}
+ .fabzora-checkout .checkout-item-info p{font-size:7px;margin:2px 0}
+ .fabzora-checkout .checkout-remove{font-size:7px;padding:0}
+ .fabzora-checkout .checkout-item>strong{font-size:8px;white-space:nowrap}
+ .fabzora-checkout .checkout-summary-lines{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:3px;padding-top:4px}
+ .fabzora-checkout .checkout-totals{display:flex;flex-direction:column;align-items:flex-start;gap:1px;margin:0;font-size:8px}
+ .fabzora-checkout .checkout-totals strong{font-size:9px;text-align:left;line-height:1.15}
+ .fabzora-checkout .checkout-total{border:0;padding:0;margin:0;font-size:8px}
+ .fabzora-checkout .checkout-total strong{font-size:11px}
+ .fabzora-checkout .summary-delivery-note{display:none}
+ .fabzora-checkout .checkout-panel{order:1;width:100%;padding:8px 9px}
+ .fabzora-checkout .checkout-section{padding:0 0 6px;margin:0 0 6px}
+ .fabzora-checkout .checkout-section-title{align-items:center;gap:6px;margin:0 0 5px}
+ .fabzora-checkout .checkout-section-title>span{width:18px;height:18px;flex-basis:18px;font-size:7px}
+ .fabzora-checkout .checkout-section-title h2{font-size:11px;line-height:1.1}
+ .fabzora-checkout .checkout-section-title p{display:none}
+ .fabzora-checkout .checkout-grid{grid-template-columns:1fr 1fr;gap:5px 7px}
+ .fabzora-checkout .checkout-field{font-size:8px;line-height:1.15}
+ .fabzora-checkout .checkout-field.full{grid-column:span 1}
+ .fabzora-checkout .checkout-field input,.fabzora-checkout .checkout-field select,.fabzora-checkout .checkout-field textarea,.fabzora-checkout .location-search{min-height:32px;height:32px;margin-top:3px;padding:5px 7px;font-size:10px;border-radius:2px}
+ .fabzora-checkout .checkout-field textarea{height:38px;min-height:38px;resize:none}
+ .fabzora-checkout .checkout-payment{padding-bottom:5px;margin-bottom:5px}
+ .fabzora-checkout .checkout-cod{display:flex;align-items:center;gap:7px;margin-top:3px;padding:6px 8px;font-size:9px}
+ .fabzora-checkout .checkout-cod small{font-size:7px}
+ .fabzora-checkout .checkout-cod>b{margin-left:auto}
+ .fabzora-checkout .checkout-payable{padding:4px 0 2px;font-size:10px}
+ .fabzora-checkout .checkout-payable strong{font-size:15px}
+ .fabzora-checkout .checkout-confirm-note{font-size:8px;line-height:1.2;margin:3px 0 4px}
+ .fabzora-checkout .checkout-submit{min-height:39px;margin:0;padding:8px 12px;font-size:11px;border-radius:3px}
+ .fabzora-checkout .checkout-error{font-size:8px;margin:3px 0 0}
+ .fabzora-checkout .checkout-terms{font-size:7px;margin:3px 0 0;line-height:1.2}
+ .fabzora-checkout footer{display:none}
+}
+@media(max-width:370px){
+ .fabzora-checkout .checkout-heading h1{font-size:18px}
+ .fabzora-checkout .checkout-field input,.fabzora-checkout .checkout-field select,.fabzora-checkout .checkout-field textarea,.fabzora-checkout .location-search{font-size:9px;padding:4px 5px}
+ .fabzora-checkout .checkout-item{max-width:150px}
+}
