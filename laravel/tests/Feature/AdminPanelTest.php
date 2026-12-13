@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\Category;
 use App\Models\Order;
+use App\Models\OrderItem;
+use App\Models\InventoryMovement;
 use App\Models\Product;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -82,6 +84,49 @@ class AdminPanelTest extends TestCase
             ->assertRedirect();
 
         $this->assertDatabaseHas('orders', ['id' => $order->id, 'status' => 'confirmed']);
+    }
+
+
+    public function test_cancelling_order_restores_stock_only_once(): void
+    {
+        $product = Product::create(['name' => 'Reserved Tee', 'slug' => 'reserved-tee', 'price' => 500, 'stock_quantity' => 2]);
+        $order = Order::create([
+            'order_number' => 'FZCANCEL0001', 'customer_name' => 'Test Customer',
+            'phone' => '01700000000', 'address' => 'Dhaka', 'subtotal' => 1000,
+            'delivery_fee' => 80, 'discount' => 0, 'total' => 1080,
+            'payment_method' => 'cod', 'status' => 'pending',
+        ]);
+        OrderItem::create([
+            'order_id' => $order->id, 'product_id' => $product->id,
+            'product_name' => $product->name, 'unit_price' => 500,
+            'quantity' => 2, 'line_total' => 1000,
+        ]);
+
+        $this->withSession(['fabzora_admin' => true])
+            ->patch('/admin/orders/'.$order->id, ['status' => 'cancelled'])->assertRedirect();
+        $this->assertDatabaseHas('products', ['id' => $product->id, 'stock_quantity' => 4]);
+
+        $this->withSession(['fabzora_admin' => true])
+            ->patch('/admin/orders/'.$order->id, ['status' => 'cancelled'])->assertRedirect();
+        $this->assertDatabaseHas('products', ['id' => $product->id, 'stock_quantity' => 4]);
+        $this->assertSame(1, InventoryMovement::where('note', 'Returned to stock after cancellation of '.$order->order_number)->count());
+    }
+
+    public function test_admin_can_upload_product_and_homepage_images(): void
+    {
+        Storage::fake('public');
+        $this->withSession(['fabzora_admin' => true])->post('/admin/products', [
+            'name' => 'Photo Shirt', 'price' => 900, 'stock_quantity' => 2,
+            'is_active' => '1', 'image_file' => UploadedFile::fake()->image('shirt.jpg'),
+        ])->assertRedirect();
+        $product = Product::where('name', 'Photo Shirt')->firstOrFail();
+        Storage::disk('public')->assertExists($product->image_path);
+
+        $this->withSession(['fabzora_admin' => true])->patch('/admin/banner', [
+            'banner_file' => UploadedFile::fake()->image('cover.jpg'),
+        ])->assertRedirect();
+        $banner = \App\Models\StorefrontSetting::where('key', 'homepage_banner')->value('value');
+        Storage::disk('public')->assertExists($banner);
     }
 
     public function test_admin_stock_adjustment_records_movement(): void
