@@ -1107,3 +1107,20 @@ body.fabzora-checkout{background:#f5f6f8;color:#252525;font-family:"Noto Sans Be
   height:100%!important;
   object-fit:cover!important;
 }
+
+
+/* Floating WhatsApp contact button */
+.fabzora-whatsapp{
+  position:fixed!important;right:20px!important;bottom:22px!important;z-index:9999!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+  min-height:52px!important;padding:0 18px!important;border-radius:999px!important;
+  background:#25D366!important;color:#fff!important;text-decoration:none!important;
+  box-shadow:0 5px 18px rgba(0,0,0,.22)!important;font:700 14px/1 "DM Sans",Arial,sans-serif!important;
+}
+.fabzora-whatsapp svg{width:25px!important;height:25px!important;display:block!important;flex:none!important}
+.fabzora-whatsapp span{display:inline!important;color:#fff!important}
+.fabzora-whatsapp:hover{background:#1ebe5d!important;transform:translateY(-2px)}
+@media(max-width:600px){
+ .fabzora-whatsapp{right:14px!important;bottom:16px!important;min-height:48px!important;padding:0 15px!important;gap:7px!important}
+ .fabzora-whatsapp svg{width:23px!important;height:23px!important}
+}
