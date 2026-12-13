@@ -91,7 +91,6 @@ class AdminController extends Controller
             'description' => ['nullable', 'string', 'max:10000'],
             'price' => ['required', 'numeric', 'min:0'],
             'sale_price' => ['nullable', 'numeric', 'min:0', 'lte:price'],
-            'stock_quantity' => ['required', 'integer', 'min:0'],
             'image_path' => ['nullable', 'url', 'max:2048'],
         ]);
         $data['slug'] = $this->uniqueSlug($data['name'], $product->id);
