@@ -1,5 +1,8 @@
 plugins { id 'com.android.application' }
+def fabzoraAdminUrl = project.findProperty('FABZORA_ADMIN_URL') ?: System.getenv('FABZORA_ADMIN_URL') ?: 'https://fabzora-store.pages.dev/admin.html'
+
 android {
+    buildFeatures { buildConfig true }
     namespace 'com.fabzora.admin'
     compileSdk 35
     defaultConfig {
@@ -8,5 +11,6 @@ android {
         targetSdk 35
         versionCode 1
         versionName '1.0'
+        buildConfigField 'String', 'ADMIN_URL', "\"${fabzoraAdminUrl}\""
     }
 }
