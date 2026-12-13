@@ -1,6 +1,8 @@
 name: Bootstrap Laravel App
 
 on:
+  push:
+    branches: [laravel-rebuild]
   workflow_dispatch:
 
 permissions:
