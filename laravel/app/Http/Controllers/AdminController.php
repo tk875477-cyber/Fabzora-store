@@ -10,6 +10,7 @@ use App\Models\StorefrontSetting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -74,7 +75,12 @@ class AdminController extends Controller
             'sale_price' => ['nullable', 'numeric', 'min:0', 'lte:price'],
             'stock_quantity' => ['required', 'integer', 'min:0'],
             'image_path' => ['nullable', 'url', 'max:2048'],
+            'image_file' => ['nullable', 'image', 'max:5120'],
         ]);
+        if ($request->hasFile('image_file')) {
+            $data['image_path'] = Storage::disk('public')->putFile('products', $request->file('image_file'));
+        }
+        unset($data['image_file']);
         $data['slug'] = $this->uniqueSlug($data['name']);
         $data['is_active'] = $request->boolean('is_active');
         Product::create($data);
@@ -92,7 +98,15 @@ class AdminController extends Controller
             'price' => ['required', 'numeric', 'min:0'],
             'sale_price' => ['nullable', 'numeric', 'min:0', 'lte:price'],
             'image_path' => ['nullable', 'url', 'max:2048'],
+            'image_file' => ['nullable', 'image', 'max:5120'],
         ]);
+        if ($request->hasFile('image_file')) {
+            if ($product->image_path && ! str_starts_with($product->image_path, 'http')) {
+                Storage::disk('public')->delete($product->image_path);
+            }
+            $data['image_path'] = Storage::disk('public')->putFile('products', $request->file('image_file'));
+        }
+        unset($data['image_file']);
         $data['slug'] = $this->uniqueSlug($data['name'], $product->id);
         $data['is_active'] = $request->boolean('is_active');
         $product->update($data);
@@ -168,7 +182,17 @@ class AdminController extends Controller
 
     public function updateBanner(Request $request): RedirectResponse
     {
-        $data = $request->validate(['banner' => ['nullable', 'url', 'max:2048']]);
+        $data = $request->validate([
+            'banner' => ['nullable', 'url', 'max:2048'],
+            'banner_file' => ['nullable', 'image', 'max:5120'],
+        ]);
+        if ($request->hasFile('banner_file')) {
+            $old = StorefrontSetting::where('key', 'homepage_banner')->value('value');
+            if ($old && ! str_starts_with($old, 'http')) {
+                Storage::disk('public')->delete($old);
+            }
+            $data['banner'] = Storage::disk('public')->putFile('banners', $request->file('banner_file'));
+        }
         StorefrontSetting::updateOrCreate(['key' => 'homepage_banner'], ['value' => $data['banner'] ?? '']);
         return back()->with('success', 'Homepage banner setting saved.');
     }
