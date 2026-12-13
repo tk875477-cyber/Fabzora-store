@@ -154,7 +154,37 @@ class AdminController extends Controller
             'courier' => ['nullable', 'string', 'max:120'],
             'tracking_number' => ['nullable', 'string', 'max:180'],
         ]);
-        $order->update($data);
+        DB::transaction(function () use ($order, $data) {
+            $lockedOrder = Order::whereKey($order->id)->lockForUpdate()->firstOrFail();
+            $wasCancelled = $lockedOrder->status === 'cancelled';
+            $willCancel = $data['status'] === 'cancelled';
+
+            if ($willCancel && ! $wasCancelled) {
+                foreach ($lockedOrder->items as $item) {
+                    if (! $item->product_id) {
+                        continue;
+                    }
+
+                    $product = Product::whereKey($item->product_id)->lockForUpdate()->first();
+                    if (! $product) {
+                        continue;
+                    }
+
+                    $product->increment('stock_quantity', $item->quantity);
+                    InventoryMovement::create([
+                        'product_id' => $product->id,
+                        'movement_type' => 'stock_in',
+                        'quantity' => $item->quantity,
+                        'note' => 'Returned to stock after cancellation of '.$lockedOrder->order_number,
+                        'reference_type' => Order::class,
+                        'reference_id' => $lockedOrder->id,
+                    ]);
+                }
+            }
+
+            $lockedOrder->update($data);
+        });
+
         return back()->with('success', 'Order status updated.');
     }
 
