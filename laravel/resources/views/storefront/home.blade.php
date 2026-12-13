@@ -23,7 +23,7 @@
             <a class="primary-link" href="#products">Shop the collection <span>→</span></a>
             <div class="hero-note"><b>01 / 03</b><span>Curated essentials for modern living</span></div>
         </div>
-        <div class="hero-art">
+        <div class="hero-art" @if(!empty($banner)) style="background-image: url('{{ $banner }}'); background-size: cover; background-position: center" @endif>
             <div class="hero-orbit"></div>
             <div class="hero-panel"><span>FABZORA<br>STUDIO</span><b>FORM<br>MEETS<br>FEELING.</b><small>EST. FOR EVERY DAY</small></div>
             <div class="hero-stamp">FZ<br><small>NEW SEASON</small></div>
