@@ -1,0 +1,39 @@
+name: Bootstrap Laravel App
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scaffold:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out rebuild branch
+        uses: actions/checkout@v4
+        with:
+          ref: laravel-rebuild
+          fetch-depth: 0
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+
+      - name: Create Laravel application in isolated folder
+        run: |
+          if [ -f laravel/artisan ]; then
+            echo "Laravel app already exists; refusing to overwrite it."
+            exit 1
+          fi
+          composer create-project laravel/laravel laravel
+
+      - name: Commit Laravel scaffold
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add laravel
+          git commit -m "build: bootstrap Laravel application in isolated folder"
+          git push origin HEAD:laravel-rebuild
