@@ -110,6 +110,10 @@ class AdminPanelTest extends TestCase
             ->patch('/admin/orders/'.$order->id, ['status' => 'cancelled'])->assertRedirect();
         $this->assertDatabaseHas('products', ['id' => $product->id, 'stock_quantity' => 4]);
         $this->assertSame(1, InventoryMovement::where('note', 'Returned to stock after cancellation of '.$order->order_number)->count());
+
+        $this->withSession(['fabzora_admin' => true])
+            ->patch('/admin/orders/'.$order->id, ['status' => 'confirmed'])->assertStatus(422);
+        $this->assertDatabaseHas('products', ['id' => $product->id, 'stock_quantity' => 4]);
     }
 
     public function test_admin_can_upload_product_and_homepage_images(): void
