@@ -994,3 +994,70 @@ footer .developer-credit a,
 /* Slightly larger highlighted developer name */
 footer .developer-credit a,
 .checkout-footer .developer-credit a{font-size:13px!important;padding:3px 7px!important;letter-spacing:.45px!important}
+
+/* Fabzora checkout: reference-inspired order form layout */
+body.fabzora-checkout{background:#f5f6f8;color:#252525;font-family:"Noto Sans Bengali","DM Sans",sans-serif}
+.checkout-brandbar{height:76px;padding:0 max(5%,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #e8e8e8}
+.checkout-brandbar .brand{font-size:31px;color:#171717;letter-spacing:-1.8px}
+.checkout-brandbar .brand span{color:#e4b800}
+.checkout-home{font-size:13px;font-weight:600;color:#333}
+.checkout-page{max-width:1160px;margin:0 auto;padding:32px 18px 64px}
+.checkout-intro{text-align:center;margin:0 0 26px}
+.checkout-intro h1{font-size:27px;line-height:1.4;font-weight:800;margin:0 0 7px;color:#222}
+.checkout-intro p{margin:0;color:#777;font-size:14px}
+.checkout-layout{grid-template-columns:minmax(0,1.45fr) minmax(300px,.8fr);gap:22px;align-items:start}
+.checkout-panel,.order-summary{background:#fff;border:1px solid #e7e7e7;border-radius:5px;padding:25px;box-shadow:0 2px 12px rgba(0,0,0,.035)}
+.checkout-section{padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid #ededed}
+.checkout-section-title{margin:0 0 18px}
+.checkout-section-title h2,.summary-heading h2{font-family:"DM Sans","Noto Sans Bengali",sans-serif;font-size:18px;font-weight:800;color:#252525;margin:0}
+.checkout-grid{grid-template-columns:1fr;gap:16px}
+.checkout-field{font-size:13px;font-weight:700;color:#333}
+.checkout-field input,.checkout-field select,.checkout-field textarea{margin-top:8px;min-height:48px;padding:13px 14px;border:1px solid #dcdfe3;border-radius:4px;background:#fff;font-family:"Noto Sans Bengali",sans-serif;font-size:14px;color:#292929;outline:none}
+.checkout-field input:focus,.checkout-field select:focus,.checkout-field textarea:focus{border-color:#888;box-shadow:0 0 0 2px rgba(0,0,0,.04)}
+.checkout-field textarea{min-height:94px}
+.location-results{z-index:5}
+.checkout-delivery-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checkout-delivery-option{display:flex;align-items:center;gap:11px;border:1px solid #e1e3e6;border-radius:4px;padding:14px 12px;background:#fafafa}
+.delivery-radio{width:17px;height:17px;border:2px solid #aaa;border-radius:50%;flex:none}
+.checkout-delivery-option strong,.checkout-delivery-option small{display:block}
+.checkout-delivery-option strong{font-size:13px}
+.checkout-delivery-option small{font-size:12px;color:#777;margin-top:3px}
+.checkout-delivery-note{font-size:11px;color:#777;line-height:1.6;margin:12px 0 0}
+.checkout-submit{width:100%;min-height:50px;margin-top:3px;justify-content:center;border-radius:4px;background:#252525;font-family:"Noto Sans Bengali",sans-serif;font-size:15px;font-weight:700}
+.summary-heading{padding-bottom:16px;border-bottom:1px solid #eee;margin-bottom:8px}
+.checkout-item{grid-template-columns:64px minmax(0,1fr) auto;gap:12px;padding:14px 0;font-size:12px}
+.checkout-item img{width:64px;height:76px;border-radius:3px}
+.checkout-item-info strong{font-size:13px;line-height:1.5}
+.checkout-item p{font-size:11px;line-height:1.5}
+.checkout-remove{font-size:10px}
+.checkout-summary-lines{border-top:1px solid #eee;margin-top:12px;padding-top:4px}
+.checkout-totals{font-size:13px;margin-top:14px;gap:12px}
+.checkout-totals strong{text-align:right}
+.checkout-total{font-size:16px;padding-top:14px;border-top:1px solid #eee}
+.checkout-cod{background:#f7f7f7;border:1px solid #ededed;border-radius:4px;margin-top:20px;padding:14px;font-size:12px}
+.checkout-cod p{margin:5px 0 0;color:#777;font-size:11px}
+.checkout-footer{max-width:1160px;margin:0 auto;padding:24px 18px;border-top:1px solid #e6e6e6;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.checkout-footer small{font-size:10px;letter-spacing:.2px;color:#777}
+.checkout-footer .developer-credit{margin:0;font-size:11px;letter-spacing:.2px;color:#777}
+.checkout-footer .developer-credit a{display:inline-block;background:#f5df62;color:#171717!important;padding:3px 7px;font-family:Manrope,Arial,sans-serif;font-size:13px;font-weight:800;letter-spacing:.35px;text-transform:uppercase;text-decoration:none}
+@media(max-width:760px){
+ .checkout-brandbar{height:64px;padding:0 15px}
+ .checkout-brandbar .brand{font-size:27px}
+ .checkout-home{font-size:11px}
+ .checkout-page{padding:22px 12px 38px}
+ .checkout-intro{margin-bottom:18px}
+ .checkout-intro h1{font-size:22px}
+ .checkout-intro p{font-size:12px}
+ .checkout-layout{grid-template-columns:1fr;gap:14px}
+ .checkout-panel,.order-summary{padding:17px 14px}
+ .order-summary{order:0}
+ .checkout-section-title h2,.summary-heading h2{font-size:16px}
+ .checkout-delivery-options{grid-template-columns:1fr 1fr;gap:8px}
+ .checkout-delivery-option{padding:11px 8px;gap:7px}
+ .checkout-delivery-option strong{font-size:11px}
+ .checkout-delivery-option small{font-size:10px}
+ .checkout-field{font-size:12px}
+ .checkout-field input,.checkout-field select,.checkout-field textarea{font-size:13px}
+ .checkout-footer{padding:22px 14px;flex-direction:column;align-items:flex-start}
+ .checkout-footer .developer-credit{align-self:flex-end;text-align:right}
+}
