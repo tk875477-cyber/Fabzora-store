@@ -2,13 +2,13 @@
 (() => {
   const header=document.querySelector(".site-header");
   const grid=document.getElementById("product-grid");
-  if(!header||!grid)return;
+  if(!header)return;
   const toggle=document.createElement("button");
   toggle.type="button";toggle.className="menu-toggle";toggle.setAttribute("aria-label","Open menu");toggle.setAttribute("aria-expanded","false");toggle.innerHTML="☰";
   header.insertBefore(toggle,header.firstChild);
   const searchButton=header.querySelector(".search-toggle");
   const searchInput=document.createElement("input");searchInput.type="search";searchInput.id="fabzora-name-search";searchInput.className="header-name-search";searchInput.placeholder="Search products";searchInput.setAttribute("aria-label","Search products by name");
-  if(searchButton){header.insertBefore(searchButton,toggle.nextSibling);header.insertBefore(searchInput,searchButton.nextSibling);searchButton.setAttribute("aria-label","Show product search");searchButton.addEventListener("click",()=>{searchInput.classList.toggle("is-open");if(searchInput.classList.contains("is-open"))searchInput.focus();else{searchInput.value="";searchInput.dispatchEvent(new Event("input"));}});}
+  if(searchButton){header.insertBefore(searchButton,toggle.nextSibling);header.insertBefore(searchInput,searchButton.nextSibling);searchButton.setAttribute("aria-label","Show product search");searchButton.addEventListener("click",()=>{searchInput.classList.toggle("is-open");if(searchInput.classList.contains("is-open"))searchInput.focus();else{searchInput.value="";searchInput.dispatchEvent(new Event("input"));}});searchInput.addEventListener("keydown",e=>{if(e.key==="Enter"&&searchInput.value.trim())location.href="./index.html?search="+encodeURIComponent(searchInput.value.trim());});}
   const shade=document.createElement("div");shade.className="menu-shade";
   const drawer=document.createElement("aside");drawer.className="category-drawer";drawer.setAttribute("aria-label","Store menu");drawer.setAttribute("aria-hidden","true");
   drawer.innerHTML='<div class="category-drawer-head"><a class="brand" href="./">fabzora<span>.</span></a><button class="category-drawer-close" type="button" aria-label="Close menu">×</button></div><nav class="category-drawer-body"><p class="category-drawer-label">MENU</p><button class="category-drawer-link" data-menu-action="home">Home <span>›</span></button><button class="category-drawer-link" data-menu-action="products">Products <span>›</span></button><button class="category-drawer-link" data-menu-action="cart">Cart <span>›</span></button><p class="category-drawer-label">SHOP BY CATEGORY</p><div class="category-drawer-categories" id="drawer-categories"><p class="category-loading">Loading categories…</p></div><p class="category-drawer-label">INFORMATION</p><a class="category-drawer-link" href="tel:09611332822">Contact <span>›</span></a></nav>';
