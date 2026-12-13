@@ -719,3 +719,78 @@ body.cart-popup-open{overflow:hidden}
   .fabzora-product .product-page-actions{grid-template-columns:1fr 1fr!important}
   .fabzora-product .product-page-actions button{min-height:48px!important;padding:10px 5px!important;font-size:10px!important}
 }
+
+
+/* Compact product listing cards and red homepage prices */
+#product-grid .product-meta>span{color:#d00000!important;}
+#product-grid .product-meta{flex:0 0 auto!important;margin-top:7px!important;}
+#product-grid .product-meta strong{min-height:0!important;display:block!important;line-height:1.3!important;}
+#product-grid .product-card{height:auto!important;padding:6px!important;}
+#product-grid .quick-add.shop-now{margin-top:8px!important;}
+
+/* Product detail: quantity left + Add to Cart right, Shop Now full width below */
+.fabzora-product .product-page-quantity-actions{
+ display:grid!important;
+ grid-template-columns:auto minmax(92px,auto) minmax(130px,1fr);
+ align-items:center;
+ justify-content:stretch;
+ gap:10px;
+ padding:10px 0!important;
+}
+.fabzora-product .product-page-quantity-control{
+ display:flex;
+ align-items:center;
+ justify-self:start;
+ border:1px solid #dedbd5;
+ height:42px;
+}
+.fabzora-product .product-page-quantity-actions .product-add-cart{
+ min-height:44px;
+ width:100%;
+ padding:8px 10px;
+ border:1px solid #24231f;
+ background:#fff;
+ color:#24231f;
+ font-size:12px;
+ font-weight:700;
+ letter-spacing:.5px;
+ cursor:pointer;
+ white-space:nowrap;
+}
+.fabzora-product .product-page-actions{
+ display:block!important;
+ margin:7px 0 0!important;
+}
+.fabzora-product .product-page-actions .product-shop-now{
+ display:flex;
+ width:100%;
+ min-height:52px;
+ justify-content:center;
+ align-items:center;
+ padding:12px 16px;
+ font-size:13px;
+ font-weight:700;
+}
+.fabzora-product .product-page-info h1{margin-bottom:7px!important;}
+.fabzora-product .product-page-price-row{margin-bottom:9px!important;}
+.fabzora-product .product-page-options{padding-top:10px!important;margin-bottom:10px!important;}
+.fabzora-product .product-page-color{margin-bottom:10px!important;}
+.fabzora-product .product-page-benefits{margin-top:9px!important;}
+.fabzora-product .product-page-benefits>div{padding:8px 0!important;}
+@media(max-width:760px){
+ .fabzora-product .product-page-quantity-actions{
+  grid-template-columns:auto minmax(84px,auto) minmax(110px,1fr);
+  gap:7px;
+ }
+ .fabzora-product .product-page-quantity-actions>span{font-size:12px;}
+ .fabzora-product .product-page-quantity-control button{width:31px!important;}
+ .fabzora-product .product-page-quantity-control output{min-width:25px!important;}
+ .fabzora-product .product-page-quantity-actions .product-add-cart{font-size:10px;padding:7px 5px;min-height:42px;}
+ .fabzora-product .product-page-actions{margin-top:6px!important;}
+ .fabzora-product .product-page-actions .product-shop-now{min-height:48px;}
+}
+@media(max-width:370px){
+ .fabzora-product .product-page-quantity-actions{grid-template-columns:auto minmax(78px,auto) minmax(96px,1fr);gap:5px;}
+ .fabzora-product .product-page-quantity-actions>span{font-size:11px;}
+ .fabzora-product .product-page-quantity-actions .product-add-cart{font-size:9px;}
+}
