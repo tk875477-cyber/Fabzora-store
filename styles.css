@@ -1061,3 +1061,49 @@ body.fabzora-checkout{background:#f5f6f8;color:#252525;font-family:"Noto Sans Be
  .checkout-footer{padding:22px 14px;flex-direction:column;align-items:flex-start}
  .checkout-footer .developer-credit{align-self:flex-end;text-align:right}
 }
+
+
+/* FINAL: Keep every storefront product image portrait 4:5 on every screen.
+   This applies to current and newly added products automatically. */
+.product-grid .product-image,
+.products-grid .product-image,
+.product-card .product-image{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:4 / 5!important;
+  max-height:none!important;
+  overflow:hidden!important;
+}
+.product-grid .product-image img,
+.products-grid .product-image img,
+.product-card .product-image img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  aspect-ratio:4 / 5!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
+.product-page-main,
+.product-page-image-frame,
+.detail-main-image{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:4 / 5!important;
+  max-height:none!important;
+  object-fit:cover!important;
+}
+.product-page-thumbs button,
+.detail-thumbnails button{
+  aspect-ratio:4 / 5!important;
+  height:auto!important;
+  overflow:hidden!important;
+}
+.product-page-thumbs img,
+.detail-thumbnails img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+}
