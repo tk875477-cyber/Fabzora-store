@@ -1300,3 +1300,15 @@ body.fabzora-header-scroll-away .site-header.reference-header,
   body.fabzora-header-scroll-away .site-header.reference-header,
   .checkout-brandbar{position:relative!important;top:auto!important}
 }
+
+
+/* Final page-specific behavior: sticky only on normal Home/Product browsing */
+.fabzora-checkout .checkout-brandbar{
+  position:static!important;
+  top:auto!important;
+  z-index:auto!important;
+}
+body.fabzora-header-scroll-away .site-header.reference-header{
+  position:relative!important;
+  top:auto!important;
+}
