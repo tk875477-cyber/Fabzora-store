@@ -66,3 +66,29 @@
  .site-header .search-toggle{width:27px;flex-basis:27px;font-size:23px}
  .site-header .header-name-search{left:calc(5% + 34px);width:min(160px,48vw);font-size:11px}
 }
+
+
+/* Keep the search control to the left of the centered Fabzora wordmark */
+.site-header.reference-header>.search-toggle{
+  position:absolute!important;
+  left:calc(6.2% + 42px)!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  z-index:5!important;
+}
+.site-header.reference-header>.header-name-search{
+  left:calc(6.2% + 72px)!important;
+  top:calc(100% + 5px)!important;
+}
+@media(max-width:760px){
+  .site-header.reference-header>.search-toggle{
+    left:calc(4% + 36px)!important;
+    top:50%!important;
+    transform:translateY(-50%)!important;
+  }
+  .site-header.reference-header>.header-name-search{
+    left:calc(4% + 64px)!important;
+    top:calc(100% + 5px)!important;
+    width:min(160px,48vw)!important;
+  }
+}
