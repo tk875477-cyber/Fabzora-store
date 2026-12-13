@@ -1286,3 +1286,17 @@ body.fabzora-checkout{background:#f5f6f8;color:#252525;font-family:"Noto Sans Be
   .site-header.reference-header>.brand{position:absolute!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%)!important}
   .checkout-brandbar{position:sticky!important;top:0!important}
 }
+
+
+/* Menu/Search interactions and Checkout: let the header scroll away normally */
+body.fabzora-header-scroll-away .site-header.reference-header,
+.checkout-brandbar{
+  position:relative!important;
+  top:auto!important;
+  z-index:2!important;
+  box-shadow:none!important;
+}
+@media(max-width:760px){
+  body.fabzora-header-scroll-away .site-header.reference-header,
+  .checkout-brandbar{position:relative!important;top:auto!important}
+}
