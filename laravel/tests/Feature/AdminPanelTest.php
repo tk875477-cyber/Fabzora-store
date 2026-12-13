@@ -156,4 +156,62 @@ class AdminPanelTest extends TestCase
             'quantity' => 4,
         ]);
     }
+
+    public function test_customer_can_place_cod_order_and_stock_is_reserved(): void
+    {
+        $product = Product::create([
+            'name' => 'Checkout Shirt',
+            'slug' => 'checkout-shirt',
+            'price' => 700,
+            'stock_quantity' => 5,
+            'is_active' => true,
+        ]);
+
+        $response = $this->post('/checkout', [
+            'product_id' => $product->id,
+            'quantity' => 2,
+            'customer_name' => 'Checkout Customer',
+            'phone' => '01700000000',
+            'address' => 'House 1, Dhaka',
+            'district' => 'Dhaka',
+        ]);
+
+        $order = Order::firstOrFail();
+        $response->assertRedirect('/order/'.$order->order_number.'/success');
+        $this->assertDatabaseHas('orders', [
+            'id' => $order->id,
+            'payment_method' => 'cod',
+            'status' => 'pending',
+            'total' => 1480,
+        ]);
+        $this->assertDatabaseHas('products', ['id' => $product->id, 'stock_quantity' => 3]);
+        $this->assertDatabaseHas('inventory_movements', [
+            'product_id' => $product->id,
+            'movement_type' => 'sale',
+            'quantity' => 2,
+        ]);
+    }
+
+    public function test_checkout_rejects_quantity_above_available_stock(): void
+    {
+        $product = Product::create([
+            'name' => 'Low Stock Shirt',
+            'slug' => 'low-stock-shirt',
+            'price' => 700,
+            'stock_quantity' => 1,
+            'is_active' => true,
+        ]);
+
+        $this->from('/product/'.$product->slug)->post('/checkout', [
+            'product_id' => $product->id,
+            'quantity' => 2,
+            'customer_name' => 'Checkout Customer',
+            'phone' => '01700000000',
+            'address' => 'House 1, Dhaka',
+        ])->assertRedirect('/product/'.$product->slug)
+            ->assertSessionHasErrors('quantity');
+
+        $this->assertDatabaseCount('orders', 0);
+        $this->assertDatabaseHas('products', ['id' => $product->id, 'stock_quantity' => 1]);
+    }
 }
