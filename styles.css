@@ -1221,3 +1221,20 @@ body.fabzora-checkout{background:#f5f6f8;color:#252525;font-family:"Noto Sans Be
     z-index:10000!important;
   }
 }
+
+
+/* Keep Menu, Search and Cart in their original header positions; only the wordmark stays fixed */
+.site-header.reference-header>.menu-toggle,
+.site-header.reference-header>.header-actions,
+.site-header.reference-header>.search-toggle,
+.site-header.reference-header .cart-button{
+  position:relative!important;
+  top:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  left:auto!important;
+  transform:none!important;
+  z-index:2!important;
+}
+.site-header.reference-header>.menu-toggle{margin-right:0!important}
+.site-header.reference-header>.header-actions{margin-left:auto!important}
