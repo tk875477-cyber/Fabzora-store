@@ -8,6 +8,7 @@ use App\Models\InventoryMovement;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
+use App\Models\StorefrontSetting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -21,6 +22,7 @@ class StorefrontController extends Controller
         return view('storefront.home', [
             'categories' => Category::query()->where('is_active', true)->orderBy('sort_order')->get(),
             'products' => Product::query()->with('category')->where('is_active', true)->latest()->paginate(12),
+            'banner' => StorefrontSetting::where('key', 'homepage_banner')->value('value'),
         ]);
     }
 
