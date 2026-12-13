@@ -975,3 +975,12 @@ body.cart-popup-open{overflow:hidden}
  .fabzora-checkout .checkout-item-info strong{font-size:14px}
  .fabzora-checkout .checkout-item-info p{font-size:12px}
 }
+
+
+/* Storex-style minimal developer credit across storefront pages */
+footer .developer-credit,
+.checkout-footer .developer-credit{display:block!important;margin:12px 0 0!important;padding:0!important;text-align:center!important;align-self:center!important;font-family:Manrope,Arial,sans-serif!important;font-size:10px!important;font-weight:500!important;line-height:1.5!important;letter-spacing:.1px!important;color:inherit!important;background:none!important}
+footer .developer-credit a,
+.checkout-footer .developer-credit a{display:inline!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;color:inherit!important;font-family:Manrope,Arial,sans-serif!important;font-size:10px!important;font-weight:700!important;letter-spacing:.1px!important;text-decoration:none!important}
+.checkout-footer{max-width:1120px;margin:0 auto;padding:22px 18px 26px;text-align:center;color:#777;font-family:Manrope,Arial,sans-serif;font-size:10px}
+.checkout-footer .developer-credit{color:#777!important}
