@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Your cart — Fabzora</title><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">@vite(['resources/css/app.css'])</head>
+<body class="store-body">
+<header class="site-header"><a class="wordmark" href="{{ route('home') }}">F<span>Z</span></a><nav><a href="{{ route('home') }}#products">Continue shopping</a></nav><a class="header-cta" href="{{ route('cart.index') }}">Cart ({{ $cartCount }})</a></header>
+<main class="cart-wrap"><p class="eyebrow">YOUR SELECTION</p><h1>Your shopping cart</h1>
+@if(session('success'))<p class="cart-alert">{{ session('success') }}</p>@endif
+@if($errors->any())<p class="cart-alert">{{ $errors->first() }}</p>@endif
+@if($items->isEmpty())
+<div class="cart-empty"><h2>Your cart is waiting.</h2><p>Discover something you love and add it here.</p><a class="primary-link" href="{{ route('home') }}#products">Explore products →</a></div>
+@else
+<div class="cart-layout"><section class="cart-items">
+@foreach($items as $id => $item)
+<article class="cart-item"><div class="cart-thumb">@if($item['product']->image_path)<img src="{{ str_starts_with($item['product']->image_path, 'http') ? $item['product']->image_path : asset('storage/'.$item['product']->image_path) }}" alt="{{ $item['product']->name }}">@else<span>FZ</span>@endif</div><div class="cart-item-info"><h2>{{ $item['product']->name }}</h2><p>৳{{ number_format((float)($item['product']->sale_price ?? $item['product']->price),0) }} each</p><div class="cart-actions"><form method="POST" action="{{ route('cart.update',$id) }}">@csrf @method('PATCH')<input type="number" name="quantity" min="1" max="20" value="{{ $item['quantity'] }}" aria-label="Quantity"><button class="btn-light">Update</button></form><form method="POST" action="{{ route('cart.remove',$id) }}">@csrf @method('DELETE')<button class="remove-link">Remove</button></form></div></div><b>৳{{ number_format($item['line_total'],0) }}</b></article>
+@endforeach
+</section><aside class="cart-summary"><h2>Order summary</h2><div><span>Subtotal</span><b>৳{{ number_format($subtotal,0) }}</b></div><div><span>Delivery</span><b>৳{{ number_format($deliveryFee,0) }}</b></div><div class="cart-total"><span>Total</span><b>৳{{ number_format($subtotal+$deliveryFee,0) }}</b></div><form method="POST" action="{{ route('checkout') }}" class="checkout-form">@csrf<h3>Delivery details</h3><label>Full name<input name="customer_name" placeholder="Your full name" required maxlength="120"></label><label>Phone number<input name="phone" placeholder="01XXXXXXXXX" required maxlength="30"></label><label>Delivery address<textarea name="address" placeholder="House, road, area" required></textarea></label><label>District (optional)<input name="district" placeholder="Your district"></label><div class="cod-note">CASH ON DELIVERY <span>Pay when your order arrives.</span></div><button type="submit">Place COD order <span>→</span></button></form></aside></div>
+@endif
+</main><footer><a class="wordmark" href="{{ route('home') }}">F<span>Z</span></a><small>© {{ date('Y') }} FABZORA.</small></footer></body></html>
