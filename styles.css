@@ -1124,3 +1124,30 @@ body.fabzora-checkout{background:#f5f6f8;color:#252525;font-family:"Noto Sans Be
  .fabzora-whatsapp{right:14px!important;bottom:16px!important;min-height:48px!important;padding:0 15px!important;gap:7px!important}
  .fabzora-whatsapp svg{width:23px!important;height:23px!important}
 }
+
+
+/* Center the welcome message at the very top on homepage and product page */
+.reference-topbar{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:2px!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:42px!important;
+  padding:5px 12px!important;
+  text-align:center!important;
+}
+.reference-topbar>span{
+  display:block!important;
+  width:100%!important;
+  text-align:center!important;
+  font-size:10px!important;
+  line-height:1.35!important;
+  letter-spacing:.35px!important;
+}
+@media(max-width:760px){
+  .reference-topbar{min-height:42px!important;padding:5px 10px!important}
+  .reference-topbar>span{display:block!important;font-size:10px!important}
+}
