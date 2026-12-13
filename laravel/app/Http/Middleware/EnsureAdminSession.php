@@ -10,7 +10,7 @@ class EnsureAdminSession
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (! $request->session()->boolean('fabzora_admin')) {
+        if (! $request->session()->get('fabzora_admin', false)) {
             return redirect()->route('admin.login');
         }
 
