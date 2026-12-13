@@ -19,23 +19,28 @@ jobs:
           fetch-depth: 0
 
       - name: Set up PHP
+        if: ${{ hashFiles('laravel/artisan') == '' }}
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
           tools: composer:v2
 
-      - name: Create Laravel application in isolated folder
+      - name: Create Laravel application only when missing
         run: |
           if [ -f laravel/artisan ]; then
-            echo "Laravel app already exists; refusing to overwrite it."
-            exit 1
+            echo "Laravel application already exists; scaffold step skipped."
+          else
+            composer create-project laravel/laravel laravel
           fi
-          composer create-project laravel/laravel laravel
 
-      - name: Commit Laravel scaffold
+      - name: Commit generated Laravel scaffold when needed
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add laravel
-          git commit -m "build: bootstrap Laravel application in isolated folder"
-          git push origin HEAD:laravel-rebuild
+          if git diff --cached --quiet; then
+            echo "No scaffold changes to commit."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "build: bootstrap Laravel application in isolated folder"
+            git push origin HEAD:laravel-rebuild
+          fi
