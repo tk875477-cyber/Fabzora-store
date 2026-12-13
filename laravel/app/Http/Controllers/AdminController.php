@@ -107,6 +107,9 @@ class AdminController extends Controller
             $data['image_path'] = Storage::disk('public')->putFile('products', $request->file('image_file'));
         }
         unset($data['image_file']);
+        if (! $request->filled('image_path') && ! $request->hasFile('image_file')) {
+            unset($data['image_path']);
+        }
         $data['slug'] = $this->uniqueSlug($data['name'], $product->id);
         $data['is_active'] = $request->boolean('is_active');
         $product->update($data);
@@ -193,7 +196,9 @@ class AdminController extends Controller
             }
             $data['banner'] = Storage::disk('public')->putFile('banners', $request->file('banner_file'));
         }
-        StorefrontSetting::updateOrCreate(['key' => 'homepage_banner'], ['value' => $data['banner'] ?? '']);
+        if ($request->hasFile('banner_file') || $request->filled('banner')) {
+            StorefrontSetting::updateOrCreate(['key' => 'homepage_banner'], ['value' => $data['banner']]);
+        }
         return back()->with('success', 'Homepage banner setting saved.');
     }
 
