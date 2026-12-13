@@ -12,6 +12,7 @@ use App\Models\StorefrontSetting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 use Illuminate\Validation\ValidationException;
 
@@ -22,8 +23,18 @@ class StorefrontController extends Controller
         return view('storefront.home', [
             'categories' => Category::query()->where('is_active', true)->orderBy('sort_order')->get(),
             'products' => Product::query()->with('category')->where('is_active', true)->latest()->paginate(12),
-            'banner' => StorefrontSetting::where('key', 'homepage_banner')->value('value'),
+            'banner' => $this->bannerUrl(),
         ]);
+    }
+
+    private function bannerUrl(): ?string
+    {
+        $banner = StorefrontSetting::where('key', 'homepage_banner')->value('value');
+        if (! $banner) {
+            return null;
+        }
+
+        return str_starts_with($banner, 'http') ? $banner : Storage::disk('public')->url($banner);
     }
 
     public function show(string $slug): View
