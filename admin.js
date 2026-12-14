@@ -77,7 +77,8 @@ document.getElementById("mohasagor-scan")?.addEventListener("click",async()=>{
           const sellingPrice=Number(priceInput?.value);
           const rawImages=p.images||p.gallery||p.photos||[];
           const firstImage=Array.isArray(rawImages)?rawImages[0]:rawImages;
-          const image=String(p.image||p.img||p.image_url||p.product_image||p.thumbnail||p.photo||firstImage||"").trim();
+          const imageValue=p.image||p.img||p.image_url||p.product_image||p.thumbnail||p.photo||firstImage||"";
+          const image=String(typeof imageValue==="object"?(imageValue.url||imageValue.src||imageValue.original||""):imageValue).trim();
           if(!name||!Number.isFinite(sellingPrice)||sellingPrice<=0||!image){skipped++;continue;}
           if(existingNames.has(name.toLowerCase())){skipped++;continue;}
           const supplierPrice=Number(p.price||p.sale_price||0);
