@@ -47,3 +47,13 @@ footer{background:#f7f8fa}
 }
 /* Fabzora emblem and wordmark lockup */
 .brand-lockup{display:inline-flex;align-items:center;gap:10px;text-decoration:none!important;white-space:nowrap}.brand-lockup .fabzora-mark{display:block;width:42px;height:29px;fill:#000!important;color:#000!important;flex:0 0 auto}.reference-header .brand-lockup{font-size:29px!important;letter-spacing:-1.4px!important;font-weight:800}.footer-brand .fabzora-mark{width:36px;height:24px}.footer-brand span{font:800 25px Manrope,sans-serif;letter-spacing:-1.5px;color:#000}@media(max-width:760px){.reference-header .brand-lockup{font-size:25px!important;gap:8px}.brand-lockup .fabzora-mark{width:36px;height:25px}}
+
+/* Keep the logo mark to the LEFT of the FabZora wordmark */
+.site-header.reference-header a.brand.brand-lockup,
+footer a.brand.brand-lockup{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;width:max-content!important;max-width:100%;white-space:nowrap!important;}
+.site-header.reference-header .brand-lockup .fabzora-mark,
+footer .brand-lockup .fabzora-mark{display:block!important;position:static!important;order:0!important;flex:0 0 36px!important;width:36px!important;height:25px!important;margin:0!important;}
+.site-header.reference-header .brand-lockup span,
+footer .brand-lockup span{display:inline-block!important;position:static!important;order:1!important;flex:0 0 auto!important;color:#000!important;white-space:nowrap!important;line-height:1!important;}
+.site-header.reference-header .brand-lockup{color:#000!important;}
+@media(max-width:760px){.site-header.reference-header .brand-lockup{gap:8px!important}.site-header.reference-header .brand-lockup .fabzora-mark{flex-basis:32px!important;width:32px!important;height:22px!important}}
