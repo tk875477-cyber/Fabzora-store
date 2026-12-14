@@ -43,10 +43,56 @@ document.getElementById("mohasagor-scan")?.addEventListener("click",async()=>{
     const uncertain=candidates.filter(p=>!maleEvidence.test(String(p.name||"")+" "+String(p.category||"")));
     status.textContent="Scan complete: "+all.length+" supplier products checked.";
     const summary=document.createElement("p");summary.textContent="Clothing candidates: "+candidates.length+" · Explicit men's matches: "+explicit.length+" · Needs manual gender review: "+uncertain.length+". No products were imported or removed.";out.appendChild(summary);
-    const list=document.createElement("ol");
-    candidates.slice(0,100).forEach(p=>{const li=document.createElement("li");li.textContent=(maleEvidence.test(String(p.name||"")+" "+String(p.category||""))?"Men's match: ":"Review gender: ")+String(p.name||"Unnamed product")+" — "+String(p.category||"No category")+" — ৳"+String(p.sale_price||p.price||"");list.appendChild(li);});
+    const list=document.createElement("div");
+    list.className="mohasagor-candidate-list";
+    const rows=candidates.slice(0,100);
+    rows.forEach((p,index)=>{
+      const male=maleEvidence.test(String(p.name||"")+" "+String(p.category||""));
+      const row=document.createElement("div");row.className="mohasagor-candidate";
+      const label=document.createElement("label");
+      const check=document.createElement("input");check.type="checkbox";check.dataset.importIndex=String(index);check.checked=male;
+      const title=document.createElement("strong");title.textContent=String(p.name||"Unnamed product");
+      const meta=document.createElement("small");meta.textContent=(male?"Men's match":"Manual gender review")+" · "+String(p.category||"No category")+" · Supplier price: ৳"+String(p.sale_price||p.price||"—");
+      label.append(check,title,meta);
+      const priceLabel=document.createElement("label");priceLabel.textContent="FabZora selling price (৳)";
+      const price=document.createElement("input");price.type="number";price.min="1";price.step="1";price.required=true;price.dataset.sellPrice=String(index);price.value=String(p.sale_price||p.price||"");
+      priceLabel.appendChild(price);row.append(label,priceLabel);list.appendChild(row);
+    });
     out.appendChild(list);
     if(candidates.length>100){const more=document.createElement("p");more.textContent="Showing first 100 candidates only.";out.appendChild(more);}
+    const importButton=document.createElement("button");importButton.type="button";importButton.className="primary";importButton.textContent="Import selected products to FabZora";
+    importButton.addEventListener("click",async()=>{
+      const selected=Array.from(list.querySelectorAll('input[type="checkbox"]:checked'));
+      if(!selected.length){status.textContent="Select at least one product. Products marked for gender review must be checked manually.";return;}
+      importButton.disabled=true;let imported=0,skipped=0,failed=0;
+      status.textContent="Preparing "+selected.length+" selected product(s)…";
+      try{
+        const existingResult=await db.from("products").select("id,name");
+        if(existingResult.error)throw new Error("Could not check existing products: "+existingResult.error.message);
+        const existingNames=new Set((existingResult.data||[]).map(x=>String(x.name||"").trim().toLowerCase()));
+        for(const checkbox of selected){
+          const index=Number(checkbox.dataset.importIndex),p=rows[index];
+          const name=String(p.name||"").trim();
+          const priceInput=list.querySelector('[data-sell-price="'+index+'"]');
+          const sellingPrice=Number(priceInput?.value);
+          const rawImages=p.images||p.gallery||p.photos||[];
+          const firstImage=Array.isArray(rawImages)?rawImages[0]:rawImages;
+          const image=String(p.image||p.img||p.image_url||p.product_image||p.thumbnail||p.photo||firstImage||"").trim();
+          if(!name||!Number.isFinite(sellingPrice)||sellingPrice<=0||!image){skipped++;continue;}
+          if(existingNames.has(name.toLowerCase())){skipped++;continue;}
+          const supplierPrice=Number(p.price||p.sale_price||0);
+          const description=String(p.description||p.descr||p.details||"").trim();
+          const payload={name,cat:"Men",price:sellingPrice,old_price:supplierPrice>sellingPrice?supplierPrice:null,descr:description||null,img:image,images:[image],sizes:Array.isArray(p.sizes)?p.sizes:[],colors:Array.isArray(p.colors)?p.colors:[],stock_quantity:Math.max(0,Number(p.stock_quantity||p.stock||0)),is_active:false,sold_out:[]};
+          const result=await db.from("products").insert(payload);
+          if(result.error){failed++;continue;}
+          existingNames.add(name.toLowerCase());imported++;
+        }
+        status.textContent="Import finished: "+imported+" added as inactive drafts, "+skipped+" skipped (duplicate/missing image or invalid price), "+failed+" failed. Review products in Admin before activating them.";
+        await loadProducts();
+      }catch(error){status.textContent="Import stopped: "+error.message+" Imported so far: "+imported+".";}
+      finally{importButton.disabled=false;}
+    });
+    out.appendChild(importButton);
   }catch(error){status.textContent="Scan failed: "+error.message;}
   finally{button.disabled=false;}
 });
