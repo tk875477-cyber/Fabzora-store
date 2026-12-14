@@ -1366,3 +1366,7 @@ body.fabzora-header-scroll-away .site-header.reference-header{
  .brand-lockup .fabzora-mark{width:48px!important;height:30px!important;flex-basis:48px!important}
  .brand-lockup span{font-size:30px!important;letter-spacing:-1.3px!important}
 }
+
+/* Match the centered brand position on the product detail page */
+.fabzora-product .site-header.reference-header{position:relative!important}
+.fabzora-product .site-header.reference-header>.brand.brand-lockup{position:absolute!important;left:calc(50% - 12px)!important;top:50%!important;transform:translate(-50%,-50%)!important;margin:0!important;z-index:3!important}
