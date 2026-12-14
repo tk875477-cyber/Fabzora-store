@@ -57,3 +57,13 @@ footer .brand-lockup .fabzora-mark{display:block!important;position:static!impor
 footer .brand-lockup span{display:inline-block!important;position:static!important;order:1!important;flex:0 0 auto!important;color:#000!important;white-space:nowrap!important;line-height:1!important;}
 .site-header.reference-header .brand-lockup{color:#000!important;}
 @media(max-width:760px){.site-header.reference-header .brand-lockup{gap:8px!important}.site-header.reference-header .brand-lockup .fabzora-mark{flex-basis:32px!important;width:32px!important;height:22px!important}}
+
+/* Larger, balanced header brand lockup */
+.site-header.reference-header .brand-lockup{gap:12px!important;align-items:center!important}
+.site-header.reference-header .brand-lockup .fabzora-mark{width:58px!important;height:36px!important;flex-basis:58px!important}
+.site-header.reference-header .brand-lockup span{font-family:Manrope,sans-serif!important;font-size:36px!important;font-weight:900!important;letter-spacing:-1.7px!important;line-height:1!important;color:#000!important}
+@media(max-width:760px){
+ .site-header.reference-header .brand-lockup{gap:9px!important}
+ .site-header.reference-header .brand-lockup .fabzora-mark{width:48px!important;height:30px!important;flex-basis:48px!important}
+ .site-header.reference-header .brand-lockup span{font-size:30px!important;letter-spacing:-1.3px!important}
+}
