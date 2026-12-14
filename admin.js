@@ -19,4 +19,36 @@ document.getElementById("choose-photos").addEventListener("click",()=>{form.elem
 form.elements.photos.addEventListener("change",()=>{const files=Array.from(form.elements.photos.files||[]),preview=document.getElementById("photo-preview");preview.innerHTML="";document.getElementById("photo-count").textContent=files.length?files.length+" photo(s) selected":"No photos selected";if(files.length>5){showMessage(document.getElementById("form-message"),"Select no more than 5 photos.");form.elements.photos.value="";return;}showMessage(document.getElementById("form-message"),"");files.forEach(file=>{const img=document.createElement("img");img.alt="Selected product photo";img.src=URL.createObjectURL(file);preview.appendChild(img);});});
 list.addEventListener("click",async e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(edit){const p=products.find(x=>x.id===Number(edit.dataset.edit));if(!p)return;for(const[k,v]of Object.entries({id:p.id,name:p.name,category:p.category,price:p.price,sale_price:p.sale_price,description:p.description,sizes:p.sizes.join(", "),colors:p.colors.join(", "),stock_quantity:p.stock_quantity,image:p.image}))if(form.elements[k])form.elements[k].value=v??"";currentImages=p.images.slice();form.elements.photos.value="";document.getElementById("photo-preview").innerHTML=currentImages.map(src=>'<img src="'+src+'" alt="Current product photo">').join("");form.hidden=false;form.scrollIntoView({behavior:"smooth",block:"start"});}if(del&&confirm("Delete this product?")){const{error}=await db.from("products").delete().eq("id",Number(del.dataset.delete));if(error){alert("Delete failed: "+error.message);return;}await loadProducts();}});
 document.getElementById("orders-list").addEventListener("change",async e=>{const s=e.target.closest("[data-status]");if(!s)return;const{error}=await db.from("orders").update({status:s.value}).eq("id",Number(s.dataset.status));if(error){alert("Status update failed: "+error.message);await loadOrders();}});
+
+document.getElementById("mohasagor-scan")?.addEventListener("click",async()=>{
+  const button=document.getElementById("mohasagor-scan"),status=document.getElementById("mohasagor-scan-status"),out=document.getElementById("mohasagor-scan-results");
+  const session=(await db.auth.getSession()).data.session;
+  if(!session){status.textContent="Please sign in as admin first.";return;}
+  button.disabled=true;out.replaceChildren();status.textContent="Connecting to Mohasagor…";
+  try{
+    const all=[];let lastPage=1;
+    for(let page=1;page<=lastPage;page++){
+      status.textContent="Scanning supplier page "+page+" of "+lastPage+"…";
+      const response=await fetch("/api/mohasagor/products?page="+page,{headers:{Authorization:"Bearer "+session.access_token}});
+      const payload=await response.json();
+      if(!response.ok)throw new Error(payload.error||"Supplier request failed.");
+      lastPage=Math.min(Number(payload.last_page)||1,42);
+      all.push(...(payload.products||[]));
+    }
+    const apparel=/(t[ -]?shirt|tee|polo|shirt|panjabi|punjabi|jeans?|trousers?|pants?|hoodie|sweatshirt|sweater|jacket|coat|shorts?|vest|waistcoat|কাপড়|শার্ট|টি[ -]?শার্ট|পাঞ্জাবি|প্যান্ট)/i;
+    const excluded=/(watch|smartwatch|shoe|sandal|slipper|bag|wallet|belt|cap|hat|sunglass|eyewear|perfume|bracelet|chain|ring|sock|accessor|ঘড়ি|জুতা|ব্যাগ|বেল্ট|টুপি)/i;
+    const candidates=all.filter(p=>apparel.test(String(p.name||"")+" "+String(p.category||""))&&!excluded.test(String(p.name||"")+" "+String(p.category||"")));
+    const maleEvidence=/(men|mens|man's|male|gents|boys|পুরুষ|ছেলেদের)/i;
+    const explicit=candidates.filter(p=>maleEvidence.test(String(p.name||"")+" "+String(p.category||"")));
+    const uncertain=candidates.filter(p=>!maleEvidence.test(String(p.name||"")+" "+String(p.category||"")));
+    status.textContent="Scan complete: "+all.length+" supplier products checked.";
+    const summary=document.createElement("p");summary.textContent="Clothing candidates: "+candidates.length+" · Explicit men's matches: "+explicit.length+" · Needs manual gender review: "+uncertain.length+". No products were imported or removed.";out.appendChild(summary);
+    const list=document.createElement("ol");
+    candidates.slice(0,100).forEach(p=>{const li=document.createElement("li");li.textContent=(maleEvidence.test(String(p.name||"")+" "+String(p.category||""))?"Men's match: ":"Review gender: ")+String(p.name||"Unnamed product")+" — "+String(p.category||"No category")+" — ৳"+String(p.sale_price||p.price||"");list.appendChild(li);});
+    out.appendChild(list);
+    if(candidates.length>100){const more=document.createElement("p");more.textContent="Showing first 100 candidates only.";out.appendChild(more);}
+  }catch(error){status.textContent="Scan failed: "+error.message;}
+  finally{button.disabled=false;}
+});
+
 (async()=>{if(!db){showMessage(loginMessage,"Database client failed to load. Refresh this page.");return;}const{data}=await db.auth.getSession();await checkAdmin(data.session);db.auth.onAuthStateChange((_event,session)=>{checkAdmin(session);});})();
