@@ -67,3 +67,16 @@ footer .brand-lockup span{display:inline-block!important;position:static!importa
  .site-header.reference-header .brand-lockup .fabzora-mark{width:48px!important;height:30px!important;flex-basis:48px!important}
  .site-header.reference-header .brand-lockup span{font-size:30px!important;letter-spacing:-1.3px!important}
 }
+
+/* Unified centered FabZora logo lockup across storefront pages */
+.brand-lockup{display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:12px!important;white-space:nowrap!important;text-decoration:none!important;color:#000!important}
+.brand-lockup .fabzora-mark{display:block!important;position:static!important;width:58px!important;height:36px!important;flex:0 0 58px!important;fill:#000!important;margin:0!important}
+.brand-lockup span{display:inline-block!important;position:static!important;color:#000!important;font-family:Manrope,sans-serif!important;font-size:36px!important;font-weight:900!important;letter-spacing:-1.7px!important;line-height:1!important;white-space:nowrap!important}
+.site-header.reference-header>.brand.brand-lockup{left:calc(50% - 12px)!important;top:50%!important;transform:translate(-50%,-50%)!important}
+.checkout-brandbar{position:relative!important}
+.fabzora-checkout .checkout-brandbar>.brand.brand-lockup{position:absolute!important;left:calc(50% - 12px)!important;top:50%!important;transform:translate(-50%,-50%)!important;margin:0!important;z-index:3}
+@media(max-width:760px){
+ .brand-lockup{gap:9px!important}
+ .brand-lockup .fabzora-mark{width:48px!important;height:30px!important;flex-basis:48px!important}
+ .brand-lockup span{font-size:30px!important;letter-spacing:-1.3px!important}
+}
