@@ -38,7 +38,7 @@ document.getElementById("mohasagor-scan")?.addEventListener("click",async()=>{
     const apparel=/(t[ -]?shirt|tee|polo|shirt|panjabi|punjabi|jeans?|trousers?|pants?|hoodie|sweatshirt|sweater|jacket|coat|shorts?|vest|waistcoat|কাপড়|শার্ট|টি[ -]?শার্ট|পাঞ্জাবি|প্যান্ট)/i;
     const excluded=/(watch|smartwatch|shoe|sandal|slipper|bag|wallet|belt|cap|hat|sunglass|eyewear|perfume|bracelet|chain|ring|sock|accessor|ঘড়ি|জুতা|ব্যাগ|বেল্ট|টুপি)/i;
     const candidates=all.filter(p=>apparel.test(String(p.name||"")+" "+String(p.category||""))&&!excluded.test(String(p.name||"")+" "+String(p.category||"")));
-    const maleEvidence=/(men|mens|man's|male|gents|boys|পুরুষ|ছেলেদের)/i;
+    const maleEvidence=/(men|mens|man's|male|gents|পুরুষদের|পুরুষের)/i;
     const explicit=candidates.filter(p=>maleEvidence.test(String(p.name||"")+" "+String(p.category||"")));
     const uncertain=candidates.filter(p=>!maleEvidence.test(String(p.name||"")+" "+String(p.category||"")));
     status.textContent="Scan complete: "+all.length+" supplier products checked.";
