@@ -1370,3 +1370,16 @@ body.fabzora-header-scroll-away .site-header.reference-header{
 /* Match the centered brand position on the product detail page */
 .fabzora-product .site-header.reference-header{position:relative!important}
 .fabzora-product .site-header.reference-header>.brand.brand-lockup{position:absolute!important;left:calc(50% - 12px)!important;top:50%!important;transform:translate(-50%,-50%)!important;margin:0!important;z-index:3!important}
+
+/* Final shared header alignment: same centered lockup as homepage */
+.fabzora-product .site-header.reference-header{position:relative!important;display:flex!important}
+.fabzora-product .site-header.reference-header>a.brand.brand-lockup{position:absolute!important;left:calc(50% - 12px)!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;margin:0!important;width:max-content!important;z-index:5!important}
+.fabzora-product .site-header.reference-header>.header-actions{margin-left:auto!important}
+.fabzora-checkout .checkout-brandbar{position:relative!important;display:flex!important;align-items:center!important;justify-content:flex-end!important}
+.fabzora-checkout .checkout-brandbar>a.brand.brand-lockup{position:absolute!important;left:calc(50% - 12px)!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;margin:0!important;width:max-content!important;z-index:5!important}
+.fabzora-checkout .checkout-brandbar>.checkout-home{position:relative!important;z-index:6!important;margin-left:auto!important;white-space:nowrap!important}
+@media(max-width:520px){
+ .fabzora-checkout .checkout-brandbar{height:76px!important;padding:0 12px!important;justify-content:center!important}
+ .fabzora-checkout .checkout-brandbar>.checkout-home{position:absolute!important;right:12px!important;top:58px!important;font-size:10px!important}
+ .fabzora-checkout .checkout-brandbar>a.brand.brand-lockup{top:34px!important;left:50%!important}
+}
