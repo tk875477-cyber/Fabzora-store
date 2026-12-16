@@ -84,6 +84,7 @@ function showAdminPage(page){
  document.querySelectorAll(".menu-item").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
 }
 document.querySelector(".sidebar")?.addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b)showAdminPage(b.dataset.page);});
+document.querySelector("[data-admin-home]")?.addEventListener("click",e=>{e.preventDefault();showAdminPage("dashboard");window.scrollTo({top:0,behavior:"smooth"});});
 document.querySelector(".quick-links")?.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)showAdminPage(b.dataset.go);});
 
 async function loadCategories(){
