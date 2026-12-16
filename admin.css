@@ -92,3 +92,9 @@ body{background:#fff;font-family:Arial,"Noto Sans Bengali",sans-serif;color:#242
 .top .brand-word{font-size:27px;font-weight:900;letter-spacing:1.7px;line-height:1;}
 .top .brand:hover{opacity:.78}
 @media(max-width:760px){.top .brand{gap:8px}.top .brand-logo{width:36px;height:36px;font-size:15px}.top .brand-word{font-size:22px;letter-spacing:1.2px}}
+
+/* Use the original FabZora emblem from the storefront in the admin header */
+.top .brand{display:inline-flex;align-items:center;gap:10px;font-size:30px;font-weight:900;letter-spacing:-1.5px;color:#111;line-height:1;text-decoration:none}
+.top .brand-logo{display:block;width:48px;height:31px;flex:0 0 48px;fill:#111}
+.top .brand-word{color:#111!important;font-size:inherit;font-weight:900;letter-spacing:inherit}
+@media(max-width:760px){.top .brand{font-size:24px;gap:7px}.top .brand-logo{width:38px;height:25px;flex-basis:38px}}
