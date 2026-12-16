@@ -56,3 +56,34 @@ document.getElementById("inventory-list")?.addEventListener("click",async e=>{
  document.getElementById("stock-count").textContent=products.reduce((n,p)=>n+p.stock_quantity,0).toLocaleString("en-BD");input.value=qty;b.textContent="Saved";setTimeout(()=>b.textContent="Save",1200);
 });
 
+
+
+// Website settings: stored in the existing settings row (id=1); all unknown keys are preserved.
+let currentStoreSettings={};
+async function loadWebsiteSettings(){
+ const message=document.getElementById("settings-message");
+ const {data,error}=await db.from("settings").select("id,data").eq("id",1).maybeSingle();
+ if(error){message.textContent="Settings load failed: "+error.message;return;}
+ currentStoreSettings=data?.data||{};
+ const d=currentStoreSettings;
+ const defaults={storeName:"Fabzora",deliveryInside:70,deliveryOutside:Number(d.delivery||120),orderNote:"আপনাকে কল করে অর্ডার কনফার্ম করা হবে"};
+ const form=document.getElementById("settings-form");
+ for(const [key,el] of Object.entries(Object.fromEntries(Array.from(form.elements).filter(x=>x.name).map(x=>[x.name,x])))){
+  const value=d[key]??defaults[key]??"";
+  el.value=value;
+ }
+}
+document.getElementById("settings-form")?.addEventListener("submit",async e=>{
+ e.preventDefault();const form=e.currentTarget,button=form.querySelector('[type="submit"]'),message=document.getElementById("settings-message");
+ button.disabled=true;message.textContent="Saving settings…";
+ const fd=new FormData(form),next={...currentStoreSettings};
+ for(const [key,value] of fd.entries())next[key]=String(value).trim();
+ next.deliveryInside=Math.max(0,Number(fd.get("deliveryInside")||0));
+ next.deliveryOutside=Math.max(0,Number(fd.get("deliveryOutside")||0));
+ // Keep the legacy delivery field aligned with outside-Dhaka delivery for existing storefront readers.
+ next.delivery=next.deliveryOutside;
+ const {error}=await db.from("settings").upsert({id:1,data:next},{onConflict:"id"});
+ button.disabled=false;
+ if(error){message.textContent="Settings save failed: "+error.message;return;}
+ currentStoreSettings=next;message.textContent="Website settings saved successfully.";
+});
