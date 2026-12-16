@@ -3,7 +3,7 @@ const money=n=>"৳"+Number(n||0).toLocaleString("en-BD");
 const loginPanel=document.getElementById("admin-login"),adminContent=document.getElementById("admin-content");
 const loginForm=document.getElementById("admin-login-form"),loginMessage=document.getElementById("login-message");
 const form=document.getElementById("product-form"),list=document.getElementById("products-list");
-let products=[];let currentImages=[];let orderRows=[];let orderFilter='all';
+let products=[];let currentImages=[];let orderRows=[];let orderFilter='pending';
 function showMessage(el,msg){el.textContent=msg;}
 function resetForm(){form.reset();form.elements.id.value="";form.hidden=true;currentImages=[];document.getElementById("photo-preview").innerHTML="";showMessage(document.getElementById("form-message"),"");}
 function rowToProduct(p){return{id:p.id,name:p.name,category:p.cat||"Men",price:p.price,sale_price:p.old_price||"",description:p.descr||"",sizes:Array.isArray(p.sizes)?p.sizes:[],colors:Array.isArray(p.colors)?p.colors:[],stock_quantity:Number(p.stock_quantity||0),is_active:p.is_active===true,image:p.img||"",images:Array.isArray(p.images)&&p.images.length?p.images:(p.img?[p.img]:[])};}
@@ -18,6 +18,7 @@ async function loadOrders(){
 }
 function statusLabel(s){const v=String(s||'pending').toLowerCase();return ({pending:'নতুন',confirmed:'কনফার্মড',packing:'প্যাকিং',shipped:'ডেলিভারিতে',delivered:'ডেলিভারড',cancelled:'বাতিল',canceled:'বাতিল'})[v]||s;}
 function renderOrders(){
+ document.querySelectorAll('[data-order-filter]').forEach(x=>x.classList.toggle('active',x.dataset.orderFilter===orderFilter));
  const box=document.getElementById("orders-list");
  const rows=orderRows.filter(o=>orderFilter==='all'||String(o.status||'').toLowerCase()===orderFilter);
  box.innerHTML=rows.length?rows.map(o=>'<article class="order-row"><button class="order-open" data-open-order="'+o.id+'"><strong>#'+escapeHtml(o.order_no)+' · '+escapeHtml(o.customer_name||'Customer')+'</strong><span>'+statusLabel(o.status)+'</span><small>'+money(o.total_amount||o.total)+' · '+(Array.isArray(o.items)?o.items.length:0)+' পণ্য · '+new Date(o.created_at).toLocaleDateString('bn-BD')+'</small></button></article>').join(''):'<p class="empty">এই স্ট্যাটাসে কোনো অর্ডার নেই।</p>';
