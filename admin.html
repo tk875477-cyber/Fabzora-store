@@ -54,7 +54,25 @@
 <section class="admin-page" data-view="customers"><div class="page-heading"><div><p class="eyebrow">CUSTOMER DIRECTORY</p><h2>Customers</h2></div></div><section class="panel"><p class="muted">Customer list ও order history পরবর্তী ধাপে যুক্ত হবে।</p></section></section>
 <section class="admin-page" data-view="banners"><div class="page-heading"><div><p class="eyebrow">STORE APPEARANCE</p><h2>Banners & Cover</h2></div></div><section class="panel"><p class="muted">Website banner ও cover photo management পরবর্তী ধাপে যুক্ত হবে।</p></section></section>
 <section class="admin-page" data-view="reports"><div class="page-heading"><div><p class="eyebrow">BUSINESS ANALYTICS</p><h2>Reports</h2></div></div><section class="panel"><p class="muted">Sales, revenue এবং product performance reports পরবর্তী ধাপে যুক্ত হবে।</p></section></section>
-<section class="admin-page" data-view="settings"><div class="page-heading"><div><p class="eyebrow">CONFIGURATION</p><h2>Website Settings</h2></div></div><section class="panel"><p class="muted">Store information, delivery charges ও অন্যান্য settings পরবর্তী ধাপে যুক্ত হবে।</p></section></section>
+<section class="admin-page" data-view="settings">
+<div class="page-heading"><div><p class="eyebrow">CONFIGURATION</p><h2>Website Settings</h2><p>স্টোরের তথ্য, ডেলিভারি চার্জ ও ওয়েবসাইটের সাধারণ সেটিংস।</p></div></div>
+<form id="settings-form">
+<section class="panel settings-section"><h2>Store Information</h2><p class="muted">দোকানের পরিচিতি ও যোগাযোগের তথ্য</p>
+<label>Store name<input name="storeName" placeholder="Fabzora"></label><label>Logo image URL<input name="logoUrl" type="url" placeholder="https://..."></label>
+<div class="two"><label>Contact number<input name="phone" type="tel" placeholder="09611332822"></label><label>WhatsApp number<input name="whatsapp" type="tel" placeholder="017XXXXXXXX"></label></div>
+<label>Contact email<input name="email" type="email" placeholder="hello@example.com"></label><label>Store address / showroom<textarea name="showroom" rows="3" placeholder="দোকানের ঠিকানা"></textarea></label>
+<label>About store<textarea name="about" rows="3"></textarea></label></section>
+<section class="panel settings-section"><h2>Delivery Charges</h2><p class="muted">Checkout-এ ব্যবহারের জন্য ডেলিভারি চার্জ সংরক্ষণ করুন</p>
+<div class="two"><label>ঢাকার ভিতরে (৳)<input name="deliveryInside" type="number" min="0" step="1" required></label><label>ঢাকার বাইরে (৳)<input name="deliveryOutside" type="number" min="0" step="1" required></label></div>
+<label>Delivery policy / সময়<textarea name="policy" rows="3"></textarea></label></section>
+<section class="panel settings-section"><h2>Checkout & Website</h2>
+<label>Order confirmation note<textarea name="orderNote" rows="2" placeholder="আপনাকে কল করে অর্ডার কনফার্ম করা হবে"></textarea></label>
+<label>Announcement bar text<input name="announcement" placeholder="বিশেষ অফার বা নোটিশ"></label>
+<div class="two"><label>Homepage heading<input name="heroTitle"></label><label>Homepage subheading<input name="heroSub"></label></div>
+<label>Footer / additional information<textarea name="footerText" rows="2"></textarea></label>
+<label>Facebook page URL<input name="facebook" type="url" placeholder="https://facebook.com/..."></label></section>
+<div class="form-actions"><button class="primary" type="submit">Save website settings</button></div><p id="settings-message" role="status" class="muted"></p>
+</form></section>
 </div></div></div>
 </main><footer>FABZORA · YOUR STYLE. YOUR STORY.</footer>
 </body></html>
