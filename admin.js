@@ -10,7 +10,7 @@ function rowToProduct(p){return{id:p.id,name:p.name,category:p.cat||"Men",price:
 async function checkAdmin(session){if(!session){loginPanel.hidden=false;adminContent.hidden=true;return;}const{data,error}=await db.from("profiles").select("id,role").eq("id",session.user.id).maybeSingle();if(error){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"Profile check failed: "+error.message);return;}if(!data){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"No profile row found for logged-in UID: "+session.user.id);return;}if(data.role!=="admin"){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"Profile found, but role is: "+String(data.role)+". Expected admin.");return;}loginPanel.hidden=true;adminContent.hidden=false;await loadProducts();await loadOrders();await loadCategories();await loadWebsiteSettings();await loadCustomers();await loadBanners();await loadCoupons();await loadReports();}
 async function loadProducts(){const{data,error}=await db.from("products").select("id,name,cat,price,old_price,descr,img,images,sizes,colors,is_active,stock_quantity").order("created_at",{ascending:false});if(error){showMessage(document.getElementById("form-message"),"Could not load products: "+error.message);return;}products=(data||[]).map(rowToProduct);document.getElementById("product-count").textContent=products.length;document.getElementById("stock-count").textContent=products.reduce((n,p)=>n+p.stock_quantity,0).toLocaleString("en-BD");renderInventory();list.innerHTML=products.length?products.map(p=>'<div class="product-row"><img src="'+p.image+'" alt=""><div><strong>'+p.name+'</strong><small>'+p.category+' · '+money(p.price)+(p.sale_price?' · Old price '+money(p.sale_price):'')+' · Stock '+p.stock_quantity+'</small></div><div class="row-actions"><button data-edit="'+p.id+'">Edit</button><button data-delete="'+p.id+'">Delete</button></div></div>').join(""):'<p class="empty">No products yet.</p>';}
 async function loadOrders(){
- const {data,error}=await db.from("orders").select("id,order_no,status,customer_name,phone,address,district,total,total_amount,items,created_at,payment_method").order("created_at",{ascending:false});
+ const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});
  const box=document.getElementById("orders-list");if(error){box.innerHTML='<p class="empty">Could not load orders: '+escapeHtml(error.message)+'</p>';return;}
  orderRows=data||[];document.getElementById("order-count").textContent=orderRows.length;
  document.getElementById("revenue-total").textContent=money(orderRows.filter(o=>!['cancelled','canceled'].includes(String(o.status).toLowerCase())).reduce((n,o)=>n+Number(o.total_amount||o.total||0),0));
@@ -22,15 +22,47 @@ function renderOrders(){
  const rows=orderRows.filter(o=>orderFilter==='all'||String(o.status||'').toLowerCase()===orderFilter);
  box.innerHTML=rows.length?rows.map(o=>'<article class="order-row"><button class="order-open" data-open-order="'+o.id+'"><strong>#'+escapeHtml(o.order_no)+' · '+escapeHtml(o.customer_name||'Customer')+'</strong><span>'+statusLabel(o.status)+'</span><small>'+money(o.total_amount||o.total)+' · '+(Array.isArray(o.items)?o.items.length:0)+' পণ্য · '+new Date(o.created_at).toLocaleDateString('bn-BD')+'</small></button></article>').join(''):'<p class="empty">এই স্ট্যাটাসে কোনো অর্ডার নেই।</p>';
 }
+function orderFieldLabel(key){
+ const labels={customer_name:"কাস্টমারের নাম",phone:"মোবাইল নম্বর",address:"ঠিকানা",district:"জেলা",upazila:"উপজেলা",thana:"থানা",area:"এলাকা",division:"বিভাগ",delivery_area:"ডেলিভারি এলাকা",payment_method:"পেমেন্ট পদ্ধতি",subtotal:"পণ্যের মূল্য",delivery_charge:"ডেলিভারি চার্জ",shipping_charge:"ডেলিভারি চার্জ",total:"সর্বমোট",total_amount:"সর্বমোট",note:"অর্ডার নোট",customer_note:"কাস্টমারের মন্তব্য",email:"ইমেইল",postal_code:"পোস্ট কোড",landmark:"নিকটস্থ পরিচিত স্থান"};
+ return labels[key]||key.replace(/_/g," ").replace(/\\b\\w/g,s=>s.toUpperCase());
+}
 function renderOrderDetail(id){
- const o=orderRows.find(x=>x.id===id);if(!o)return;const box=document.getElementById('order-detail');
+ const o=orderRows.find(x=>String(x.id)===String(id));if(!o)return;const box=document.getElementById('order-detail');
  const items=Array.isArray(o.items)?o.items:[];
- box.hidden=false;box.innerHTML='<div class="detail-head"><h3>#'+escapeHtml(o.order_no)+' বিস্তারিত</h3><button type="button" data-close-order>বন্ধ</button></div><section><strong>'+escapeHtml(o.customer_name||'')+'</strong><p>'+escapeHtml(o.phone||'')+'</p><p>'+escapeHtml([o.address,o.district].filter(Boolean).join(', '))+'</p></section><section>'+items.map(x=>'<p>'+escapeHtml(x.product_name||x.name||'Product')+' × '+Number(x.quantity||x.qty||1)+' <b>'+money(Number(x.price||0)*Number(x.quantity||x.qty||1))+'</b></p>').join('')+'</section><section><p>মোট (COD) <b>'+money(o.total_amount||o.total)+'</b></p></section><label>অর্ডার স্ট্যাটাস<select id="detail-status" data-detail-status="'+o.id+'"><option value="pending">নতুন</option><option value="confirmed">কনফার্মড</option><option value="packing">প্যাকিং</option><option value="shipped">ডেলিভারিতে</option><option value="delivered">ডেলিভারড</option><option value="cancelled">বাতিল</option></select></label><div class="detail-actions"><a href="tel:'+escapeHtml(o.phone||'')+'">কল করুন</a><button type="button" data-cancel-order="'+o.id+'">অর্ডার বাতিল</button></div>';
- box.querySelector('#detail-status').value=String(o.status||'pending').toLowerCase();
+ const phone=String(o.phone||o.customer_phone||"").trim();
+ const name=String(o.customer_name||o.name||"কাস্টমার");
+ const orderNo=String(o.order_no||o.id);
+ const smsText=name+" সাহেব/ম্যাডাম, আপনার Fabzora অর্ডার #"+orderNo+" কনফার্ম করা হয়েছে। অর্ডারের মোট মূল্য "+money(o.total_amount||o.total)+". ধন্যবাদ — Fabzora";
+ const hiddenKeys=new Set(["id","order_no","status","created_at","updated_at","items","customer_name","name","phone","customer_phone","address","district","total","total_amount","payment_method"]);
+ const extra=Object.entries(o).filter(([k,v])=>!hiddenKeys.has(k)&&v!==null&&v!==""&&typeof v!=="object").map(([k,v])=>'<p><span>'+escapeHtml(orderFieldLabel(k))+'</span><b>'+escapeHtml(String(v))+'</b></p>').join("");
+ const itemHtml=items.map(x=>{
+  const qty=Number(x.quantity||x.qty||1),price=Number(x.price||x.unit_price||0);
+  const variants=[x.color&&("কালার: "+x.color),x.size&&("সাইজ: "+x.size)].filter(Boolean).join(" · ");
+  return '<div class="order-product-line"><strong>'+escapeHtml(x.product_name||x.name||x.title||"Product")+'</strong><span>'+qty+' × '+money(price)+' = <b>'+money(price*qty)+'</b></span>'+(variants?'<small>'+escapeHtml(variants)+'</small>':"")+'</div>';
+ }).join("");
+ const address=[o.address,o.area,o.upazila,o.thana,o.district].filter(Boolean).join(", ");
+ box.hidden=false;box.innerHTML='<div class="detail-head"><h3>#'+escapeHtml(orderNo)+' বিস্তারিত</h3><button type="button" data-close-order>বন্ধ</button></div>'+
+ '<section class="order-customer"><strong>'+escapeHtml(name)+'</strong><p>'+escapeHtml(phone)+'</p><p>'+escapeHtml(address||"ঠিকানা দেওয়া নেই")+'</p><p>অর্ডারের সময়: '+escapeHtml(o.created_at?new Date(o.created_at).toLocaleString("bn-BD"):"—")+'</p></section>'+
+ '<section class="order-items"><h4>অর্ডার করা পণ্য</h4>'+(itemHtml||'<p>পণ্যের তথ্য পাওয়া যায়নি।</p>')+'</section>'+
+ '<section class="order-total"><p>পেমেন্ট: <b>'+escapeHtml(o.payment_method||"COD")+'</b></p><p>সর্বমোট <b>'+money(o.total_amount||o.total)+'</b></p></section>'+
+ (extra?'<section class="order-extra"><h4>অর্ডারের অন্যান্য তথ্য</h4>'+extra+'</section>':"")+
+ '<label>অর্ডার স্ট্যাটাস<select id="detail-status" data-detail-status="'+o.id+'"><option value="pending">নতুন</option><option value="confirmed">কনফার্মড</option><option value="packing">প্যাকিং</option><option value="shipped">ডেলিভারিতে</option><option value="delivered">ডেলিভারড</option><option value="cancelled">বাতিল</option></select></label>'+
+ '<div class="detail-actions"><a href="tel:'+escapeHtml(phone)+'">কল করুন</a><a href="sms:'+escapeHtml(phone)+'?body='+encodeURIComponent(smsText)+'">SMS পাঠান</a><button type="button" data-copy-confirmation="'+o.id+'">কনফার্ম SMS কপি</button></div>'+
+ '<div class="confirmation-message"><strong>কনফার্মেশন SMS</strong><p>'+escapeHtml(smsText)+'</p><button type="button" data-copy-confirmation="'+o.id+'">লেখাটি কপি করুন</button></div>'+
+ '<div class="detail-actions"><button type="button" class="confirm-order-btn" data-confirm-order="'+o.id+'">অর্ডার কনফার্ম</button><button type="button" data-cancel-order="'+o.id+'">অর্ডার বাতিল</button></div>';
+ const statusSelect=box.querySelector('#detail-status');if(statusSelect)statusSelect.value=String(o.status||'pending').toLowerCase();
 }
 document.querySelector('.order-filters')?.addEventListener('click',e=>{const b=e.target.closest('[data-order-filter]');if(!b)return;orderFilter=b.dataset.orderFilter;document.querySelectorAll('[data-order-filter]').forEach(x=>x.classList.toggle('active',x===b));renderOrders();});
 document.getElementById('orders-list')?.addEventListener('click',e=>{const b=e.target.closest('[data-open-order]');if(b)renderOrderDetail(Number(b.dataset.openOrder));});
-document.getElementById('order-detail')?.addEventListener('click',async e=>{if(e.target.closest('[data-close-order]')){e.currentTarget.hidden=true;return;}const b=e.target.closest('[data-cancel-order]');if(b&&confirm('এই অর্ডার বাতিল করবেন?')){await updateOrderStatus(Number(b.dataset.cancelOrder),'cancelled');}});
+document.getElementById('order-detail')?.addEventListener('click',async e=>{
+ if(e.target.closest('[data-close-order]')){e.currentTarget.hidden=true;return;}
+ const confirmBtn=e.target.closest('[data-confirm-order]');
+ if(confirmBtn){if(confirm('এই অর্ডার কনফার্ম করবেন?'))await updateOrderStatus(Number(confirmBtn.dataset.confirmOrder),'confirmed');return;}
+ const cancelBtn=e.target.closest('[data-cancel-order]');
+ if(cancelBtn&&confirm('এই অর্ডার বাতিল করবেন?')){await updateOrderStatus(Number(cancelBtn.dataset.cancelOrder),'cancelled');return;}
+ const copyBtn=e.target.closest('[data-copy-confirmation]');
+ if(copyBtn){const o=orderRows.find(x=>String(x.id)===String(copyBtn.dataset.copyConfirmation));if(!o)return;const msg=String(o.customer_name||o.name||"কাস্টমার")+" সাহেব/ম্যাডাম, আপনার Fabzora অর্ডার #"+String(o.order_no||o.id)+" কনফার্ম করা হয়েছে। অর্ডারের মোট মূল্য "+money(o.total_amount||o.total)+". ধন্যবাদ — Fabzora";try{await navigator.clipboard.writeText(msg);copyBtn.textContent="কপি হয়েছে ✓";}catch(err){const ta=document.createElement("textarea");ta.value=msg;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();copyBtn.textContent="কপি হয়েছে ✓";}return;}
+});
 document.getElementById('order-detail')?.addEventListener('change',async e=>{const s=e.target.closest('[data-detail-status]');if(s)await updateOrderStatus(Number(s.dataset.detailStatus),s.value);});
 async function updateOrderStatus(id,status){const{error}=await db.from('orders').update({status}).eq('id',id);if(error){alert('স্ট্যাটাস পরিবর্তন হয়নি: '+error.message);return;}await loadOrders();renderOrderDetail(id);}
 
@@ -116,7 +148,7 @@ document.getElementById("settings-form")?.addEventListener("submit",async e=>{
 // Customers: grouped from existing orders, with no new personal-data table.
 let customerRows=[];
 async function loadCustomers(){
- const {data,error}=await db.from('orders').select('customer_name,phone,address,district,total,total_amount,created_at,order_no,status').order('created_at',{ascending:false});
+ const {data,error}=await db.from('orders').select('*').order('created_at',{ascending:false});
  const box=document.getElementById('customers-list');if(!box)return;if(error){box.textContent='Customer data unavailable: '+error.message;return;}
  const grouped=new Map();(data||[]).forEach(o=>{const key=o.phone||o.customer_name||'unknown';if(!grouped.has(key))grouped.set(key,{...o,count:0,spent:0,orders:[]});const c=grouped.get(key);c.count++;c.spent+=Number(o.total_amount||o.total||0);c.orders.push(o);});
  customerRows=[...grouped.values()];renderCustomers();
