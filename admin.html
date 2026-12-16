@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f5f0"><title>Fabzora Admin</title>
@@ -7,18 +7,39 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="./supabase-config.js" defer></script>
 <script src="./admin.js" defer></script>
-
 </head>
 <body>
-<header class="top"><a class="brand" href="./">fabzora<span>.</span></a><span>STORE MANAGER</span><a href="./">View store ↗</a></header>
+<header class="top"><a class="brand" href="./">fabzora<span>.</span></a><span>STORE MANAGEMENT</span><a href="./">View store ↗</a></header>
 <main class="wrap">
-<section class="welcome"><p class="eyebrow">FABZORA CONTROL CENTER</p><h1>Manage your store.</h1><p>Products, inventory and orders — all in one place.</p></section>
+<section class="welcome"><p class="eyebrow">FABZORA CONTROL CENTER</p><h1>Store management</h1><p>আপনার অনলাইন স্টোরের সবকিছু এক জায়গা থেকে পরিচালনা করুন।</p></section>
 <section id="admin-login" class="panel login-panel" hidden><h2>Admin sign in</h2><p>Sign in with your Supabase admin account.</p><form id="admin-login-form"><label>Email address<input name="email" type="email" required autocomplete="username" placeholder="Admin email"></label><label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="Password"></label><button class="primary" type="submit">Sign in</button><p id="login-message" role="status"></p></form></section>
 <div id="admin-content" hidden>
 <div class="admin-toolbar"><span>Signed in as administrator</span><button id="admin-logout" class="secondary">Sign out</button></div>
-<section class="stats"><article><span>Total products</span><strong id="product-count">0</strong></article><article><span>Stock tracking</span><strong id="stock-count">—</strong></article><article><span>Orders</span><strong id="order-count">0</strong></article><article><span>Revenue (all orders)</span><strong id="revenue-total">৳0</strong></article></section>
-<section class="panel"><div class="panel-head"><div><p class="eyebrow">YOUR CATALOGUE</p><h2>Products</h2></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="add-toggle" class="primary">＋ Add product</button></div></div>
-<form id="product-form" class="product-form" hidden><input type="hidden" name="id">
+<div class="admin-layout">
+<aside class="sidebar" aria-label="Admin menu">
+<p class="menu-label">MAIN MENU</p>
+<button class="menu-item active" data-page="dashboard">▦ <span>Dashboard</span></button>
+<p class="menu-label">STORE MANAGEMENT</p>
+<button class="menu-item" data-page="products">▣ <span>Products</span></button>
+<button class="menu-item" data-page="categories">▤ <span>Categories</span></button>
+<button class="menu-item" data-page="orders">▧ <span>Orders</span></button>
+<button class="menu-item" data-page="inventory">▥ <span>Inventory / Stock</span></button>
+<button class="menu-item" data-page="customers">♙ <span>Customers</span></button>
+<p class="menu-label">STORE CONTENT</p>
+<button class="menu-item" data-page="banners">▧ <span>Banners & Cover</span></button>
+<p class="menu-label">ANALYTICS & SETTINGS</p>
+<button class="menu-item" data-page="reports">▥ <span>Reports</span></button>
+<button class="menu-item" data-page="settings">⚙ <span>Website Settings</span></button>
+</aside>
+<div class="admin-main">
+<section class="admin-page active" data-view="dashboard">
+<div class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h2>Dashboard</h2><p>স্টোরের বর্তমান অবস্থা এক নজরে।</p></div></div>
+<section class="stats"><article><span>Total products</span><strong id="product-count">0</strong></article><article><span>Total stock units</span><strong id="stock-count">—</strong></article><article><span>Total orders</span><strong id="order-count">0</strong></article><article><span>Revenue (all orders)</span><strong id="revenue-total">৳0</strong></article></section>
+<section class="panel"><h2>Quick access</h2><p class="muted">বাম পাশের মেনু থেকে প্রতিটি বিভাগ আলাদাভাবে খুলুন।</p><div class="quick-links"><button data-go="products">Manage products →</button><button data-go="orders">Manage orders →</button><button data-go="categories">Manage categories →</button></div></section>
+</section>
+<section class="admin-page" data-view="products">
+<div class="page-heading"><div><p class="eyebrow">YOUR CATALOGUE</p><h2>Products</h2><p>প্রোডাক্ট যোগ, সম্পাদনা ও ওয়েবসাইটে দেখানো নিয়ন্ত্রণ করুন।</p></div><button id="add-toggle" class="primary">＋ Add product</button></div>
+<section class="panel"><form id="product-form" class="product-form" hidden><input type="hidden" name="id">
 <label>Product name<input name="name" required placeholder="e.g. Classic Cotton Tee"></label>
 <div class="two"><label>Category<input name="category" required placeholder="e.g. T-Shirt"></label><label>Price (৳)<input name="price" type="number" min="1" required placeholder="890"></label></div>
 <label>Old price (৳), optional<input name="sale_price" type="number" min="0" placeholder="Optional"></label><label>Available stock<input name="stock_quantity" type="number" min="0" step="1" value="0" required></label>
@@ -26,5 +47,14 @@
 <div class="photo-picker"><span class="field-label">Product photos (up to 5)</span><input name="photos" id="product-photos" type="file" accept="image/*" multiple><button type="button" id="choose-photos" class="secondary">Choose photos from phone</button><span id="photo-count" class="upload-hint">No photos selected</span></div><p class="upload-hint">Select up to 5 photos from your phone Gallery at once. Selecting new photos while editing replaces the existing gallery.</p><label>Or paste main image URL<input name="image" type="url" placeholder="https://..."></label><div id="photo-preview" class="photo-preview-grid"></div>
 <div class="form-actions"><button type="button" id="cancel-edit" class="secondary">Cancel</button><button class="primary" type="submit">Save product</button></div><p id="form-message" role="status"></p></form>
 <div id="products-list" class="products-list"><p class="empty">Loading products…</p></div></section>
-<section class="panel"><h2>Customer orders</h2><div id="orders-list"><p class="empty">Loading orders…</p></div></section>
-</div></main><footer>FABZORA · YOUR STYLE. YOUR STORY.</footer></body></html>
+</section>
+<section class="admin-page" data-view="orders"><div class="page-heading"><div><p class="eyebrow">SALES</p><h2>Customer Orders</h2><p>নতুন অর্ডার দেখুন এবং অর্ডারের স্ট্যাটাস পরিবর্তন করুন।</p></div></div><section class="panel"><div id="orders-list"><p class="empty">Loading orders…</p></div></section></section>
+<section class="admin-page" data-view="categories"><div class="page-heading"><div><p class="eyebrow">CATALOGUE ORGANIZATION</p><h2>Categories</h2></div></div><section class="panel"><p class="muted">Category Management পরবর্তী ধাপে আলাদা পেজে যুক্ত হবে।</p></section></section>
+<section class="admin-page" data-view="inventory"><div class="page-heading"><div><p class="eyebrow">STOCK CONTROL</p><h2>Inventory / Stock</h2></div></div><section class="panel"><p class="muted">Stock in/out, low-stock alerts এবং stock history পরবর্তী ধাপে যুক্ত হবে।</p></section></section>
+<section class="admin-page" data-view="customers"><div class="page-heading"><div><p class="eyebrow">CUSTOMER DIRECTORY</p><h2>Customers</h2></div></div><section class="panel"><p class="muted">Customer list ও order history পরবর্তী ধাপে যুক্ত হবে।</p></section></section>
+<section class="admin-page" data-view="banners"><div class="page-heading"><div><p class="eyebrow">STORE APPEARANCE</p><h2>Banners & Cover</h2></div></div><section class="panel"><p class="muted">Website banner ও cover photo management পরবর্তী ধাপে যুক্ত হবে।</p></section></section>
+<section class="admin-page" data-view="reports"><div class="page-heading"><div><p class="eyebrow">BUSINESS ANALYTICS</p><h2>Reports</h2></div></div><section class="panel"><p class="muted">Sales, revenue এবং product performance reports পরবর্তী ধাপে যুক্ত হবে।</p></section></section>
+<section class="admin-page" data-view="settings"><div class="page-heading"><div><p class="eyebrow">CONFIGURATION</p><h2>Website Settings</h2></div></div><section class="panel"><p class="muted">Store information, delivery charges ও অন্যান্য settings পরবর্তী ধাপে যুক্ত হবে।</p></section></section>
+</div></div></div>
+</main><footer>FABZORA · YOUR STYLE. YOUR STORY.</footer>
+</body></html>
