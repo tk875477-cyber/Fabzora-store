@@ -85,3 +85,10 @@ body{background:#fff;font-family:Arial,"Noto Sans Bengali",sans-serif;color:#242
 .confirmation-message{background:#fff;border:1px dashed #aaa;border-radius:10px;padding:13px;margin:12px 0}
 .confirmation-message p{line-height:1.7;white-space:normal}
 @media(max-width:600px){.detail-actions>*{flex:1 1 42%}.order-product-line span{flex-wrap:wrap}}
+
+/* Fabzora brand header and dashboard-home link */
+.top .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:#171717;}
+.top .brand-logo{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;background:#171717;color:#fff;border-radius:11px;font-size:17px;font-weight:900;letter-spacing:-1.5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);}
+.top .brand-word{font-size:27px;font-weight:900;letter-spacing:1.7px;line-height:1;}
+.top .brand:hover{opacity:.78}
+@media(max-width:760px){.top .brand{gap:8px}.top .brand-logo{width:36px;height:36px;font-size:15px}.top .brand-word{font-size:22px;letter-spacing:1.2px}}
