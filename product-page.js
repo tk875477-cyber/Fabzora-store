@@ -32,6 +32,8 @@ function render(){
   if(e.target.closest("#qty-plus")){qty=Math.min(99,qty+1);document.getElementById("page-qty").textContent=qty;}
  });
  root.querySelectorAll('input[name="page-size"]').forEach(input=>input.addEventListener("change",()=>{document.getElementById("selected-size-label").textContent="— "+input.value;}));
+ const colorSelect=document.getElementById("page-color");
+ if(colorSelect)colorSelect.addEventListener("change",()=>{const selectedImage=p.colorImages[colorSelect.value];document.getElementById("product-page-main").src=selectedImage||photos[0]||fallback;root.querySelectorAll("[data-photo]").forEach((b,i)=>b.classList.toggle("selected",!selectedImage&&i===0));});
  function add(goCheckout){
   const size=root.querySelector('input[name="page-size"]:checked')?.value||"",color=document.getElementById("page-color")?.value||"",msg=document.getElementById("page-cart-message");
   if(p.sizes.length&&!size){msg.textContent="Please select a size.";return;}
@@ -48,7 +50,7 @@ function render(){
  document.getElementById("page-shop-now").addEventListener("click",()=>add(true));
  loadRelated();
 }
-function fromRow(d){const sale=Number(d.sale_price||0),base=Number(d.price||0),image=d.img||d.image_url||fallback;return{id:d.id,name:d.name,price:sale>0?sale:base,oldPrice:sale>0?base:Number(d.old_price||0),description:d.descr||d.description||"",image,images:Array.isArray(d.images)&&d.images.length?d.images:[image],sizes:Array.isArray(d.sizes)?d.sizes:[],colors:Array.isArray(d.colors)?d.colors:[]};}
+function fromRow(d){const sale=Number(d.sale_price||0),base=Number(d.price||0),image=d.img||d.image_url||fallback;return{id:d.id,name:d.name,price:sale>0?sale:base,oldPrice:sale>0?base:Number(d.old_price||0),description:d.descr||d.description||"",image,images:Array.isArray(d.images)&&d.images.length?d.images:[image],sizes:Array.isArray(d.sizes)?d.sizes:[],colors:Array.isArray(d.colors)?d.colors:[],colorImages:d.color_images&&typeof d.color_images==="object"?d.color_images:{}};}
 async function loadRelated(){try{const{data}=await db.from("products").select("*").eq("active",true).neq("id",id).order("created_at",{ascending:false}).limit(4);if(!data?.length)return;const section=document.getElementById("related-products"),grid=document.getElementById("related-grid");grid.innerHTML=data.map(d=>{const p=fromRow(d);return `<a class="product-related-card" href="./product.html?id=${encodeURIComponent(p.id)}"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"><strong>${esc(p.name)}</strong><span>${money(p.price)}</span></a>`;}).join("");section.hidden=false;}catch(e){console.warn(e);}}
 async function load(){if(!id||!db){root.innerHTML="<p class='product-load-error'>Product could not be found.</p>";return;}const{data,error}=await db.from("products").select("*").eq("id",id).eq("active",true).maybeSingle();if(error||!data){root.innerHTML="<p class='product-load-error'>This product is unavailable.</p>";return;}product=fromRow(data);render();}
 load();
