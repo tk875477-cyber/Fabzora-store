@@ -18,6 +18,7 @@
     return item.id;
   }
   window.FabzoraMeta=Object.freeze({track});
+  track("PageView");
   fetch("/api/meta-config",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(data=>{
     if(!data||!data.pixelId)return;
     config=data;
@@ -25,7 +26,6 @@
     window.fbq("init",config.pixelId);
     ready=true;
     while(queue.length)dispatch(queue.shift());
-    track("PageView");
   }).catch(()=>{});
   const observeProduct=()=>{
     const root=document.getElementById("product-page-content");if(!root)return;
@@ -40,7 +40,7 @@
   };
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",observeProduct);else observeProduct();
   document.addEventListener("click",event=>{
-    if(!event.target.closest("#page-add-to-cart"))return;
+    if(!event.target.closest("#page-add-to-cart, #page-shop-now"))return;
     const title=document.querySelector(".product-page-info h1")?.textContent?.trim()||"",id=new URLSearchParams(location.search).get("id")||"";
     const price=Number(String(document.querySelector(".product-page-price")?.textContent||"").replace(/[^0-9.]/g,""))||0;
     track("AddToCart",{content_name:title,content_ids:[id],content_type:"product",value:price,currency:"BDT"});
