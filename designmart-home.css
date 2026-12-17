@@ -91,3 +91,22 @@ footer .brand-lockup span{display:inline-block!important;position:static!importa
 .detail-main-image{display:block;width:100%;height:auto;aspect-ratio:4/5!important;max-height:none!important;object-fit:cover;object-position:center}
 .product-page-thumbs button{aspect-ratio:4/5;height:auto!important;width:56px;overflow:hidden}
 .product-page-thumbs img{width:100%;height:100%;object-fit:cover}
+
+
+/* Fabzora: keep every Shop Now button black across storefront pages */
+#product-grid .quick-add.shop-now,
+.product-card>.quick-add.shop-now,
+.fabzora-product .product-shop-now,
+.fabzora-product .product-page-actions .product-shop-now{
+  background:#000!important;
+  border-color:#000!important;
+  color:#fff!important;
+}
+#product-grid .quick-add.shop-now:hover,
+.product-card>.quick-add.shop-now:hover,
+.fabzora-product .product-shop-now:hover,
+.fabzora-product .product-page-actions .product-shop-now:hover{
+  background:#000!important;
+  border-color:#000!important;
+  color:#fff!important;
+}
