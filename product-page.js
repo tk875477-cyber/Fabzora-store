@@ -33,14 +33,31 @@ function render(){
  });
  root.querySelectorAll('input[name="page-size"]').forEach(input=>input.addEventListener("change",()=>{document.getElementById("selected-size-label").textContent="— "+input.value;}));
  const colorSelect=document.getElementById("page-color");
- if(colorSelect)colorSelect.addEventListener("change",()=>{const selectedImage=p.colorImages[colorSelect.value];document.getElementById("product-page-main").src=selectedImage||photos[0]||fallback;root.querySelectorAll("[data-photo]").forEach((b,i)=>b.classList.toggle("selected",!selectedImage&&i===0));});
+ const getColorImage=color=>{
+  const images=p.colorImages||{};
+  const key=Object.keys(images).find(name=>String(name).trim().toLocaleLowerCase()===String(color||"").trim().toLocaleLowerCase());
+  return key&&images[key]?String(images[key]):"";
+ };
+ function showColorImage(color){
+  const selectedImage=getColorImage(color);
+  const gallery=selectedImage?[selectedImage,...photos.filter(src=>src!==selectedImage)]:photos;
+  const main=document.getElementById("product-page-main");
+  if(main)main.src=gallery[0]||fallback;
+  const thumbs=root.querySelector(".product-page-thumbs");
+  if(thumbs){
+   thumbs.innerHTML=gallery.length>1?gallery.map((src,i)=>`<button type="button" data-photo="${i}" class="${i===0?"selected":""}" aria-label="View image ${i+1}"><img src="${esc(src)}" alt=""></button>`).join(""):"";
+   thumbs.hidden=gallery.length<2;
+  }
+ }
+ if(colorSelect)colorSelect.addEventListener("change",()=>showColorImage(colorSelect.value));
  function add(goCheckout){
   const size=root.querySelector('input[name="page-size"]:checked')?.value||"",color=document.getElementById("page-color")?.value||"",msg=document.getElementById("page-cart-message");
   if(p.sizes.length&&!size){msg.textContent="Please select a size.";return;}
   if(p.colors.length&&!color){msg.textContent="Please select a color.";return;}
   let cart=[];try{cart=JSON.parse(localStorage.getItem("fabzora-cart")||"[]");}catch{}
   const key=p.id+"|"+size+"|"+color,found=cart.find(x=>x.key===key);
-  if(found)found.qty+=qty;else cart.push({...p,key,size,color,qty});
+  const variantImage=getColorImage(color)||p.image;
+  if(found)found.qty+=qty;else cart.push({...p,image:variantImage,images:[variantImage,...p.images.filter(src=>src!==variantImage)],key,size,color,qty});
   localStorage.setItem("fabzora-cart",JSON.stringify(cart));
   if(goCheckout){location.href="./checkout.html";return;}
   msg.textContent="Added to cart successfully.";
