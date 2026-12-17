@@ -1418,3 +1418,45 @@ body.fabzora-header-scroll-away .site-header.reference-header{
   object-position:center!important;
   background:#f5f4f1!important;
 }
+
+
+/* Product options: color chips first, size dropdown second (swapped control styles). */
+.fabzora-product .product-page-color-options{
+  display:block!important;
+  border:0!important;
+  border-top:1px solid #e8e6e1!important;
+  padding:10px 0 0!important;
+  margin:0 0 10px!important;
+}
+.fabzora-product .product-page-color-options legend{
+  font-size:13px!important;font-weight:700!important;padding:0 0 10px!important;
+}
+.fabzora-product #selected-color-label{
+  font-weight:400!important;color:#888!important;margin-left:5px!important;
+}
+.fabzora-product .product-page-color-list{
+  display:flex!important;gap:9px!important;flex-wrap:wrap!important;
+}
+.fabzora-product .product-page-color-list label{cursor:pointer!important}
+.fabzora-product .product-page-color-list input{
+  position:absolute!important;opacity:0!important;pointer-events:none!important;
+}
+.fabzora-product .product-page-color-list span{
+  display:grid!important;place-items:center!important;min-width:48px!important;height:44px!important;
+  padding:0 13px!important;border:1px solid #dedbd5!important;background:#fff!important;
+  color:#25231f!important;font-size:13px!important;
+}
+.fabzora-product .product-page-color-list input:checked+span{
+  border:1px solid #25231f!important;background:#f4f1ec!important;font-weight:700!important;
+}
+.fabzora-product .product-page-size-select{
+  display:block!important;font-size:13px!important;font-weight:700!important;margin:0 0 12px!important;
+}
+.fabzora-product .product-page-size-select select{
+  display:block!important;width:100%!important;height:46px!important;margin-top:9px!important;
+  padding:0 12px!important;border:1px solid #dedbd5!important;background:#fff!important;
+  color:#333!important;font:inherit!important;
+}
+@media(max-width:760px){
+  .fabzora-product .product-page-color-list span{min-width:44px!important;height:42px!important}
+}
