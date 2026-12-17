@@ -10,3 +10,15 @@
 
 /* Clear, mobile-friendly per-colour image upload controls */
 .color-image-row{display:grid!important;grid-template-columns:minmax(70px,90px) minmax(130px,1fr) 58px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);margin:8px 0!important}.color-image-title{font-size:12px;color:var(--ink)}.color-image-choose{min-height:42px;padding:10px 12px;touch-action:manipulation}.color-image-row img{width:54px;height:60px;object-fit:cover;border:1px solid var(--line)}@media(max-width:520px){.color-image-row{grid-template-columns:70px minmax(115px,1fr) 52px;gap:7px}.color-image-choose{font-size:11px;padding:9px 7px}}
+
+/* Meta Pixel setup — development-only admin UI */
+.meta-settings-panel{border-left:3px solid var(--accent)}
+.meta-intro,.meta-hint,.meta-capi-note p{font-size:12px;line-height:1.7;color:var(--muted)}
+.meta-settings-panel textarea{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);background:#fff;font:12px/1.5 ui-monospace,monospace;resize:vertical}
+.meta-draft-badge{font-size:10px;padding:6px 9px;background:#f1eee7;color:#62584b;border-radius:20px;white-space:nowrap}
+.meta-form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.meta-message{font-size:12px;min-height:18px;color:#276749}
+.meta-capi-note{margin-top:18px;padding:14px;background:#f8f5ef;border:1px solid var(--line)}
+.meta-capi-note strong{font-size:13px}.meta-capi-note p{margin:6px 0 0}
+.meta-status-row{display:flex;justify-content:space-between;gap:12px;padding-top:14px;margin-top:14px;border-top:1px solid var(--line);font-size:12px}
+.meta-status-row span{color:var(--muted)}.meta-status-row strong{color:#98652b}
