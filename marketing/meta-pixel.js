@@ -40,7 +40,7 @@
   };
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",observeProduct);else observeProduct();
   document.addEventListener("click",event=>{
-    if(!event.target.closest("#page-add-to-cart, #page-shop-now"))return;
+    if(!event.target.closest("#page-add-to-cart"))return;
     const title=document.querySelector(".product-page-info h1")?.textContent?.trim()||"",id=new URLSearchParams(location.search).get("id")||"";
     const price=Number(String(document.querySelector(".product-page-price")?.textContent||"").replace(/[^0-9.]/g,""))||0;
     track("AddToCart",{content_name:title,content_ids:[id],content_type:"product",value:price,currency:"BDT"});
