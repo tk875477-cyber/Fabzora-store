@@ -30,12 +30,15 @@
 <section class="panel"><h2>Customer orders</h2><div id="orders-list"><p class="empty">Loading orders…</p></div></section>
 
 <section class="panel meta-settings-panel" id="meta-pixel-settings">
-  <div class="panel-head"><div><p class="eyebrow">MARKETING INTEGRATION</p><h2>Meta Pixel Setup</h2></div><span class="meta-draft-badge">Development draft</span></div>
-  <p class="meta-intro">Meta Pixel-এর কোড বা Pixel ID এখানে দিয়ে সেটিংসের Draft তৈরি করতে পারবে। এই Draft শুধু এই ব্রাউজারে থাকবে; এখনো Live Website-এ Pixel চালু করবে না।</p>
+  <div class="panel-head"><div><p class="eyebrow">MARKETING INTEGRATION</p><h2>Meta Pixel Setup</h2></div><span class="meta-draft-badge">Development testing</span></div>
+  <p class="meta-intro">Meta Pixel ID ও Test Event Code দিয়ে এখানে Browser Pixel এবং Conversions API-এর test event পাঠাতে পারবে। Pixel Code শুধু reference হিসেবে রাখা হয়; Access Token কখনো এখানে দেবে না।</p>
   <form id="meta-pixel-form">
     <label>Facebook Pixel ID<input id="meta-pixel-id" name="pixel_id" inputmode="numeric" autocomplete="off" placeholder="যেমন: 1698560887471928"></label>
     <label>Meta Pixel Code Paste করো<textarea id="meta-pixel-code" name="pixel_code" rows="7" spellcheck="false" placeholder="Meta Events Manager থেকে পাওয়া Pixel Code এখানে Paste করো..."></textarea></label>
     <p class="meta-hint">কোড Paste করলে Pixel ID স্বয়ংক্রিয়ভাবে বের করার চেষ্টা করবে। Pixel Code-এ Access Token দেবে না।</p>
+    <label>Meta Test Event Code (Events Manager → Test Events)<input id="meta-test-event-code" name="test_event_code" autocomplete="off" placeholder="Test Event Code"></label>
+    <div class="meta-form-actions"><button class="secondary" type="button" id="meta-test-pixel">Test Browser Pixel</button><button class="secondary" type="button" id="meta-test-capi">Test Conversions API</button></div>
+    <p id="meta-test-result" class="meta-message" role="status" aria-live="polite"></p>
     <div class="meta-form-actions"><button class="primary" type="submit">Save Draft</button><button class="secondary" type="button" id="meta-pixel-clear">Clear Draft</button></div>
     <p id="meta-pixel-message" class="meta-message" role="status" aria-live="polite"></p>
   </form>
