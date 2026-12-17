@@ -10,6 +10,8 @@
   const codeInput = document.getElementById("meta-pixel-code");
   const message = document.getElementById("meta-pixel-message");
   const status = document.getElementById("meta-pixel-status");
+  const testCodeInput = document.getElementById("meta-test-event-code");
+  const testResult = document.getElementById("meta-test-result");
   const storageKey = "fabzora.metaPixel.draft.v1";
 
   function extractPixelId(code) {
@@ -55,6 +57,7 @@
     if (saved && typeof saved === "object") {
       idInput.value = String(saved.pixelId || "");
       codeInput.value = String(saved.pixelCode || "");
+      if (testCodeInput) testCodeInput.value = String(saved.testEventCode || "");
       show("এই ব্রাউজারে আগের Draft পাওয়া গেছে।", true);
     }
   } catch {
@@ -80,7 +83,7 @@
       return;
     }
     try {
-      localStorage.setItem(storageKey, JSON.stringify({pixelId, pixelCode, savedAt:new Date().toISOString()}));
+      localStorage.setItem(storageKey, JSON.stringify({pixelId, pixelCode, testEventCode:testCodeInput?.value.trim() || "", savedAt:new Date().toISOString()}));
       show("Draft এই ব্রাউজারে Save হয়েছে। এটি এখনো Website-এ চালু হয়নি।", true);
     } catch {
       show("এই ব্রাউজারে Draft Save করা যায়নি।", false);
@@ -88,9 +91,43 @@
     setStatus();
   });
 
+  document.getElementById("meta-test-pixel")?.addEventListener("click", async () => {
+    testResult.textContent = "Browser Pixel test হচ্ছে…";
+    try {
+      const configResponse = await fetch("/api/meta-config", {cache:"no-store"});
+      const config = await configResponse.json();
+      const pixelId = config.pixelId || idInput.value.trim();
+      if (!/^[0-9]{5,25}$/.test(pixelId)) throw new Error("সঠিক Pixel ID পাওয়া যায়নি।");
+      if (!window.fbq) {
+        (function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=true;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=true;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s);})(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+      }
+      window.fbq("init", pixelId);
+      window.fbq("trackCustom", "FabzoraAdminTest", {test_source:"admin_panel"});
+      testResult.textContent = "Browser Pixel test event পাঠানো হয়েছে। Meta Events Manager → Test Events-এ FabzoraAdminTest দেখো।";
+    } catch (error) { testResult.textContent = error.message || "Browser Pixel test ব্যর্থ হয়েছে।"; }
+  });
+
+  document.getElementById("meta-test-capi")?.addEventListener("click", async () => {
+    testResult.textContent = "Conversions API test হচ্ছে…";
+    const testEventCode = testCodeInput?.value.trim() || "";
+    if (!testEventCode) { testResult.textContent = "আগে Meta Test Event Code দাও।"; return; }
+    try {
+      const response = await fetch("/api/meta-capi", {method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({
+        event_name:"PageView", event_id:"fz-admin-test-" + Date.now(),
+        event_source_url:location.href, test_event_code:testEventCode,
+        custom_data:{content_type:"product",currency:"BDT"}
+      })});
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.error || "CAPI test failed");
+      testResult.textContent = "CAPI test event Meta-তে পাঠানো হয়েছে (events_received: " + result.events_received + ")। Test Events-এ যাচাই করো।";
+    } catch (error) { testResult.textContent = error.message || "CAPI test ব্যর্থ হয়েছে।"; }
+  });
+
   document.getElementById("meta-pixel-clear").addEventListener("click", () => {
     try { localStorage.removeItem(storageKey); } catch {}
     form.reset();
+    if (testCodeInput) testCodeInput.value = "";
+    if (testResult) testResult.textContent = "";
     show("এই ব্রাউজারের Draft মুছে ফেলা হয়েছে।", true);
     setStatus();
   });
