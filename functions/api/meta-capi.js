@@ -59,6 +59,12 @@ export async function onRequestPost({request, env}) {
     event_source_url:sourceUrl,
     user_data:userData
   };
+  // Optional Meta Test Events code is non-secret and is used only when explicitly supplied.
+  const testEventCode = String(input.test_event_code || "").trim();
+  if (testEventCode) {
+    if (!/^[A-Za-z0-9_-]{4,100}$/.test(testEventCode)) return json({ok:false,error:"Invalid test event code"}, 400);
+    event.test_event_code = testEventCode;
+  }
   if (input.custom_data && typeof input.custom_data === "object") {
     const c=input.custom_data;
     const custom={};
