@@ -10,3 +10,26 @@
 
 /* Clear, mobile-friendly per-colour image upload controls */
 .color-image-row{display:grid!important;grid-template-columns:minmax(70px,90px) minmax(130px,1fr) 58px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);margin:8px 0!important}.color-image-title{font-size:12px;color:var(--ink)}.color-image-choose{min-height:42px;padding:10px 12px;touch-action:manipulation}.color-image-row img{width:54px;height:60px;object-fit:cover;border:1px solid var(--line)}@media(max-width:520px){.color-image-row{grid-template-columns:70px minmax(115px,1fr) 52px;gap:7px}.color-image-choose{font-size:11px;padding:9px 7px}}
+
+
+/* Compact, complete order cards for the admin mobile view */
+#orders-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:12px;margin-top:14px}
+.order-card{min-width:0;border:1px solid var(--line);background:#fff;border-radius:8px;padding:13px;display:flex;flex-direction:column;gap:10px}
+.order-card-head,.order-customer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.order-number{font-size:14px;display:block;overflow-wrap:anywhere}
+.order-card-head small,.order-customer small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.order-status{font-size:10px;font-weight:700;padding:5px 8px;border-radius:20px;background:#f1eee8;white-space:nowrap}
+.status-pending{background:#fff1d6;color:#805400}.status-confirmed{background:#e7f2ff;color:#15518b}.status-shipped{background:#eee9ff;color:#553b9b}.status-delivered{background:#e5f5e9;color:#216638}.status-cancelled{background:#ffe8e8;color:#a22}
+.order-customer strong{font-size:13px;display:block}.order-customer a{font-size:12px;font-weight:700;color:#20201d;overflow-wrap:anywhere}
+.order-address{font-size:11px;line-height:1.5;color:#555;margin:0;overflow-wrap:anywhere}
+.order-items{display:flex;flex-direction:column;gap:7px}
+.order-product{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px;background:#faf9f6;border-radius:5px}
+.order-product img,.order-no-image{width:42px;height:48px;object-fit:cover;background:#eee;border-radius:3px}
+.order-no-image{display:grid;place-items:center;font-weight:800;color:#999}
+.order-product-info{min-width:0}.order-product-info strong{display:block;font-size:11px;line-height:1.4;overflow-wrap:anywhere}.order-product-info small{display:block;font-size:10px;color:var(--muted);margin-top:3px}.order-product>b{font-size:11px;white-space:nowrap}
+.order-total-lines{display:grid;grid-template-columns:1fr auto;gap:5px 10px;border-top:1px solid var(--line);padding-top:9px;font-size:11px;color:var(--muted)}
+.order-total-lines b{color:var(--ink);text-align:right}.order-total-lines .grand-label,.order-total-lines .grand-total{font-size:14px;color:var(--ink);font-weight:800;padding-top:5px;border-top:1px solid var(--line)}
+.order-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.order-action{border:0;border-radius:4px;padding:10px 4px;font-size:10px;font-weight:700;cursor:pointer;min-height:40px}
+.order-action:disabled{opacity:.38;cursor:not-allowed}.order-action.confirm{background:#20201d;color:white}.order-action.ship{background:#e9e4f7;color:#4e3889}.order-action.deliver{background:#e5f3e8;color:#216638}.order-action.cancel{background:#ffe8e8;color:#a22}
+@media(max-width:520px){#orders-list{grid-template-columns:1fr}.order-card{padding:11px}.order-actions{gap:5px}.order-action{font-size:9px;padding:9px 2px}.panel:has(#orders-list){padding:12px}}
