@@ -1383,3 +1383,38 @@ body.fabzora-header-scroll-away .site-header.reference-header{
  .fabzora-checkout .checkout-brandbar>.checkout-home{position:absolute!important;right:12px!important;top:58px!important;font-size:10px!important}
  .fabzora-checkout .checkout-brandbar>a.brand.brand-lockup{top:34px!important;left:50%!important}
 }
+
+
+/* Product detail: keep the 4:5 frame but show the entire product photo */
+.fabzora-product .product-page-image-frame,
+.product-page-image-frame{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:4 / 5!important;
+  overflow:hidden!important;
+  background:#f5f4f1!important;
+}
+.fabzora-product .product-page-main,
+.product-page-image-frame .product-page-main{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+.fabzora-product .product-page-thumbs img,
+.product-page-thumbs img,
+.detail-thumbnails img{
+  object-fit:contain!important;
+}
+.detail-main-image{
+  object-fit:contain!important;
+  object-position:center!important;
+  background:#f5f4f1!important;
+}
