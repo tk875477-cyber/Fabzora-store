@@ -24,7 +24,7 @@ async function loadOrders(){
  const statusName=s=>({pending:"অপেক্ষমাণ",Pending:"অপেক্ষমাণ",confirmed:"কনফার্ম",shipped:"শিপড",delivered:"ডেলিভারড",cancelled:"ক্যান্সেল"}[s]||s||"অজানা");
  box.innerHTML=orders.length?orders.map(o=>{
   const items=Array.isArray(o.items)?o.items:[];
-  const deliveryMatch=String(o.address||"").match(/ডেলিভারি চার্জ:\\s*৳?\\s*(\\d+)/);
+  const deliveryMatch=String(o.address||"").match(/ডেলিভারি চার্জ:\s*৳?\s*(\d+)/);
   const delivery=deliveryMatch?Number(deliveryMatch[1]):0;
   const discount=Number(o.discount_amount||0);
   const total=Number(o.total??o.total_amount??0);
