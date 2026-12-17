@@ -20,8 +20,13 @@ export async function onRequestPost({request, env}) {
   if (!pixelId || !token) return json({ok:false,error:"Meta CAPI configuration is incomplete"}, 503);
 
   const origin = request.headers.get("Origin") || "";
-  const allowedOrigin = String(env.META_ALLOWED_ORIGIN || "https://fabzora.shop").replace(/\/$/,"");
-  if (origin !== allowedOrigin) return json({ok:false,error:"Origin not allowed"}, 403);
+  const configuredOrigins = String(env.META_ALLOWED_ORIGINS || env.META_ALLOWED_ORIGIN || "https://fabzora.shop,https://fabzora-store.pages.dev").split(",").map(x=>x.trim().replace(/\/$/,"")).filter(Boolean);
+  let originUrl;
+  try { originUrl = new URL(origin); } catch { return json({ok:false,error:"Origin not allowed"},403); }
+  const previewPagesOrigin = originUrl.protocol === "https:" && (originUrl.hostname === "fabzora-store.pages.dev" || originUrl.hostname.endsWith(".fabzora-store.pages.dev"));
+  const originAllowed = configuredOrigins.includes(origin) || previewPagesOrigin;
+  if (!originAllowed) return json({ok:false,error:"Origin not allowed"}, 403);
+  const allowedOrigin = origin;
   if (request.headers.get("content-type")?.split(";")[0] !== "application/json") return json({ok:false,error:"JSON required"}, 415);
 
   let input;
@@ -34,7 +39,7 @@ export async function onRequestPost({request, env}) {
   const sourceUrl = String(input.event_source_url || "");
   let parsed;
   try { parsed = new URL(sourceUrl); } catch { return json({ok:false,error:"Invalid event URL"}, 400); }
-  if (parsed.origin !== allowedOrigin) return json({ok:false,error:"Event URL not allowed"}, 400);
+  if (parsed.origin !== origin) return json({ok:false,error:"Event URL not allowed"}, 400);
 
   const user = input.user_data && typeof input.user_data === "object" ? input.user_data : {};
   const userData = {client_ip_address:request.headers.get("CF-Connecting-IP") || undefined,
@@ -70,6 +75,6 @@ export async function onRequestPost({request, env}) {
     response = await fetch(endpoint, {method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({data:[event]})});
   } catch { return json({ok:false,error:"Meta API unavailable"}, 502); }
   const result = await response.json().catch(()=>({}));
-  if (!response.ok) return json({ok:false,error:"Meta rejected the event",details:result.error?.message || "Request failed"}, 502);
+  if (!response.ok) return json({ok:false,error:"Meta rejected the event"}, 502);
   return json({ok:true,events_received:result.events_received ?? 1});
 }
