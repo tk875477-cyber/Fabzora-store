@@ -27,8 +27,22 @@
     message.textContent = text;
     message.style.color = good ? "#276749" : "#a33b32";
   }
-  function setStatus() {
-    status.textContent = "Not active — draft only";
+  async function setStatus() {
+    status.textContent = "সার্ভার সেটিংস যাচাই হচ্ছে…";
+    try {
+      const response = await fetch("/api/meta-config", {cache:"no-store"});
+      if (!response.ok) throw new Error("Configuration unavailable");
+      const config = await response.json();
+      if (config.pixelId) {
+        status.textContent = config.capiEnabled
+          ? "Pixel + Conversions API configured on server"
+          : "Pixel ID configured — CAPI not enabled";
+      } else {
+        status.textContent = "Not configured — server Pixel ID is missing";
+      }
+    } catch {
+      status.textContent = "Server configuration could not be checked";
+    }
   }
 
   codeInput.addEventListener("input", () => {
