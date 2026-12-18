@@ -5,9 +5,35 @@ const loginForm=document.getElementById("admin-login-form"),loginMessage=documen
 const form=document.getElementById("product-form"),list=document.getElementById("products-list");
 let products=[];let currentImages=[];let currentColorImages={};let activeOrderFilter="pending";
 function showMessage(el,msg){el.textContent=msg;}
+async function loadDomainHosting(){
+ const message=document.getElementById("domain-hosting-message"),box=document.getElementById("cloudflare-domain-list");
+ if(!message||!box)return;
+ message.textContent="Cloudflare domain status লোড হচ্ছে…";
+ box.innerHTML='<p class="empty">Loading…</p>';
+ const{data,error}=await db.functions.invoke("domain-hosting",{method:"GET"});
+ if(error){message.textContent="Cloudflare সংযোগ পাওয়া যায়নি: "+error.message;box.innerHTML='<p class="empty">Supabase Edge Function / secure secrets সেটআপ বাকি থাকতে পারে।</p>';return;}
+ if(data?.error){message.textContent=data.error;box.innerHTML='<p class="empty">Cloudflare domain list পাওয়া যায়নি।</p>';return;}
+ const domains=Array.isArray(data?.domains)?data.domains:[];
+ message.textContent=domains.length+"টি domain Cloudflare Pages project-এ পাওয়া গেছে।";
+ box.innerHTML=domains.length?domains.map(d=>'<div class="domain-row"><strong>'+esc(d.name||"Unknown domain")+'</strong><span>'+esc(d.status||"Status unknown")+'</span></div>').join(""):'<p class="empty">এই Pages project-এ এখনো custom domain পাওয়া যায়নি।</p>';
+}
+document.getElementById("refresh-domains-btn")?.addEventListener("click",loadDomainHosting);
+document.getElementById("add-domain-btn")?.addEventListener("click",async()=>{
+ const input=document.getElementById("new-domain-name"),button=document.getElementById("add-domain-btn"),message=document.getElementById("domain-hosting-message");
+ const domain=String(input?.value||"").trim().toLowerCase();
+ if(!domain){message.textContent="আগে একটি domain লিখুন।";return;}
+ button.disabled=true;message.textContent="Cloudflare Pages-এ domain যুক্ত করা হচ্ছে…";
+ const{data,error}=await db.functions.invoke("domain-hosting",{body:{domain}});
+ button.disabled=false;
+ if(error){message.textContent="Domain যোগ করা যায়নি: "+error.message;return;}
+ if(data?.error){message.textContent=data.error;return;}
+ message.textContent=data?.message||"Domain request পাঠানো হয়েছে।";
+ input.value="";await loadDomainHosting();
+});
+
 function resetForm(){form.reset();form.elements.id.value="";form.hidden=true;currentImages=[];currentColorImages={};document.getElementById("photo-preview").innerHTML="";document.getElementById("color-image-fields").innerHTML="";showMessage(document.getElementById("form-message"),"");}
 function rowToProduct(p){return{id:p.id,name:p.name,category:p.cat||"Men",price:p.price,sale_price:p.old_price||"",description:p.descr||"",sizes:Array.isArray(p.sizes)?p.sizes:[],colors:Array.isArray(p.colors)?p.colors:[],color_images:p.color_images&&typeof p.color_images==="object"?p.color_images:{},stock_quantity:Number(p.stock_quantity||0),image:p.img||"",images:Array.isArray(p.images)&&p.images.length?p.images:(p.img?[p.img]:[])};}
-async function checkAdmin(session){if(!session){loginPanel.hidden=false;adminContent.hidden=true;return;}const{data,error}=await db.from("profiles").select("id,role").eq("id",session.user.id).maybeSingle();if(error){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"Profile check failed: "+error.message);return;}if(!data){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"No profile row found for logged-in UID: "+session.user.id);return;}if(data.role!=="admin"){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"Profile found, but role is: "+String(data.role)+". Expected admin.");return;}loginPanel.hidden=true;adminContent.hidden=false;await loadProducts();await loadOrders();}
+async function checkAdmin(session){if(!session){loginPanel.hidden=false;adminContent.hidden=true;return;}const{data,error}=await db.from("profiles").select("id,role").eq("id",session.user.id).maybeSingle();if(error){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"Profile check failed: "+error.message);return;}if(!data){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"No profile row found for logged-in UID: "+session.user.id);return;}if(data.role!=="admin"){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"Profile found, but role is: "+String(data.role)+". Expected admin.");return;}loginPanel.hidden=true;adminContent.hidden=false;await loadProducts();await loadOrders();await loadDomainHosting();}
 async function loadProducts(){const{data,error}=await db.from("products").select("id,name,cat,price,old_price,descr,img,images,sizes,colors,color_images,is_active,stock_quantity").order("created_at",{ascending:false});if(error){showMessage(document.getElementById("form-message"),"Could not load products: "+error.message);return;}products=(data||[]).map(rowToProduct);document.getElementById("product-count").textContent=products.length;document.getElementById("stock-count").textContent=products.reduce((n,p)=>n+p.stock_quantity,0).toLocaleString("en-BD");list.innerHTML=products.length?products.map(p=>'<div class="product-row"><img src="'+p.image+'" alt=""><div><strong>'+p.name+'</strong><small>'+p.category+' · '+money(p.price)+(p.sale_price?' · Old price '+money(p.sale_price):'')+' · Stock '+p.stock_quantity+'</small></div><div class="row-actions"><button data-edit="'+p.id+'">Edit</button><button data-delete="'+p.id+'">Delete</button></div></div>').join(""):'<p class="empty">No products yet.</p>';}
 function esc(v){return String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 async function loadOrders(){
