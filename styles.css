@@ -1536,3 +1536,15 @@ body.fabzora-header-scroll-away .site-header.reference-header{
  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
  .fabzora-whatsapp{bottom:calc(78px + env(safe-area-inset-bottom))!important}
 }
+
+
+/* Fabrilife-style cart quantity badge on mobile bottom navigation */
+.fabzora-cart-nav{position:relative!important}
+.fabzora-cart-count{
+ position:absolute!important;top:2px!important;left:calc(50% + 3px)!important;
+ min-width:17px!important;height:17px!important;padding:0 4px!important;
+ display:grid!important;place-items:center!important;border-radius:999px!important;
+ background:#d71920!important;color:#fff!important;font:700 10px/1 Arial,sans-serif!important;
+ border:1.5px solid #fff!important;z-index:2!important;
+}
+.fabzora-cart-count[hidden]{display:none!important}
