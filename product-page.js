@@ -23,7 +23,6 @@ let product=null,qty=1;
 function render(){
  const p=product,photos=p.images.length?p.images:[p.image],discount=p.oldPrice>p.price?Math.round((p.oldPrice-p.price)/p.oldPrice*100):0;
  if(typeof window.fbq==="function")window.fbq("track","ViewContent",{content_ids:[String(p.id)],content_type:"product",content_name:p.name,value:Number(p.price||0),currency:"BDT"});
- const initialSaved=(()=>{try{const ids=JSON.parse(localStorage.getItem("fabzora-wishlist")||"[]");return Array.isArray(ids)&&ids.map(String).includes(String(p.id));}catch{return false;}})();
  root.innerHTML=`
  <nav class="product-breadcrumb"><a href="./">Home</a><span>/</span><a href="./index.html#shop">Shop</a><span>/</span><span>${esc(p.name)}</span></nav>
  <div class="product-page-layout">
@@ -36,7 +35,7 @@ function render(){
    ${p.colors.length?`<fieldset class="product-page-color-options"><legend>Color <span id="selected-color-label">— Select color</span></legend><div class="product-page-color-list">${p.colors.map(v=>`<label><input type="radio" name="page-color" value="${esc(v)}"><span>${esc(v)}</span></label>`).join("")}</div></fieldset>`:""}
    ${p.sizes.length?`<label class="product-page-size-select">Size<select id="page-size"><option value="">Choose a size</option>${p.sizes.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("")}</select></label>`:""}
    <div class="product-page-quantity product-page-quantity-actions"><span>Quantity</span><div class="product-page-quantity-control"><button type="button" id="qty-minus" aria-label="Decrease quantity">−</button><output id="page-qty">1</output><button type="button" id="qty-plus" aria-label="Increase quantity">+</button></div><button type="button" class="product-add-cart" id="page-add-to-cart">ADD TO CART</button></div>
-   <div class="product-page-actions"><button type="button" class="product-shop-now" id="page-shop-now">SHOP NOW</button><button type="button" class="product-wishlist-toggle" id="page-wishlist" aria-pressed="${initialSaved}">${initialSaved?"♥ ADDED TO WISHLIST":"♡ ADD TO WISHLIST"}</button></div>
+   <div class="product-page-actions"><button type="button" class="product-shop-now" id="page-shop-now">SHOP NOW</button></div>
    <p id="page-cart-message" class="product-page-message" role="status"></p>
    <div class="product-page-benefits"><div><b>✓</b><span>Cash on Delivery<small>Pay when your order arrives</small></span></div><div><b>↗</b><span>Delivery Available<small>Across Bangladesh</small></span></div></div>
   </section>
@@ -86,7 +85,6 @@ function render(){
    viewer.showModal();
    return;
   }
-  const wishlist=e.target.closest("#page-wishlist");if(wishlist){let ids=[];try{const stored=JSON.parse(localStorage.getItem("fabzora-wishlist")||"[]");ids=Array.isArray(stored)?stored.map(String):[];}catch{}const key=String(p.id),saved=ids.includes(key);ids=saved?ids.filter(x=>x!==key):[key,...ids];localStorage.setItem("fabzora-wishlist",JSON.stringify(ids));wishlist.setAttribute("aria-pressed",String(!saved));wishlist.textContent=!saved?"♥ ADDED TO WISHLIST":"♡ ADD TO WISHLIST";return;}
  const thumb=e.target.closest("[data-photo]");
   if(thumb){document.getElementById("product-page-main").src=photos[Number(thumb.dataset.photo)];root.querySelectorAll("[data-photo]").forEach(x=>x.classList.toggle("selected",x===thumb));}
   if(e.target.closest("#qty-minus")){qty=Math.max(1,qty-1);document.getElementById("page-qty").textContent=qty;}
