@@ -48,8 +48,8 @@ Deno.serve(async (req: Request) => {
 
   let body: { domain?: string };
   try { body = await req.json(); } catch { return reply(400, { error: "Invalid JSON" }); }
-  const domain = (body.domain || "").trim().toLowerCase().replace(/^https?:\\/\\//, "").replace(/\\/$/, "");
-  if (!/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,}$/i.test(domain)) {
+  const domain = (body.domain || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/$/, "");
+  if (!/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i.test(domain)) {
     return reply(400, { error: "Enter a valid domain name without https://" });
   }
   const result = await fetch(endpoint, { method: "POST", headers: cfHeaders, body: JSON.stringify({ name: domain }) });
