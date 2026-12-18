@@ -1470,30 +1470,6 @@ body.fabzora-header-scroll-away .site-header.reference-header{
 
 
 
-/* Compact the black Shop Now button without changing its black color or layout width */
-.fabzora-product .product-page-actions .product-shop-now{
-  min-height:36px!important;
-  height:36px!important;
-  padding:6px 12px!important;
-  font-size:11px!important;
-  line-height:1.2!important;
-  letter-spacing:.4px!important;
-}
-.fabzora-product .product-page-actions .product-shop-now span{
-  font-size:13px!important;
-}
-@media(max-width:760px){
-  .fabzora-product .product-page-actions .product-shop-now{
-    min-height:34px!important;
-    height:34px!important;
-    padding:5px 10px!important;
-    font-size:10px!important;
-  }
-  .fabzora-product .product-page-actions .product-shop-now span{
-    font-size:12px!important;
-  }
-}
-
 
 /* Compact homepage product-card Shop Now buttons only */
 #product-grid .product-card>.quick-add.shop-now,
