@@ -1523,3 +1523,15 @@ body.fabzora-header-scroll-away .site-header.reference-header{
 .recently-viewed-section{margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
 .recently-viewed-section .section-heading{margin-bottom:18px}
 .recently-viewed-section .product-grid{margin-top:0}
+
+ 
+/* Fabzora wishlist */
+.product-image{position:relative}
+.wishlist-toggle{position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;border:1px solid #dedbd2;border-radius:50%;background:rgba(255,255,255,.94);color:#555;font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.wishlist-toggle.is-saved{color:#c62828;background:#fff}
+.wishlist-section{margin-top:42px;padding-top:26px;border-top:1px solid var(--line)}
+.product-page-actions{display:flex;flex-wrap:wrap;gap:10px}
+.product-page-actions .product-shop-now{flex:1}
+.product-wishlist-toggle{min-height:48px;padding:0 16px;border:1px solid #242420;background:transparent;color:#242420;font-weight:700;cursor:pointer}
+.product-wishlist-toggle[aria-pressed="true"]{color:#b42332;border-color:#b42332}
+@media(max-width:640px){.wishlist-toggle{width:32px;height:32px;top:7px;right:7px;font-size:18px}.product-page-actions{flex-direction:column}.product-wishlist-toggle{width:100%}}
