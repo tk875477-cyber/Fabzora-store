@@ -1518,3 +1518,8 @@ body.fabzora-header-scroll-away .site-header.reference-header{
 .product-image-zoom-count{position:fixed!important;top:20px!important;left:50%!important;transform:translateX(-50%)!important;color:#fff!important;font:600 14px/1.4 Arial,sans-serif!important;z-index:3!important}
 .product-image-zoom-close{z-index:4!important}
 @media(max-width:600px){.product-image-zoom-prev,.product-image-zoom-next{width:36px!important;height:46px!important;font-size:32px!important}.product-image-zoom-prev{left:5px!important}.product-image-zoom-next{right:5px!important}}
+
+/* Recently viewed products */
+.recently-viewed-section{margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.recently-viewed-section .section-heading{margin-bottom:18px}
+.recently-viewed-section .product-grid{margin-top:0}
