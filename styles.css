@@ -1504,3 +1504,10 @@ body.fabzora-header-scroll-away .site-header.reference-header{
     font-size:13px!important;
   }
 }
+
+/* Product photo tap-to-zoom viewer */
+.product-page-main{cursor:zoom-in!important}
+.product-image-zoom{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:48px 12px 16px!important;border:0!important;background:rgba(0,0,0,.96)!important;overflow:auto!important;box-sizing:border-box!important}
+.product-image-zoom::backdrop{background:rgba(0,0,0,.96)!important}
+.product-image-zoom img{display:block!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:calc(100dvh - 72px)!important;object-fit:contain!important;margin:0 auto!important;cursor:zoom-in!important}
+.product-image-zoom-close{position:fixed!important;top:12px!important;right:14px!important;width:42px!important;height:42px!important;border:0!important;border-radius:50%!important;background:#fff!important;color:#111!important;font-size:30px!important;line-height:1!important;z-index:2!important;cursor:pointer!important}
