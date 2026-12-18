@@ -43,6 +43,23 @@ function render(){
  <section class="product-detail-description"><h2>Product Details</h2><p>${esc(p.description||"For more information about this product, please contact Fabzora.")}</p></section>
  <section class="product-related-section" id="related-products" hidden><div class="product-related-heading"><h2>You may also like</h2><a href="./index.html#shop">View all</a></div><div class="product-related-grid" id="related-grid"></div></section>`;
  root.addEventListener("click",e=>{
+  const mainImage=e.target.closest("#product-page-main");
+  if(mainImage){
+   let viewer=document.getElementById("product-image-zoom");
+   if(!viewer){
+    viewer=document.createElement("dialog");
+    viewer.id="product-image-zoom";
+    viewer.className="product-image-zoom";
+    viewer.innerHTML='<button type="button" class="product-image-zoom-close" aria-label="Close image">×</button><img alt="">';
+    document.body.appendChild(viewer);
+    viewer.addEventListener("click",event=>{if(event.target===viewer||event.target.closest(".product-image-zoom-close"))viewer.close();});
+   }
+   const zoomImage=viewer.querySelector("img");
+   zoomImage.src=mainImage.src;
+   zoomImage.alt=mainImage.alt;
+   viewer.showModal();
+   return;
+  }
   const thumb=e.target.closest("[data-photo]");
   if(thumb){document.getElementById("product-page-main").src=photos[Number(thumb.dataset.photo)];root.querySelectorAll("[data-photo]").forEach(x=>x.classList.toggle("selected",x===thumb));}
   if(e.target.closest("#qty-minus")){qty=Math.max(1,qty-1);document.getElementById("page-qty").textContent=qty;}
@@ -91,3 +108,9 @@ async function loadRelated(){try{const{data}=await db.from("products").select("*
 async function load(){if(!id||!db){root.innerHTML="<p class='product-load-error'>Product could not be found.</p>";return;}const{data,error}=await db.from("products").select("*").eq("id",id).eq("active",true).maybeSingle();if(error||!data){root.innerHTML="<p class='product-load-error'>This product is unavailable.</p>";return;}product=fromRow(data);render();}
 load();
 })();
+/* Product photo tap-to-zoom viewer */
+.product-page-main{cursor:zoom-in!important}
+.product-image-zoom{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:48px 12px 16px!important;border:0!important;background:rgba(0,0,0,.96)!important;overflow:auto!important;box-sizing:border-box!important}
+.product-image-zoom::backdrop{background:rgba(0,0,0,.96)!important}
+.product-image-zoom img{display:block!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:calc(100dvh - 72px)!important;object-fit:contain!important;margin:0 auto!important;cursor:zoom-in!important}
+.product-image-zoom-close{position:fixed!important;top:12px!important;right:14px!important;width:42px!important;height:42px!important;border:0!important;border-radius:50%!important;background:#fff!important;color:#111!important;font-size:30px!important;line-height:1!important;z-index:2!important;cursor:pointer!important}
