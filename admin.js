@@ -8,22 +8,29 @@ function showMessage(el,msg){el.textContent=msg;}
 async function loadDomainHosting(){
  const message=document.getElementById("domain-hosting-message"),box=document.getElementById("cloudflare-domain-list");
  if(!message||!box)return;
- message.textContent="Cloudflare domain status লোড হচ্ছে…";
- box.innerHTML='<p class="empty">Loading…</p>';
+ message.textContent="Domain ও Cloudflare status লোড হচ্ছে…";box.innerHTML='<p class="empty">Loading…</p>';
  const{data,error}=await db.functions.invoke("domain-hosting",{method:"GET"});
- if(error){message.textContent="Cloudflare সংযোগ পাওয়া যায়নি: "+error.message;box.innerHTML='<p class="empty">Supabase Edge Function / secure secrets সেটআপ বাকি থাকতে পারে।</p>';return;}
- if(data?.error){message.textContent=data.error;box.innerHTML='<p class="empty">Cloudflare domain list পাওয়া যায়নি।</p>';return;}
+ if(error){message.textContent="Domain তথ্য লোড হয়নি: "+error.message;box.innerHTML='<p class="empty">Secure domain service চেক করুন।</p>';return;}
+ if(data?.error){message.textContent=data.error;box.innerHTML='<p class="empty">Domain list পাওয়া যায়নি।</p>';return;}
  const domains=Array.isArray(data?.domains)?data.domains:[];
- message.textContent=domains.length+"টি domain Cloudflare Pages project-এ পাওয়া গেছে।";
- box.innerHTML=domains.length?domains.map(d=>'<div class="domain-row"><strong>'+esc(d.name||"Unknown domain")+'</strong><span>'+esc(d.status||"Status unknown")+'</span></div>').join(""):'<p class="empty">এই Pages project-এ এখনো custom domain পাওয়া যায়নি।</p>';
+ const records=Array.isArray(data?.registry)?data.registry:[];
+ const recordByDomain=Object.fromEntries(records.map(x=>[x.domain,x]));
+ message.textContent=domains.length+"টি domain Cloudflare Pages-এ পাওয়া গেছে।";
+ box.innerHTML=domains.length?domains.map(d=>{
+  const rec=recordByDomain[d.name]||{},provider=rec.registrar_provider||"আগে যোগ করা / অজানা";
+  const ns=Array.isArray(rec.cloudflare_nameservers)?rec.cloudflare_nameservers:[];
+  const dnsStatus=rec.dns_status==="active"?"DNS Active":rec.dns_status==="pending_nameserver"?"Nameserver Pending":rec.dns_status||"Not configured";
+  return '<div class="domain-row"><div><strong>'+esc(d.name||"Unknown domain")+'</strong><small>Registrar: '+esc(provider)+' · Hosting: Cloudflare Pages</small><small>Cloudflare: '+esc(d.status||"Pending")+' · '+esc(dnsStatus)+'</small>'+(ns.length?'<small>Nameserver: '+ns.map(esc).join(", ")+'</small>':'')+'</div><span>'+esc(d.status||"Pending")+'</span></div>';
+ }).join(""):'<p class="empty">এখনো কোনো custom domain পাওয়া যায়নি।</p>';
 }
 document.getElementById("refresh-domains-btn")?.addEventListener("click",loadDomainHosting);
 document.getElementById("add-domain-btn")?.addEventListener("click",async()=>{
  const input=document.getElementById("new-domain-name"),button=document.getElementById("add-domain-btn"),message=document.getElementById("domain-hosting-message");
  const domain=String(input?.value||"").trim().toLowerCase();
+ const registrarProvider=document.getElementById("domain-registrar")?.value||"Other";
  if(!domain){message.textContent="আগে একটি domain লিখুন।";return;}
- button.disabled=true;message.textContent="Cloudflare Pages-এ domain যুক্ত করা হচ্ছে…";
- const{data,error}=await db.functions.invoke("domain-hosting",{body:{domain}});
+ button.disabled=true;message.textContent="Cloudflare Zone, DNS ও Pages Hosting সেটআপ হচ্ছে…";
+ const{data,error}=await db.functions.invoke("domain-hosting",{body:{domain,registrarProvider}});
  button.disabled=false;
  if(error){message.textContent="Domain যোগ করা যায়নি: "+error.message;return;}
  if(data?.error){message.textContent=data.error;return;}
