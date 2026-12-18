@@ -1477,7 +1477,7 @@ body.fabzora-header-scroll-away .site-header.reference-header{
     background-image:linear-gradient(#24231f,#24231f)!important;
     background-repeat:no-repeat!important;
     background-position:center!important;
-    background-size:calc(100% - 12px) calc(100% - 8px)!important;
+    background-size:calc(100% - 12px) calc(100% - 16px)!important;
     border-color:transparent!important;
   }
 }
