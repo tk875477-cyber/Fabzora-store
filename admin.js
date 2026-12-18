@@ -191,7 +191,11 @@ async function loadDomainHosting(){
  const box=document.getElementById("domain-list");if(!box||!db)return;
  box.innerHTML='<p class="muted">লোড হচ্ছে...</p>';
  const {data,error}=await db.functions.invoke("domain-hosting",{method:"GET"});
- if(error){box.innerHTML='<p class="empty">ডোমেইন তালিকা লোড হয়নি: '+escapeHtml(error.message)+'</p>';return;}
+ if(error){
+  let detail=error.message||"Unknown error";
+  try{if(error.context&&typeof error.context.json==="function"){const body=await error.context.json();detail=body.details||body.error||detail;}}catch(_){}
+  box.innerHTML='<p class="empty">ডোমেইন তালিকা লোড হয়নি: '+escapeHtml(String(detail))+'</p>';return;
+ }
  const domains=data?.domains||[];
  box.innerHTML=domains.length?domains.map(d=>'<div class="manage-row"><div><strong>'+escapeHtml(d.name||"")+'</strong><small>'+escapeHtml(d.status||"Status pending")+'</small></div></div>').join(""):'<p class="empty">এখনো কোনো custom domain যুক্ত নেই।</p>';
 }
