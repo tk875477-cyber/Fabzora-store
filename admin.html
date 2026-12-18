@@ -16,6 +16,17 @@
 <section id="admin-login" class="panel login-panel" hidden><h2>Admin sign in</h2><p>Sign in with your Supabase admin account.</p><form id="admin-login-form"><label>Email address<input name="email" type="email" required autocomplete="username" placeholder="Admin email"></label><label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="Password"></label><button class="primary" type="submit">Sign in</button><p id="login-message" role="status"></p></form></section>
 <div id="admin-content" hidden>
 <div class="admin-toolbar"><span>Signed in as administrator</span><button id="admin-logout" class="secondary">Sign out</button></div>
+<section class="panel domain-hosting-panel" id="domain-hosting">
+ <div class="panel-head"><div><p class="eyebrow">STORE INFRASTRUCTURE</p><h2>Domain &amp; Hosting</h2></div><span class="infra-status">বর্তমানে চালু</span></div>
+ <p class="infra-intro">বর্তমান ওয়েবসাইট সচল থাকবে। এখান থেকে ভবিষ্যতে ডোমেইন ও হোস্টিং পরিবর্তনের ব্যবস্থা রাখা হচ্ছে।</p>
+ <div class="infra-grid">
+  <article><span>Primary domain</span><strong>fabzora.shop</strong><small>এখন পরিবর্তন করা হয়নি</small></article>
+  <article><span>Hosting provider</span><strong>Cloudflare Pages</strong><small>Project: fabzora-store</small></article>
+  <article><span>Backend</span><strong>Supabase</strong><small>বর্তমান ডেটাবেস অপরিবর্তিত</small></article>
+ </div>
+ <div class="infra-next"><strong>ভবিষ্যৎ পরিবর্তনের সুবিধা</strong><p>নতুন ডোমেইন যোগ, Primary domain বদল, DNS ও SSL সংযোগের অবস্থা দেখা এবং সমর্থিত Cloudflare সেটিংস স্বয়ংক্রিয়ভাবে প্রয়োগ। অন্য Hosting provider-এ যাওয়ার সময় migration ও deployment যাচাই করতে হবে।</p></div>
+ <p class="infra-warning">নিরাপত্তার জন্য Cloudflare API Token কখনো এই পেজে বা ব্রাউজারে রাখা হবে না। Secure server-side secret সংযোগ সম্পন্ন হলে domain connect / change controls চালু করা যাবে।</p>
+</section>
 <section class="stats"><article><span>Total products</span><strong id="product-count">0</strong></article><article><span>Stock tracking</span><strong id="stock-count">—</strong></article><article><span>Orders</span><strong id="order-count">0</strong></article><article><span>Revenue (all orders)</span><strong id="revenue-total">৳0</strong></article></section>
 <section class="panel"><div class="panel-head"><div><p class="eyebrow">YOUR CATALOGUE</p><h2>Products</h2></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="seed-demo-products" class="secondary" type="button">＋ Add / Update 22 Products</button><button id="add-toggle" class="primary">＋ Add product</button></div></div>
 <form id="product-form" class="product-form" hidden><input type="hidden" name="id">
