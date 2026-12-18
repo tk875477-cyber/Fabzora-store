@@ -1481,3 +1481,26 @@ body.fabzora-header-scroll-away .site-header.reference-header{
     border-color:transparent!important;
   }
 }
+
+
+/* Fashe reference: homepage Shop Now button proportions only */
+#product-grid .product-card>.quick-add.shop-now{
+  width:100%!important;
+  min-height:40px!important;
+  height:40px!important;
+  padding:10px 8px!important;
+  margin:9px 0 0!important;
+  font-size:13px!important;
+  line-height:1.2!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:760px){
+  #product-grid .product-card>.quick-add.shop-now{
+    width:100%!important;
+    min-height:40px!important;
+    height:40px!important;
+    padding:10px 8px!important;
+    margin:9px 0 0!important;
+    font-size:13px!important;
+  }
+}
