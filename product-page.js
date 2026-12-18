@@ -50,13 +50,31 @@ function render(){
     viewer=document.createElement("dialog");
     viewer.id="product-image-zoom";
     viewer.className="product-image-zoom";
-    viewer.innerHTML='<button type="button" class="product-image-zoom-close" aria-label="Close image">×</button><img alt="">';
+    viewer.innerHTML='<button type="button" class="product-image-zoom-close" aria-label="Close image">×</button><button type="button" class="product-image-zoom-prev" aria-label="Previous image">‹</button><img alt=""><button type="button" class="product-image-zoom-next" aria-label="Next image">›</button><span class="product-image-zoom-count" aria-live="polite"></span>';
     document.body.appendChild(viewer);
-    viewer.addEventListener("click",event=>{if(event.target===viewer||event.target.closest(".product-image-zoom-close"))viewer.close();});
+    let gallery=[],index=0,startX=0;
+    const image=viewer.querySelector("img"),count=viewer.querySelector(".product-image-zoom-count");
+    const show=(n)=>{
+     if(!gallery.length)return;
+     index=(n+gallery.length)%gallery.length;
+     image.src=gallery[index];image.alt=mainImage.alt;
+     count.textContent=(index+1)+" / "+gallery.length;
+     mainImage.src=gallery[index];
+     root.querySelectorAll("[data-photo]").forEach(t=>t.classList.toggle("selected",t.querySelector("img")?.src===gallery[index]));
+    };
+    viewer.addEventListener("click",event=>{
+     if(event.target===viewer||event.target.closest(".product-image-zoom-close"))viewer.close();
+     else if(event.target.closest(".product-image-zoom-prev"))show(index-1);
+     else if(event.target.closest(".product-image-zoom-next"))show(index+1);
+    });
+    viewer.addEventListener("touchstart",event=>{startX=event.changedTouches[0].clientX;},{passive:true});
+    viewer.addEventListener("touchend",event=>{const dx=event.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)show(index+(dx<0?1:-1));},{passive:true});
+    viewer.addEventListener("keydown",event=>{if(event.key==="ArrowRight")show(index+1);if(event.key==="ArrowLeft")show(index-1);});
+    viewer._setGallery=(items,current)=>{gallery=items;show(current);};
    }
-   const zoomImage=viewer.querySelector("img");
-   zoomImage.src=mainImage.src;
-   zoomImage.alt=mainImage.alt;
+   const items=[mainImage.src,...Array.from(root.querySelectorAll(".product-page-thumbs button img")).map(img=>img.src)].filter((src,i,all)=>src&&all.indexOf(src)===i);
+   const current=items.indexOf(mainImage.src);
+   viewer._setGallery(items,Math.max(0,current));
    viewer.showModal();
    return;
   }
