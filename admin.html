@@ -24,15 +24,15 @@
   <article><span>Hosting provider</span><strong>Cloudflare Pages</strong><small>Project: fabzora-store</small></article>
   <article><span>Backend</span><strong>Supabase</strong><small>বর্তমান ডেটাবেস অপরিবর্তিত</small></article>
  </div>
- <div class="infra-next"><strong>ডোমেইন কোথা থেকে কিনেছেন?</strong><p>Hostinger বা অন্য registrar থেকে কেনা domain এখানে সংরক্ষণ করে Cloudflare Pages-এ যুক্ত করতে পারবেন। Registrar নির্বাচনটি রেকর্ড হিসেবে থাকবে; DNS পরিবর্তন আপাতত registrar-এর Dashboard-এ নিজে করতে হবে।</p></div>
+ <div class="infra-next"><strong>ডোমেইন কোথা থেকে কিনেছেন?</strong><p>Hostinger বা অন্য registrar থেকে কেনা domain এখানে সংরক্ষণ করে Cloudflare Pages-এ যুক্ত করতে পারবেন। </p></div>
  <div class="domain-tools">
   <h3>নতুন Domain যুক্ত করুন</h3>
   <div class="domain-add-row"><select id="domain-registrar"><option value="Hostinger">Hostinger</option><option value="Namecheap">Namecheap</option><option value="GoDaddy">GoDaddy</option><option value="Other">Other provider</option></select><input id="new-domain-name" type="text" inputmode="url" placeholder="example.com" autocomplete="off"><button id="add-domain-btn" class="primary" type="button">＋ Add domain</button><button id="refresh-domains-btn" class="secondary" type="button">Refresh</button></div>
-  <p class="upload-hint">ডোমেইনটি Cloudflare Pages project-এ যুক্ত হবে। DNS record আপনার Registrar Dashboard-এ বসাতে হবে।</p>
+  <p class="upload-hint">Domain যোগ করলে Cloudflare Zone, Pages custom domain এবং প্রয়োজনীয় CNAME record স্বয়ংক্রিয়ভাবে তৈরি হবে। প্রথমবার Registrar-এ Cloudflare Nameserver সেট করতে হবে।</p>
   <p id="domain-hosting-message" class="infra-warning" role="status">Cloudflare connection status যাচাই করতে Refresh চাপুন।</p>
   <div id="cloudflare-domain-list" class="domain-list"><p class="empty">এখনো domain status লোড হয়নি।</p></div>
  </div>
- <p class="infra-warning">নিরাপত্তার জন্য Cloudflare API Token কখনো এই পেজে বা ব্রাউজারে রাখা হবে না। Token শুধু Supabase Edge Function Secrets-এ থাকবে।</p>
+ <p class="infra-warning">নিরাপত্তার জন্য Cloudflare API Token শুধু server-side secret-এ থাকবে; Admin Panel-এ দেখানো হবে না।</p>
 </section>
 <section class="stats"><article><span>Total products</span><strong id="product-count">0</strong></article><article><span>Stock tracking</span><strong id="stock-count">—</strong></article><article><span>Orders</span><strong id="order-count">0</strong></article><article><span>Revenue (all orders)</span><strong id="revenue-total">৳0</strong></article></section>
 <section class="panel"><div class="panel-head"><div><p class="eyebrow">YOUR CATALOGUE</p><h2>Products</h2></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="seed-demo-products" class="secondary" type="button">＋ Add / Update 22 Products</button><button id="add-toggle" class="primary">＋ Add product</button></div></div>
