@@ -50,14 +50,16 @@ function render(){
     viewer=document.createElement("dialog");
     viewer.id="product-image-zoom";
     viewer.className="product-image-zoom";
-    viewer.innerHTML='<button type="button" class="product-image-zoom-close" aria-label="Close image">×</button><button type="button" class="product-image-zoom-prev" aria-label="Previous image">‹</button><img alt=""><button type="button" class="product-image-zoom-next" aria-label="Next image">›</button><span class="product-image-zoom-count" aria-live="polite"></span>';
+    viewer.innerHTML='<button type="button" class="product-image-zoom-close" aria-label="Close image">×</button><button type="button" class="product-image-zoom-prev" aria-label="Previous image">‹</button><img alt=""><button type="button" class="product-image-zoom-next" aria-label="Next image">›</button><div class="product-image-zoom-tools"><button type="button" class="product-image-zoom-out" aria-label="Zoom out">−</button><button type="button" class="product-image-zoom-in" aria-label="Zoom in">+</button></div><span class="product-image-zoom-count" aria-live="polite"></span>';
     document.body.appendChild(viewer);
-    let gallery=[],index=0,startX=0;
+    let gallery=[],index=0,startX=0,scale=1,pointers=new Map(),pinchStart=0,pinchScale=1,lastTap=0;
     const image=viewer.querySelector("img"),count=viewer.querySelector(".product-image-zoom-count");
+    const applyZoom=()=>{image.style.transform="scale("+scale+")";image.style.cursor=scale>1?"zoom-out":"zoom-in";};
+    const setZoom=value=>{scale=Math.max(1,Math.min(4,value));applyZoom();};
     const show=(n)=>{
      if(!gallery.length)return;
      index=(n+gallery.length)%gallery.length;
-     image.src=gallery[index];image.alt=mainImage.alt;
+     image.src=gallery[index];image.alt=mainImage.alt;scale=1;applyZoom();
      count.textContent=(index+1)+" / "+gallery.length;
      mainImage.src=gallery[index];
      root.querySelectorAll("[data-photo]").forEach(t=>t.classList.toggle("selected",t.querySelector("img")?.src===gallery[index]));
@@ -66,9 +68,14 @@ function render(){
      if(event.target===viewer||event.target.closest(".product-image-zoom-close"))viewer.close();
      else if(event.target.closest(".product-image-zoom-prev"))show(index-1);
      else if(event.target.closest(".product-image-zoom-next"))show(index+1);
+     else if(event.target.closest(".product-image-zoom-in"))setZoom(scale+0.5);
+     else if(event.target.closest(".product-image-zoom-out"))setZoom(scale-0.5);
     });
-    viewer.addEventListener("touchstart",event=>{startX=event.changedTouches[0].clientX;},{passive:true});
-    viewer.addEventListener("touchend",event=>{const dx=event.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)show(index+(dx<0?1:-1));},{passive:true});
+    viewer.addEventListener("touchstart",event=>{if(event.touches.length===2){pinchStart=Math.hypot(event.touches[0].clientX-event.touches[1].clientX,event.touches[0].clientY-event.touches[1].clientY);pinchScale=scale;}else if(event.touches.length===1){startX=event.changedTouches[0].clientX;}},{passive:true});
+    viewer.addEventListener("touchmove",event=>{if(event.touches.length===2&&pinchStart){const distance=Math.hypot(event.touches[0].clientX-event.touches[1].clientX,event.touches[0].clientY-event.touches[1].clientY);setZoom(pinchScale*distance/pinchStart);event.preventDefault();}},{passive:false});
+    viewer.addEventListener("touchend",event=>{if(event.touches.length<2)pinchStart=0;if(scale===1&&event.changedTouches.length===1){const dx=event.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)show(index+(dx<0?1:-1));}},{passive:true});
+    image.addEventListener("dblclick",()=>setZoom(scale>1?1:2));
+    image.addEventListener("click",()=>{const now=Date.now();if(now-lastTap<320)setZoom(scale>1?1:2);lastTap=now;});
     viewer.addEventListener("keydown",event=>{if(event.key==="ArrowRight")show(index+1);if(event.key==="ArrowLeft")show(index-1);});
     viewer._setGallery=(items,current)=>{gallery=items;show(current);};
    }
