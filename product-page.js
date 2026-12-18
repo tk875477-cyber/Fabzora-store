@@ -121,6 +121,7 @@ function render(){
   if(found)found.qty+=qty;else cart.push({...p,image:variantImage,images:[variantImage,...p.images.filter(src=>src!==variantImage)],key,size,color,qty});
   localStorage.setItem("fabzora-cart",JSON.stringify(cart));
   if(goCheckout){location.href="./checkout.html";return;}
+  location.href="./index.html?openCart=1";return;
   msg.textContent="Added to cart successfully.";
   const b=document.getElementById("page-add-to-cart");b.textContent="ADDED TO CART ✓";setTimeout(()=>{if(b.isConnected)b.textContent="ADD TO CART";},1800);
  }
