@@ -18,8 +18,9 @@ async function loadDomainHosting(){
  message.textContent=domains.length+"টি domain Cloudflare Pages-এ পাওয়া গেছে।";
  box.innerHTML=domains.length?domains.map(d=>{
   const rec=recordByDomain[d.name]||{},provider=rec.registrar_provider||"আগে যোগ করা / অজানা";
-  const dns=provider==="Hostinger"?"Hostinger → DNS / Nameservers":provider==="Namecheap"?"Namecheap → Advanced DNS":provider==="GoDaddy"?"GoDaddy → DNS Management":"আপনার Registrar-এর DNS settings";
-  return '<div class="domain-row"><div><strong>'+esc(d.name||"Unknown domain")+'</strong><small>Registrar: '+esc(provider)+' · Hosting: Cloudflare Pages</small><small>'+esc(dns)+'-এ Cloudflare-এর DNS record বসাতে হবে</small></div><span>'+esc(d.status||"Pending")+'</span></div>';
+  const ns=Array.isArray(rec.cloudflare_nameservers)?rec.cloudflare_nameservers:[];
+  const dnsStatus=rec.dns_status==="active"?"DNS Active":rec.dns_status==="pending_nameserver"?"Nameserver Pending":rec.dns_status||"Not configured";
+  return '<div class="domain-row"><div><strong>'+esc(d.name||"Unknown domain")+'</strong><small>Registrar: '+esc(provider)+' · Hosting: Cloudflare Pages</small><small>Cloudflare: '+esc(d.status||"Pending")+' · '+esc(dnsStatus)+'</small>'+(ns.length?'<small>Nameserver: '+ns.map(esc).join(", ")+'</small>':'')+'</div><span>'+esc(d.status||"Pending")+'</span></div>';
  }).join(""):'<p class="empty">এখনো কোনো custom domain পাওয়া যায়নি।</p>';
 }
 document.getElementById("refresh-domains-btn")?.addEventListener("click",loadDomainHosting);
@@ -28,7 +29,7 @@ document.getElementById("add-domain-btn")?.addEventListener("click",async()=>{
  const domain=String(input?.value||"").trim().toLowerCase();
  const registrarProvider=document.getElementById("domain-registrar")?.value||"Other";
  if(!domain){message.textContent="আগে একটি domain লিখুন।";return;}
- button.disabled=true;message.textContent="Cloudflare Pages-এ domain যুক্ত করা হচ্ছে…";
+ button.disabled=true;message.textContent="Cloudflare Zone, DNS ও Pages Hosting সেটআপ হচ্ছে…";
  const{data,error}=await db.functions.invoke("domain-hosting",{body:{domain,registrarProvider}});
  button.disabled=false;
  if(error){message.textContent="Domain যোগ করা যায়নি: "+error.message;return;}
