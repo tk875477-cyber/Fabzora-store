@@ -41,3 +41,19 @@
     font-size: 15px !important;
   }
 }
+
+
+/* Homepage Shop Now: extend button horizontally to both card edges */
+#product-grid .product-card > .quick-add.shop-now{
+  width:calc(100% + 12px)!important;
+  margin-left:-6px!important;
+  margin-right:-6px!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:760px){
+  #product-grid .product-card > .quick-add.shop-now{
+    width:calc(100% + 12px)!important;
+    margin-left:-6px!important;
+    margin-right:-6px!important;
+  }
+}
