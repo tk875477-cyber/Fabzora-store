@@ -92,3 +92,30 @@
     width:min(160px,48vw)!important;
   }
 }
+
+
+/* Bottom navigation owns Cart and Search; show search as a full-width row below the header. */
+.site-header.reference-header .header-actions,
+.site-header.reference-header>.search-toggle{display:none!important}
+.site-header.reference-header .header-name-search{
+  display:none!important;
+  position:absolute!important;
+  top:100%!important;
+  left:0!important;
+  right:0!important;
+  width:100%!important;
+  height:48px!important;
+  margin:0!important;
+  padding:0 16px!important;
+  border:1px solid #dedbd2!important;
+  border-radius:0!important;
+  background:#fff!important;
+  color:#222!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.10)!important;
+  font:14px 'DM Sans',sans-serif!important;
+  box-sizing:border-box!important;
+}
+.site-header.reference-header .header-name-search.is-open{display:block!important}
+@media(max-width:760px){
+ .site-header.reference-header .header-name-search{height:50px!important;padding:0 14px!important}
+}
