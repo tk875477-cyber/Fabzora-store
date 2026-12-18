@@ -47,3 +47,16 @@
 .order-filter span{display:inline-grid;place-items:center;min-width:19px;height:19px;margin-left:4px;padding:0 4px;border-radius:20px;background:#f0efeb;color:#333;font-size:10px}
 .order-filter.active{background:#20201d;color:#fff;border-color:#20201d}
 .order-filter.active span{background:#fff;color:#20201d}
+
+/* Domain & Hosting management overview */
+.domain-hosting-panel{margin-top:18px}
+.infra-status{font-size:10px;font-weight:700;padding:7px 10px;border-radius:20px;background:#e5f3e8;color:#216638;white-space:nowrap}
+.infra-intro{font-size:12px;line-height:1.7;color:var(--muted)}
+.infra-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.infra-grid article{border:1px solid var(--line);background:#faf9f6;padding:13px;border-radius:5px;min-width:0}
+.infra-grid article span,.infra-grid article small{display:block;font-size:10px;color:var(--muted)}
+.infra-grid article strong{display:block;font-size:14px;margin:8px 0;overflow-wrap:anywhere}
+.infra-next{padding:14px;background:#f7f5f0;border:1px solid var(--line);border-radius:5px}
+.infra-next strong{font-size:12px}.infra-next p,.infra-warning{font-size:11px;line-height:1.7;color:var(--muted);margin:7px 0 0}
+.infra-warning{padding:11px;border-left:3px solid #b77b39;background:#fffaf1;margin-top:12px}
+@media(max-width:520px){.infra-grid{grid-template-columns:1fr}.infra-grid article{padding:11px}.infra-grid article strong{margin:5px 0}}
