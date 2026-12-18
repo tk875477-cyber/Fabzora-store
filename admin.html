@@ -25,7 +25,14 @@
   <article><span>Backend</span><strong>Supabase</strong><small>বর্তমান ডেটাবেস অপরিবর্তিত</small></article>
  </div>
  <div class="infra-next"><strong>ভবিষ্যৎ পরিবর্তনের সুবিধা</strong><p>নতুন ডোমেইন যোগ, Primary domain বদল, DNS ও SSL সংযোগের অবস্থা দেখা এবং সমর্থিত Cloudflare সেটিংস স্বয়ংক্রিয়ভাবে প্রয়োগ। অন্য Hosting provider-এ যাওয়ার সময় migration ও deployment যাচাই করতে হবে।</p></div>
- <p class="infra-warning">নিরাপত্তার জন্য Cloudflare API Token কখনো এই পেজে বা ব্রাউজারে রাখা হবে না। Secure server-side secret সংযোগ সম্পন্ন হলে domain connect / change controls চালু করা যাবে।</p>
+ <div class="domain-tools">
+  <h3>Cloudflare Pages Domains</h3>
+  <p>নতুন domain যুক্ত করুন। এটি Pages project-এ যুক্ত হবে; registrar DNS / nameserver যাচাই আলাদাভাবে লাগতে পারে।</p>
+  <div class="domain-add-row"><input id="new-domain-name" type="text" inputmode="url" placeholder="example.com" autocomplete="off"><button id="add-domain-btn" class="primary" type="button">＋ Add domain</button><button id="refresh-domains-btn" class="secondary" type="button">Refresh</button></div>
+  <p id="domain-hosting-message" class="infra-warning" role="status">Cloudflare connection status যাচাই করতে Refresh চাপুন।</p>
+  <div id="cloudflare-domain-list" class="domain-list"><p class="empty">এখনো domain status লোড হয়নি।</p></div>
+ </div>
+ <p class="infra-warning">নিরাপত্তার জন্য Cloudflare API Token কখনো এই পেজে বা ব্রাউজারে রাখা হবে না। Token শুধু Supabase Edge Function Secrets-এ থাকবে।</p>
 </section>
 <section class="stats"><article><span>Total products</span><strong id="product-count">0</strong></article><article><span>Stock tracking</span><strong id="stock-count">—</strong></article><article><span>Orders</span><strong id="order-count">0</strong></article><article><span>Revenue (all orders)</span><strong id="revenue-total">৳0</strong></article></section>
 <section class="panel"><div class="panel-head"><div><p class="eyebrow">YOUR CATALOGUE</p><h2>Products</h2></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="seed-demo-products" class="secondary" type="button">＋ Add / Update 22 Products</button><button id="add-toggle" class="primary">＋ Add product</button></div></div>
