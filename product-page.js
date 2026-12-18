@@ -22,6 +22,7 @@ document.head.appendChild(optionStyle);
 let product=null,qty=1;
 function render(){
  const p=product,photos=p.images.length?p.images:[p.image],discount=p.oldPrice>p.price?Math.round((p.oldPrice-p.price)/p.oldPrice*100):0;
+ if(typeof window.fbq==="function")window.fbq("track","ViewContent",{content_ids:[String(p.id)],content_type:"product",content_name:p.name,value:Number(p.price||0),currency:"BDT"});
  root.innerHTML=`
  <nav class="product-breadcrumb"><a href="./">Home</a><span>/</span><a href="./index.html#shop">Shop</a><span>/</span><span>${esc(p.name)}</span></nav>
  <div class="product-page-layout">
@@ -71,6 +72,7 @@ function render(){
   const size=document.getElementById("page-size")?.value||"",color=root.querySelector('input[name="page-color"]:checked')?.value||"",msg=document.getElementById("page-cart-message");
   if(p.sizes.length&&!size){msg.textContent="Please select a size.";return;}
   if(p.colors.length&&!color){msg.textContent="Please select a color.";return;}
+  if(typeof window.fbq==="function")window.fbq("track","AddToCart",{content_ids:[String(p.id)],content_type:"product",content_name:p.name,value:Number(p.price||0)*qty,currency:"BDT"});
   let cart=[];try{cart=JSON.parse(localStorage.getItem("fabzora-cart")||"[]");}catch{}
   const key=p.id+"|"+size+"|"+color,found=cart.find(x=>x.key===key);
   const variantImage=getColorImage(color)||p.image;
