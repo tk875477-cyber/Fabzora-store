@@ -22,12 +22,8 @@ let checkoutLeadBusy=false;
 let checkoutLeadQueued=false;
 let checkoutLeadLastKey="";
 let checkoutLeadVisitor="";
-const leadStatus=document.createElement("small");
-leadStatus.className="checkout-phone-hint";
-leadStatus.setAttribute("role","status");
-leadStatus.style.display="block";
-leadStatus.style.marginTop="6px";
-form.querySelector('[name="phone"]')?.closest(".checkout-field")?.appendChild(leadStatus);
+// Lead capture runs silently in the background; no customer-facing status text.
+const leadStatus={textContent:""};
 function getCheckoutLeadVisitor(phone){
  const storageKey="fabzora-checkout-lead-visitors-v2";
  let visitors={};
@@ -53,16 +49,16 @@ async function saveCheckoutLead(){
  const leadKey=checkoutLeadVisitor+"|"+localPhone+"|"+customerName+"|"+cartValue+"|"+JSON.stringify(leadItems);
  if(leadKey===checkoutLeadLastKey)return true;
  checkoutLeadBusy=true;
- leadStatus.textContent="আপনার তথ্য সংরক্ষণ হচ্ছে…";
+ 
  try{
   const {data,error}=await db.rpc("save_checkout_lead",{p_visitor_id:checkoutLeadVisitor,p_customer_name:customerName,p_phone:localPhone,p_cart_items:leadItems,p_cart_total:cartValue});
-  if(error||data!==true){console.warn("Fabzora checkout lead save failed",error?.message||data);leadStatus.textContent="তথ্য সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।";return false;}
+  if(error||data!==true){console.warn("Fabzora checkout lead save failed",error?.message||data);return false;}
   checkoutLeadLastKey=leadKey;
-  leadStatus.textContent="আপনার নাম, নম্বর ও কার্টের তথ্য সংরক্ষিত হয়েছে।";
+  
   return true;
  }catch(error){
   console.warn("Fabzora checkout lead save failed",error);
-  leadStatus.textContent="তথ্য সংরক্ষণ করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।";
+  
   return false;
  }finally{
   checkoutLeadBusy=false;
@@ -71,7 +67,7 @@ async function saveCheckoutLead(){
 }
 ["name","phone"].forEach(field=>{
  const input=form.querySelector('[name="'+field+'"]');
- input?.addEventListener("input",()=>{clearTimeout(checkoutLeadTimer);leadStatus.textContent="";checkoutLeadTimer=setTimeout(saveCheckoutLead,500);});
+ input?.addEventListener("input",()=>{clearTimeout(checkoutLeadTimer);checkoutLeadTimer=setTimeout(saveCheckoutLead,500);});
  input?.addEventListener("change",()=>{clearTimeout(checkoutLeadTimer);saveCheckoutLead();});
  input?.addEventListener("blur",()=>{clearTimeout(checkoutLeadTimer);saveCheckoutLead();});
 });
