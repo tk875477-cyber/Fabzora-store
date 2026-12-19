@@ -256,3 +256,28 @@ async function loadAbandonedCartAnalytics(){
  const updated=document.getElementById("abandoned-cart-updated");if(updated)updated.textContent="সর্বশেষ আপডেট: "+new Date().toLocaleTimeString("bn-BD");
 }
 document.getElementById("refresh-abandoned-carts")?.addEventListener("click",loadAbandonedCartAnalytics);
+
+/* Named abandoned checkout leads: only visible to signed-in admins. */
+async function loadAbandonedCartAnalytics(){
+ const box=document.getElementById("abandoned-cart-list");if(!box||!db)return;
+ box.innerHTML='<p class="empty">ডেটা লোড হচ্ছে…</p>';
+ const since=new Date(Date.now()-30*24*60*60*1000).toISOString();
+ const [lr,or]=await Promise.all([
+  db.from("store_checkout_leads").select("id,visitor_id,customer_name,phone,cart_items,cart_total,created_at").gte("created_at",since).order("created_at",{ascending:false}).limit(500),
+  db.from("orders").select("phone,customer_name,created_at").gte("created_at",since).limit(2000)
+ ]);
+ if(lr.error){box.innerHTML='<p class="muted">Checkout lead ডেটা লোড হয়নি: '+abandonedEsc(lr.error.message)+'</p>';return;}
+ const orderedPhones=new Set((or.data||[]).map(o=>String(o.phone||"").replace(/\\D/g,"")).filter(Boolean));
+ const leads=(lr.data||[]).filter(x=>!orderedPhones.has(String(x.phone||"").replace(/\\D/g,"")));
+ const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=Number(value||0).toLocaleString("bn-BD");};
+ const productNames=new Set(leads.flatMap(x=>(Array.isArray(x.cart_items)?x.cart_items:[]).map(p=>p.product_id||p.product_name)));
+ set("abandoned-cart-count",leads.length);
+ set("abandoned-checkout-count",leads.length);
+ set("abandoned-product-count",productNames.size);
+ box.innerHTML=leads.length?leads.slice(0,100).map(x=>{
+  const items=Array.isArray(x.cart_items)?x.cart_items:[];
+  const summary=items.map(p=>(p.product_name||"পণ্য")+" × "+Number(p.quantity||1)).join(", ");
+  return '<article class="manage-row abandoned-cart-row"><div><strong>'+abandonedEsc(x.customer_name)+'</strong><small>মোবাইল: <a href="tel:'+abandonedEsc(x.phone)+'">'+abandonedEsc(x.phone)+'</a></small><small>'+abandonedEsc(summary||"কার্টের পণ্য পাওয়া যায়নি")+'</small><small>সম্ভাব্য মূল্য: ৳'+Number(x.cart_total||0).toLocaleString("bn-BD")+' · '+new Date(x.created_at).toLocaleString("bn-BD")+'</small></div><span class="abandoned-status">অর্ডার হয়নি</span></article>';
+ }).join(""):'<p class="empty">গত ৩০ দিনে কোনো অসম্পন্ন Checkout Lead নেই।</p>';
+ const updated=document.getElementById("abandoned-cart-updated");if(updated)updated.textContent="সর্বশেষ আপডেট: "+new Date().toLocaleTimeString("bn-BD");
+}
