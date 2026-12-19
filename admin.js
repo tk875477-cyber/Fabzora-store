@@ -267,8 +267,8 @@ async function loadAbandonedCartAnalytics(){
   db.from("orders").select("phone,customer_name,created_at").gte("created_at",since).limit(2000)
  ]);
  if(lr.error){box.innerHTML='<p class="muted">Checkout lead ডেটা লোড হয়নি: '+abandonedEsc(lr.error.message)+'</p>';return;}
- const orderedPhones=new Set((or.data||[]).map(o=>String(o.phone||"").replace(/\\D/g,"")).filter(Boolean));
- const leads=(lr.data||[]).filter(x=>!orderedPhones.has(String(x.phone||"").replace(/\\D/g,"")));
+ const ordersByPhone=new Map();(or.data||[]).forEach(o=>{const phone=String(o.phone||"").replace(/\\D/g,"");if(!phone)return;const at=new Date(o.created_at).getTime();ordersByPhone.set(phone,Math.max(ordersByPhone.get(phone)||0,at));});
+ const leads=(lr.data||[]).filter(x=>(ordersByPhone.get(String(x.phone||"").replace(/\\D/g,""))||0)<new Date(x.created_at).getTime());
  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=Number(value||0).toLocaleString("bn-BD");};
  const productNames=new Set(leads.flatMap(x=>(Array.isArray(x.cart_items)?x.cart_items:[]).map(p=>p.product_id||p.product_name)));
  set("abandoned-cart-count",leads.length);
