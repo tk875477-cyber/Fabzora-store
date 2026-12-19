@@ -105,3 +105,58 @@ body{background:#fff;font-family:Arial,"Noto Sans Bengali",sans-serif;color:#242
 
 /* Live visitor analytics */
 .analytics-panel{display:grid;gap:14px}.analytics-note,.analytics-updated{font-size:12px;color:var(--muted);line-height:1.6}.visitor-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.visitor-stats article{padding:13px;border:1px solid var(--line);background:#faf9f6;border-radius:8px;min-width:0}.visitor-stats span{display:block;font-size:11px;color:var(--muted)}.visitor-stats strong{display:block;font-size:22px;margin-top:7px}.analytics-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}.analytics-columns h3{font-size:14px;margin:0 0 9px}.analytics-list{display:grid;gap:7px;max-height:340px;overflow:auto}.analytics-row{border:1px solid var(--line);border-radius:7px;padding:10px;background:#fff;min-width:0}.analytics-row strong,.analytics-row small{display:block;overflow-wrap:anywhere}.analytics-row strong{font-size:12px}.analytics-row small{font-size:11px;color:var(--muted);margin-top:4px}@media(max-width:650px){.visitor-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-columns{grid-template-columns:1fr}}
+
+
+/* Readability update: larger Admin Panel typography */
+body{font-size:16px}
+.top>span{font-size:12px;letter-spacing:.8px}
+.top>a:last-child{font-size:14px}
+.admin-toolbar{font-size:14px}
+.menu-label{font-size:12px}
+.menu-item{font-size:16px;min-height:50px}
+.page-heading h2{font-size:26px}
+.page-heading p:not(.eyebrow),.muted{font-size:14px}
+.eyebrow{font-size:12px}
+.stats span{font-size:14px}
+.stats strong{font-size:29px}
+.panel h2{font-size:20px}
+.primary,.secondary{font-size:15px;min-height:44px;padding:12px 18px}
+.order-filters button,.quick-links button{font-size:15px;padding:11px 15px;min-height:42px}
+.product-form label,#banner-form label,#coupon-form label,#settings-form label,.login-panel label{font-size:14px}
+.product-form input,.product-form select,.product-form textarea,#banner-form input,#coupon-form input,#coupon-form select,#settings-form input,#settings-form textarea,#customer-search,.login-panel input{font-size:16px}
+.product-row strong{font-size:15px}
+.product-row small,.empty{font-size:14px}
+.row-actions button{font-size:13px;padding:10px}
+.order-row,.manage-row{font-size:15px}
+.order-open strong{font-size:17px}
+.order-open small{font-size:14px}
+.order-customer strong{font-size:18px}
+.order-total{font-size:16px}
+.order-total p:last-child{font-size:19px}
+.field-label,.color-image-manager>strong{font-size:15px}
+.upload-hint,.field-help{font-size:13px}
+footer{font-size:11px}
+.visitor-stats span{font-size:13px}
+.visitor-stats strong{font-size:25px}
+.analytics-note,.analytics-updated{font-size:14px}
+.analytics-columns h3{font-size:16px}
+.analytics-row strong{font-size:14px}
+.analytics-row small{font-size:13px}
+@media(max-width:760px){
+ .top>span{font-size:10px}
+ .top>a:last-child{font-size:13px}
+ .menu-item{font-size:14px;min-height:46px}
+ .menu-label{font-size:11px}
+ .page-heading h2{font-size:23px}
+ .page-heading p:not(.eyebrow),.muted{font-size:13px}
+ .stats span{font-size:13px}
+ .stats strong{font-size:25px}
+ .panel h2{font-size:18px}
+ .primary,.secondary{font-size:14px}
+ .order-filters button,.quick-links button{font-size:14px}
+ .product-row strong{font-size:14px}
+ .product-row small{font-size:13px}
+ .order-row,.manage-row{font-size:14px}
+ .order-open strong{font-size:16px}
+ .visitor-stats strong{font-size:23px}
+}
