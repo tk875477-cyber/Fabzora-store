@@ -16,28 +16,38 @@ districtResults.addEventListener("click",e=>{const b=e.target.closest("[data-loc
 upazilaResults.addEventListener("click",e=>{const b=e.target.closest("[data-location-name]");if(b)chooseLocation("upazila",b.dataset.locationName);});
 document.addEventListener("click",e=>{if(!districtResults.contains(e.target)&&e.target!==districtSearch)districtResults.classList.remove("is-open");if(!upazilaResults.contains(e.target)&&e.target!==upazilaSearch)upazilaResults.classList.remove("is-open");});
 
-/* Save customer contact details as soon as valid checkout fields are entered. */
-let checkoutLeadVisitor="";
+/* Save each distinct customer's contact details without overwriting another phone number. */
 let checkoutLeadTimer=null;
 let checkoutLeadBusy=false;
+let checkoutLeadQueued=false;
 let checkoutLeadLastKey="";
+let checkoutLeadVisitor="";
 const leadStatus=document.createElement("small");
 leadStatus.className="checkout-phone-hint";
 leadStatus.setAttribute("role","status");
 leadStatus.style.display="block";
 leadStatus.style.marginTop="6px";
 form.querySelector('[name="phone"]')?.closest(".checkout-field")?.appendChild(leadStatus);
-try{
- checkoutLeadVisitor=localStorage.getItem("fabzora-checkout-visitor")||"";
- if(!checkoutLeadVisitor){checkoutLeadVisitor=crypto.randomUUID();localStorage.setItem("fabzora-checkout-visitor",checkoutLeadVisitor);}
-}catch(e){console.warn("Checkout visitor id unavailable",e);}
+function getCheckoutLeadVisitor(phone){
+ const storageKey="fabzora-checkout-lead-visitors-v2";
+ let visitors={};
+ try{visitors=JSON.parse(localStorage.getItem(storageKey)||"{}");}catch{}
+ if(!visitors||typeof visitors!=="object"||Array.isArray(visitors))visitors={};
+ if(!visitors[phone]){
+  visitors[phone]=crypto.randomUUID();
+  try{localStorage.setItem(storageKey,JSON.stringify(visitors));}catch(e){console.warn("Checkout lead identity could not be stored",e);}
+ }
+ return visitors[phone];
+}
 async function saveCheckoutLead(){
- if(checkoutLeadBusy||!db||!cart.length||!checkoutLeadVisitor)return false;
+ if(checkoutLeadBusy){checkoutLeadQueued=true;return false;}
+ if(!db||!cart.length)return false;
  const customerName=String(form.querySelector('[name="name"]')?.value||"").trim();
  const rawPhone=String(form.querySelector('[name="phone"]')?.value||"").trim();
  const normalizedPhone=normalizeBdPhone(rawPhone);
- const localPhone=normalizedPhone?normalizedPhone.replace(/^\+880/,"0"):null;
+ const localPhone=normalizedPhone?normalizedPhone.replace(/^\\+880/,"0"):null;
  if(customerName.length<2||!localPhone)return false;
+ checkoutLeadVisitor=getCheckoutLeadVisitor(localPhone);
  const leadItems=cart.map(p=>({product_id:p.id,product_name:p.name,size:p.size||null,color:p.color||null,quantity:Number(p.qty||1),price:Number(p.price||0)}));
  const cartValue=leadItems.reduce((sum,p)=>sum+p.price*p.quantity,0);
  const leadKey=checkoutLeadVisitor+"|"+localPhone+"|"+customerName+"|"+cartValue+"|"+JSON.stringify(leadItems);
@@ -54,11 +64,14 @@ async function saveCheckoutLead(){
   console.warn("Fabzora checkout lead save failed",error);
   leadStatus.textContent="তথ্য সংরক্ষণ করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।";
   return false;
- }finally{checkoutLeadBusy=false;}
+ }finally{
+  checkoutLeadBusy=false;
+  if(checkoutLeadQueued){checkoutLeadQueued=false;setTimeout(saveCheckoutLead,100);}
+ }
 }
 ["name","phone"].forEach(field=>{
  const input=form.querySelector('[name="'+field+'"]');
- input?.addEventListener("input",()=>{clearTimeout(checkoutLeadTimer);leadStatus.textContent="";checkoutLeadTimer=setTimeout(saveCheckoutLead,400);});
+ input?.addEventListener("input",()=>{clearTimeout(checkoutLeadTimer);leadStatus.textContent="";checkoutLeadTimer=setTimeout(saveCheckoutLead,500);});
  input?.addEventListener("change",()=>{clearTimeout(checkoutLeadTimer);saveCheckoutLead();});
  input?.addEventListener("blur",()=>{clearTimeout(checkoutLeadTimer);saveCheckoutLead();});
 });
