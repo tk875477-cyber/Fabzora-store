@@ -26,7 +26,7 @@ async function saveCheckoutLead(){
  const customerName=String(form.querySelector('[name="name"]')?.value||"").trim();
  const rawPhone=String(form.querySelector('[name="phone"]')?.value||"").trim();
  const normalizedPhone=normalizeBdPhone(rawPhone);
- const localPhone=normalizedPhone?normalizedPhone.replace(/^\\+880/,"0"):null;
+ const localPhone=normalizedPhone?normalizedPhone.replace(/^\+880/,"0"):null;
  if(customerName.length<2||!localPhone)return false;
  const leadItems=cart.map(p=>({product_id:p.id,product_name:p.name,size:p.size||null,color:p.color||null,quantity:Number(p.qty||1),price:Number(p.price||0)}));
  const cartValue=leadItems.reduce((sum,p)=>sum+p.price*p.quantity,0);
