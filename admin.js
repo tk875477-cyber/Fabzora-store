@@ -7,7 +7,7 @@ let products=[];let currentImages=[];let currentColorImages={};let orderRows=[];
 function showMessage(el,msg){el.textContent=msg;}
 function resetForm(){form.reset();form.elements.id.value="";form.hidden=true;currentImages=[];currentColorImages={};document.getElementById("photo-preview").innerHTML="";document.getElementById("color-image-fields").innerHTML="";showMessage(document.getElementById("form-message"),"");}
 function rowToProduct(p){return{id:p.id,name:p.name,category:p.cat||"Men",price:p.price,sale_price:p.old_price||"",description:p.descr||"",sizes:Array.isArray(p.sizes)?p.sizes:[],colors:Array.isArray(p.colors)?p.colors:[],stock_quantity:Number(p.stock_quantity||0),is_active:p.is_active===true,image:p.img||"",images:Array.isArray(p.images)&&p.images.length?p.images:(p.img?[p.img]:[]),colorImages:p.color_images&&typeof p.color_images==="object"?p.color_images:{}};}
-async function checkAdmin(session){if(!session){loginPanel.hidden=false;adminContent.hidden=true;return;}const{data,error}=await db.from("profiles").select("id,role").eq("id",session.user.id).maybeSingle();if(error){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"Profile check failed: "+error.message);return;}if(!data){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"No profile row found for logged-in UID: "+session.user.id);return;}if(data.role!=="admin"){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"Profile found, but role is: "+String(data.role)+". Expected admin.");return;}loginPanel.hidden=true;adminContent.hidden=false;await loadProducts();await loadOrders();await loadCategories();await loadWebsiteSettings();await loadCustomers();await loadBanners();await loadCoupons();await loadReports();await loadDomainHosting();await loadVisitorAnalytics();}
+async function checkAdmin(session){if(!session){loginPanel.hidden=false;adminContent.hidden=true;return;}const{data,error}=await db.from("profiles").select("id,role").eq("id",session.user.id).maybeSingle();if(error){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"Profile check failed: "+error.message);return;}if(!data){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"No profile row found for logged-in UID: "+session.user.id);return;}if(data.role!=="admin"){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"Profile found, but role is: "+String(data.role)+". Expected admin.");return;}loginPanel.hidden=true;adminContent.hidden=false;await loadProducts();await loadOrders();await loadCategories();await loadWebsiteSettings();await loadCustomers();await loadBanners();await loadCoupons();await loadReports();await loadDomainHosting();await loadVisitorAnalytics();await loadAbandonedCartAnalytics();}
 
 function analyticsEsc(v){return String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 function analyticsTime(v){return v?new Date(v).toLocaleTimeString("bn-BD",{hour:"2-digit",minute:"2-digit"}):"";}
@@ -226,3 +226,33 @@ document.getElementById("domain-add-form")?.addEventListener("submit",async e=>{
  if(error){msg.textContent="যোগ করা যায়নি: "+error.message;return;}
  msg.textContent=data?.message||"Domain request submitted.";input.value="";await loadDomainHosting();
 });
+
+
+/* Abandoned cart analytics: anonymous visitor sessions derived from existing events. */
+function abandonedEsc(v){return String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+async function loadAbandonedCartAnalytics(){
+ const box=document.getElementById("abandoned-cart-list");if(!box||!db)return;
+ box.innerHTML='<p class="empty">ডেটা লোড হচ্ছে…</p>';
+ const since=new Date(Date.now()-30*24*60*60*1000).toISOString();
+ const {data,error}=await db.from("store_visitor_events").select("visitor_id,event_type,product_id,product_name,source,device,created_at").gte("created_at",since).in("event_type",["add_to_cart","checkout_start","purchase"]).order("created_at",{ascending:false}).limit(5000);
+ if(error){box.innerHTML='<p class="muted">Abandoned cart ডেটা লোড হয়নি: '+abandonedEsc(error.message)+'</p>';return;}
+ const groups=new Map();
+ (data||[]).forEach(event=>{if(!groups.has(event.visitor_id))groups.set(event.visitor_id,[]);groups.get(event.visitor_id).push(event);});
+ const abandoned=[];
+ for(const [visitorId,events] of groups){
+  const purchase=events.find(x=>x.event_type==="purchase");
+  const latestAdd=events.find(x=>x.event_type==="add_to_cart");
+  if(!latestAdd||(purchase&&new Date(purchase.created_at)>=new Date(latestAdd.created_at)))continue;
+  const checkout=events.find(x=>x.event_type==="checkout_start"&&new Date(x.created_at)>=new Date(latestAdd.created_at));
+  abandoned.push({visitorId,latestAdd,checkout});
+ }
+ abandoned.sort((a,b)=>new Date(b.latestAdd.created_at)-new Date(a.latestAdd.created_at));
+ const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=Number(value||0).toLocaleString("bn-BD");};
+ const productsLeft=new Set(abandoned.map(x=>x.latestAdd.product_id).filter(Boolean)).size;
+ set("abandoned-cart-count",abandoned.length);
+ set("abandoned-checkout-count",abandoned.filter(x=>x.checkout).length);
+ set("abandoned-product-count",productsLeft);
+ box.innerHTML=abandoned.length?abandoned.slice(0,100).map(x=>'<div class="manage-row abandoned-cart-row"><div><strong>'+abandonedEsc(x.latestAdd.product_name||"পণ্যের নাম পাওয়া যায়নি")+'</strong><small>Visitor: '+abandonedEsc(String(x.visitorId).slice(0,8))+'… · '+abandonedEsc(x.latestAdd.source||"direct")+' · '+abandonedEsc(x.latestAdd.device||"unknown")+'</small><small>'+(x.checkout?'Checkout শুরু হয়েছিল':'Checkout শুরু হয়নি')+' · '+new Date(x.latestAdd.created_at).toLocaleString("bn-BD")+'</small></div><span class="abandoned-status">'+(x.checkout?'Checkout abandoned':'Cart abandoned')+'</span></div>').join(""):'<p class="empty">গত ৩০ দিনে কোনো abandoned cart পাওয়া যায়নি।</p>';
+ const updated=document.getElementById("abandoned-cart-updated");if(updated)updated.textContent="সর্বশেষ আপডেট: "+new Date().toLocaleTimeString("bn-BD");
+}
+document.getElementById("refresh-abandoned-carts")?.addEventListener("click",loadAbandonedCartAnalytics);
