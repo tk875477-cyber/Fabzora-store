@@ -160,3 +160,58 @@ footer{font-size:11px}
  .order-open strong{font-size:16px}
  .visitor-stats strong{font-size:23px}
 }
+
+
+/* Extra-large typography pass for easier mobile reading */
+body{font-size:18px}
+.top>span{font-size:14px}
+.top>a:last-child{font-size:16px}
+.admin-toolbar{font-size:16px}
+.menu-label{font-size:14px}
+.menu-item{font-size:18px;min-height:56px;padding:15px 13px}
+.page-heading h2{font-size:30px}
+.page-heading p:not(.eyebrow),.muted{font-size:16px;line-height:1.7}
+.eyebrow{font-size:14px}
+.stats span{font-size:16px}
+.stats strong{font-size:34px}
+.panel h2{font-size:23px}
+.primary,.secondary{font-size:17px;min-height:48px;padding:14px 20px}
+.order-filters button,.quick-links button{font-size:17px;min-height:48px;padding:13px 17px}
+.product-form label,#banner-form label,#coupon-form label,#settings-form label,.login-panel label{font-size:16px}
+.product-form input,.product-form select,.product-form textarea,#banner-form input,#coupon-form input,#coupon-form select,#settings-form input,#settings-form textarea,#customer-search,.login-panel input{font-size:18px;padding:14px}
+.product-row strong{font-size:18px}
+.product-row small,.empty{font-size:16px}
+.row-actions button{font-size:15px;padding:12px}
+.order-row,.manage-row{font-size:17px;padding:16px}
+.order-open strong{font-size:19px}
+.order-open small{font-size:16px}
+.order-customer strong{font-size:20px}
+.order-total{font-size:18px}
+.order-total p:last-child{font-size:21px}
+.field-label,.color-image-manager>strong{font-size:17px}
+.upload-hint,.field-help{font-size:15px}
+footer{font-size:13px}
+.visitor-stats span{font-size:15px}
+.visitor-stats strong{font-size:28px}
+.analytics-note,.analytics-updated{font-size:16px}
+.analytics-columns h3{font-size:18px}
+.analytics-row strong{font-size:16px}
+.analytics-row small{font-size:15px}
+@media(max-width:760px){
+ .top>span{font-size:11px}
+ .top>a:last-child{font-size:14px}
+ .menu-item{font-size:16px;min-height:52px;padding:13px 10px}
+ .menu-label{font-size:12px}
+ .page-heading h2{font-size:26px}
+ .page-heading p:not(.eyebrow),.muted{font-size:14px}
+ .stats span{font-size:14px}
+ .stats strong{font-size:28px}
+ .panel h2{font-size:20px}
+ .primary,.secondary{font-size:16px}
+ .order-filters button,.quick-links button{font-size:15px}
+ .product-row strong{font-size:16px}
+ .product-row small{font-size:14px}
+ .order-row,.manage-row{font-size:15px}
+ .order-open strong{font-size:17px}
+ .visitor-stats strong{font-size:25px}
+}
