@@ -215,3 +215,11 @@ footer{font-size:13px}
  .order-open strong{font-size:17px}
  .visitor-stats strong{font-size:25px}
 }
+
+/* Abandoned cart analytics */
+.abandoned-cart-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px}
+.abandoned-cart-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.abandoned-cart-row>div{min-width:0;display:grid;gap:5px}
+.abandoned-cart-row small{display:block;color:var(--muted);overflow-wrap:anywhere}
+.abandoned-status{flex:0 0 auto;font-size:13px;font-weight:700;padding:7px 9px;border:1px solid var(--line);border-radius:7px}
+@media(max-width:650px){.abandoned-cart-stats{grid-template-columns:1fr 1fr}.abandoned-cart-row{align-items:flex-start;flex-direction:column}.abandoned-status{font-size:12px}}
