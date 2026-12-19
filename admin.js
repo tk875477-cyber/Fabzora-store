@@ -228,46 +228,29 @@ document.getElementById("domain-add-form")?.addEventListener("submit",async e=>{
 });
 
 
-/* Abandoned checkout customers: show every saved customer record. */
+
+/* Abandoned checkout customers: one row per saved phone number. */
 function abandonedEsc(v){return String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
-async function loadAbandonedCartAnalytics(){
- const box=document.getElementById("abandoned-cart-list");if(!box||!db)return;
- box.innerHTML='<p class="empty">ডেটা লোড হচ্ছে…</p>';
- const [lr,or]=await Promise.all([
-  db.from("store_checkout_leads").select("id,customer_name,phone,created_at,status").order("created_at",{ascending:false}).limit(1000),
-  db.from("orders").select("phone,created_at").limit(5000)
- ]);
- if(lr.error){box.innerHTML='<p class="muted">তথ্য লোড হয়নি: '+abandonedEsc(lr.error.message)+'</p>';return;}
- const ordersByPhone=new Map();
- (or.data||[]).forEach(o=>{const phone=String(o.phone||"").replace(/\\D/g,"");if(!phone)return;const at=new Date(o.created_at).getTime();ordersByPhone.set(phone,Math.max(ordersByPhone.get(phone)||0,at));});
- const leads=(lr.data||[]).filter(x=>(ordersByPhone.get(String(x.phone||"").replace(/\\D/g,""))||0)<new Date(x.created_at).getTime());
- const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=Number(value||0).toLocaleString("bn-BD");};
- set("abandoned-cart-count",leads.length);set("abandoned-checkout-count",leads.length);set("abandoned-product-count",new Set(leads.map(x=>x.phone)).size);
- box.innerHTML=leads.length?leads.map((x,i)=>'<article class="manage-row abandoned-cart-row"><div><strong>'+(i+1)+'. '+abandonedEsc(x.customer_name||"নাম নেই")+'</strong><small>মোবাইল: <a href="tel:'+abandonedEsc(x.phone)+'">'+abandonedEsc(x.phone)+'</a></small><small>'+new Date(x.created_at).toLocaleString("bn-BD")+'</small></div><span class="abandoned-status">অর্ডার হয়নি</span></article>').join(""):'<p class="empty">এখনো কোনো অসম্পন্ন Checkout Lead নেই।</p>';
- const updated=document.getElementById("abandoned-cart-updated");if(updated)updated.textContent="সর্বশেষ আপডেট: "+new Date().toLocaleTimeString("bn-BD");
+function abandonedPhoneKey(v){
+ let d=String(v||"").replace(/\D/g,"");
+ if(d.startsWith("880")&&d.length===13)d="0"+d.slice(3);
+ return d;
 }
-document.getElementById("refresh-abandoned-carts")?.addEventListener("click",loadAbandonedCartAnalytics);
-/* Named abandoned checkout leads: only visible to signed-in admins. */
 async function loadAbandonedCartAnalytics(){
  const box=document.getElementById("abandoned-cart-list");if(!box||!db)return;
  box.innerHTML='<p class="empty">ডেটা লোড হচ্ছে…</p>';
  const since=new Date(Date.now()-30*24*60*60*1000).toISOString();
  const [lr,or]=await Promise.all([
-  db.from("store_checkout_leads").select("id,visitor_id,customer_name,phone,cart_items,cart_total,created_at").gte("created_at",since).order("created_at",{ascending:false}).limit(500),
-  db.from("orders").select("phone,customer_name,created_at").gte("created_at",since).limit(2000)
+  db.from("store_checkout_leads").select("id,customer_name,phone,created_at").gte("created_at",since).order("created_at",{ascending:false}).limit(1000),
+  db.from("orders").select("phone,customer_phone,created_at").gte("created_at",since).limit(5000)
  ]);
  if(lr.error){box.innerHTML='<p class="muted">Checkout lead ডেটা লোড হয়নি: '+abandonedEsc(lr.error.message)+'</p>';return;}
- const ordersByPhone=new Map();(or.data||[]).forEach(o=>{const phone=String(o.phone||"").replace(/\\D/g,"");if(!phone)return;const at=new Date(o.created_at).getTime();ordersByPhone.set(phone,Math.max(ordersByPhone.get(phone)||0,at));});
- const leads=(lr.data||[]).filter(x=>(ordersByPhone.get(String(x.phone||"").replace(/\\D/g,""))||0)<new Date(x.created_at).getTime());
+ const orderedPhones=new Set();
+ (or.data||[]).forEach(o=>{const key=abandonedPhoneKey(o.phone||o.customer_phone);if(key)orderedPhones.add(key);});
+ const leads=(lr.data||[]).filter(x=>!orderedPhones.has(abandonedPhoneKey(x.phone)));
  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=Number(value||0).toLocaleString("bn-BD");};
- const productNames=new Set(leads.flatMap(x=>(Array.isArray(x.cart_items)?x.cart_items:[]).map(p=>p.product_id||p.product_name)));
- set("abandoned-cart-count",leads.length);
- set("abandoned-checkout-count",leads.length);
- set("abandoned-product-count",productNames.size);
- box.innerHTML=leads.length?leads.slice(0,100).map(x=>{
-  const items=Array.isArray(x.cart_items)?x.cart_items:[];
-  const summary=items.map(p=>(p.product_name||"পণ্য")+" × "+Number(p.quantity||1)).join(", ");
-  return '<article class="manage-row abandoned-cart-row"><div><strong>'+abandonedEsc(x.customer_name)+'</strong><small>মোবাইল: <a href="tel:'+abandonedEsc(x.phone)+'">'+abandonedEsc(x.phone)+'</a></small><small>'+abandonedEsc(summary||"কার্টের পণ্য পাওয়া যায়নি")+'</small><small>সম্ভাব্য মূল্য: ৳'+Number(x.cart_total||0).toLocaleString("bn-BD")+' · '+new Date(x.created_at).toLocaleString("bn-BD")+'</small></div><span class="abandoned-status">অর্ডার হয়নি</span></article>';
- }).join(""):'<p class="empty">গত ৩০ দিনে কোনো অসম্পন্ন Checkout Lead নেই।</p>';
+ set("abandoned-cart-count",leads.length);set("abandoned-checkout-count",leads.length);set("abandoned-product-count",leads.length);
+ box.innerHTML=leads.length?leads.map((x,i)=>'<article class="manage-row abandoned-cart-row"><div><strong>'+(i+1)+'. '+abandonedEsc(x.customer_name||"নাম নেই")+'</strong><small>মোবাইল: <a href="tel:'+abandonedEsc(x.phone)+'">'+abandonedEsc(x.phone)+'</a></small><small>'+new Date(x.created_at).toLocaleString("bn-BD")+'</small></div><span class="abandoned-status">অর্ডার হয়নি</span></article>').join(""):'<p class="empty">গত ৩০ দিনে কোনো অসম্পন্ন Checkout Lead নেই।</p>';
  const updated=document.getElementById("abandoned-cart-updated");if(updated)updated.textContent="সর্বশেষ আপডেট: "+new Date().toLocaleTimeString("bn-BD");
 }
+document.getElementById("refresh-abandoned-carts")?.addEventListener("click",loadAbandonedCartAnalytics);
