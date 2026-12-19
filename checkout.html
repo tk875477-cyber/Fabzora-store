@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css?v=20261214-checkout">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="./supabase-config.js" defer></script><script src="./analytics.js?v=1" defer></script>
-<script src="./checkout.js?v=20261212-7" defer></script>
+<script src="./checkout.js?v=20261219-leads-main-1" defer></script>
 </head>
 <body class="fabzora-checkout">
 <header class="checkout-brandbar">
@@ -28,8 +28,8 @@
           <div class="checkout-section-title"><h2>Delivery information</h2></div>
           <div class="checkout-grid">
             <label class="checkout-field full">আপনার সম্পূর্ণ নাম লিখুন *<input name="name" required autocomplete="name" placeholder="আপনার সম্পূর্ণ নাম লিখুন"></label>
-            <label class="checkout-field full">আপনার মোবাইল নাম্বারটি লিখুন *<input name="phone" required inputmode="tel" autocomplete="tel" maxlength="18" placeholder="01XXXXXXXXX / +8801XXXXXXXXX"><small class="checkout-phone-hint">০১XXXXXXXXX, ৮৮০১XXXXXXXXX অথবা +৮৮০১XXXXXXXXX</small></label>
-            <label class="checkout-field full">জেলা *<input type="search" id="district-search" class="location-search" placeholder="জেলা নির্বাচন করুন" autocomplete="off" aria-controls="district-results" aria-autocomplete="list" disabled><div class="location-results" id="district-results" role="listbox"></div><select name="district" id="district" class="location-value" aria-label="নির্বাচিত জেলা"><option value="">জেলা নির্বাচন করুন</option></select></label>
+            <label class="checkout-field full">আপনার মোবাইল নাম্বারটি লিখুন *<input name="phone" required inputmode="tel" autocomplete="tel" maxlength="18" placeholder="01XXXXXXXXX / +8801XXXXXXXXX"><small class="checkout-phone-hint">০১XXXXXXXXX, ৮৮০১XXXXXXXXX অথবা +৮৮০১XXXXXXXXX</small></label><p class="checkout-field full" style="font-size:12px;color:#666;margin-top:-8px">অর্ডার সম্পন্ন না হলেও আপনার দেওয়া নাম ও মোবাইল নম্বর কার্টের তথ্যসহ সংরক্ষণ করা হতে পারে, যাতে প্রয়োজনে অর্ডার বিষয়ে যোগাযোগ করা যায়।</p>
+                        <label class="checkout-field full">জেলা *<input type="search" id="district-search" class="location-search" placeholder="জেলা নির্বাচন করুন" autocomplete="off" aria-controls="district-results" aria-autocomplete="list" disabled><div class="location-results" id="district-results" role="listbox"></div><select name="district" id="district" class="location-value" aria-label="নির্বাচিত জেলা"><option value="">জেলা নির্বাচন করুন</option></select></label>
             <label class="checkout-field full">উপজেলা *<input type="search" id="upazila-search" class="location-search" placeholder="উপজেলা নির্বাচন করুন" autocomplete="off" aria-controls="upazila-results" aria-autocomplete="list" disabled><div class="location-results" id="upazila-results" role="listbox"></div><select name="upazila" id="upazila" class="location-value" aria-label="নির্বাচিত উপজেলা"><option value="">উপজেলা / থানা নির্বাচন করুন</option></select></label>
             <label class="checkout-field full">সম্পূর্ণ ঠিকানা *<textarea name="address" required placeholder="বাড়ি, রোড, এলাকা ও সম্পূর্ণ ঠিকানা লিখুন"></textarea></label>
           </div>
