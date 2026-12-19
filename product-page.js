@@ -114,7 +114,8 @@ function render(){
   const size=document.getElementById("page-size")?.value||"",color=root.querySelector('input[name="page-color"]:checked')?.value||"",msg=document.getElementById("page-cart-message");
   if(p.sizes.length&&!size){msg.textContent="Please select a size.";return;}
   if(p.colors.length&&!color){msg.textContent="Please select a color.";return;}
-  window.fabzoraTrack?.("add_to_cart",{product_id:String(p.id),product_name:p.name});\n  if(typeof window.fbq==="function")window.fbq("track","AddToCart",{content_ids:[String(p.id)],content_type:"product",content_name:p.name,value:Number(p.price||0)*qty,currency:"BDT"});
+  window.fabzoraTrack?.("add_to_cart",{product_id:String(p.id),product_name:p.name});
+  if(typeof window.fbq==="function")window.fbq("track","AddToCart",{content_ids:[String(p.id)],content_type:"product",content_name:p.name,value:Number(p.price||0)*qty,currency:"BDT"});
   let cart=[];try{cart=JSON.parse(localStorage.getItem("fabzora-cart")||"[]");}catch{}
   const key=p.id+"|"+size+"|"+color,found=cart.find(x=>x.key===key);
   const variantImage=getColorImage(color)||p.image;
