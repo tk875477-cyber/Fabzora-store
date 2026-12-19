@@ -20,7 +20,17 @@ document.addEventListener("click",e=>{if(!districtResults.contains(e.target)&&e.
 let checkoutLeadVisitor="";
 let checkoutLeadTimer=null;
 let checkoutLeadBusy=false;
-try{checkoutLeadVisitor=localStorage.getItem("fabzora-checkout-visitor")||"";if(!checkoutLeadVisitor){checkoutLeadVisitor=crypto.randomUUID();localStorage.setItem("fabzora-checkout-visitor",checkoutLeadVisitor);}}catch(e){console.warn("Checkout visitor id unavailable",e);}
+let checkoutLeadLastKey="";
+const leadStatus=document.createElement("small");
+leadStatus.className="checkout-phone-hint";
+leadStatus.setAttribute("role","status");
+leadStatus.style.display="block";
+leadStatus.style.marginTop="6px";
+form.querySelector('[name="phone"]')?.closest(".checkout-field")?.appendChild(leadStatus);
+try{
+ checkoutLeadVisitor=localStorage.getItem("fabzora-checkout-visitor")||"";
+ if(!checkoutLeadVisitor){checkoutLeadVisitor=crypto.randomUUID();localStorage.setItem("fabzora-checkout-visitor",checkoutLeadVisitor);}
+}catch(e){console.warn("Checkout visitor id unavailable",e);}
 async function saveCheckoutLead(){
  if(checkoutLeadBusy||!db||!cart.length||!checkoutLeadVisitor)return false;
  const customerName=String(form.querySelector('[name="name"]')?.value||"").trim();
@@ -30,15 +40,26 @@ async function saveCheckoutLead(){
  if(customerName.length<2||!localPhone)return false;
  const leadItems=cart.map(p=>({product_id:p.id,product_name:p.name,size:p.size||null,color:p.color||null,quantity:Number(p.qty||1),price:Number(p.price||0)}));
  const cartValue=leadItems.reduce((sum,p)=>sum+p.price*p.quantity,0);
+ const leadKey=checkoutLeadVisitor+"|"+localPhone+"|"+customerName+"|"+cartValue+"|"+JSON.stringify(leadItems);
+ if(leadKey===checkoutLeadLastKey)return true;
  checkoutLeadBusy=true;
- const {data,error}=await db.rpc("save_checkout_lead",{p_visitor_id:checkoutLeadVisitor,p_customer_name:customerName,p_phone:localPhone,p_cart_items:leadItems,p_cart_total:cartValue});
- checkoutLeadBusy=false;
- if(error||data!==true){console.warn("Fabzora checkout lead save failed",error?.message||data);return false;}
- return true;
+ leadStatus.textContent="আপনার তথ্য সংরক্ষণ হচ্ছে…";
+ try{
+  const {data,error}=await db.rpc("save_checkout_lead",{p_visitor_id:checkoutLeadVisitor,p_customer_name:customerName,p_phone:localPhone,p_cart_items:leadItems,p_cart_total:cartValue});
+  if(error||data!==true){console.warn("Fabzora checkout lead save failed",error?.message||data);leadStatus.textContent="তথ্য সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।";return false;}
+  checkoutLeadLastKey=leadKey;
+  leadStatus.textContent="আপনার নাম, নম্বর ও কার্টের তথ্য সংরক্ষিত হয়েছে।";
+  return true;
+ }catch(error){
+  console.warn("Fabzora checkout lead save failed",error);
+  leadStatus.textContent="তথ্য সংরক্ষণ করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।";
+  return false;
+ }finally{checkoutLeadBusy=false;}
 }
 ["name","phone"].forEach(field=>{
  const input=form.querySelector('[name="'+field+'"]');
- input?.addEventListener("input",()=>{clearTimeout(checkoutLeadTimer);checkoutLeadTimer=setTimeout(saveCheckoutLead,700);});
+ input?.addEventListener("input",()=>{clearTimeout(checkoutLeadTimer);leadStatus.textContent="";checkoutLeadTimer=setTimeout(saveCheckoutLead,400);});
+ input?.addEventListener("change",()=>{clearTimeout(checkoutLeadTimer);saveCheckoutLead();});
  input?.addEventListener("blur",()=>{clearTimeout(checkoutLeadTimer);saveCheckoutLead();});
 });
 form.addEventListener("submit",async e=>{e.preventDefault();errorBox.textContent="";if(!cart.length){errorBox.textContent="আপনার কার্ট খালি।";return;}if(!db){errorBox.textContent="অর্ডার নেওয়া যাচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন।";return;}const fd=new FormData(form);const name=String(fd.get("name")).trim(),phoneInput=String(fd.get("phone")).trim(),phone=normalizeBdPhone(phoneInput),dist=String(fd.get("district")),upa=String(fd.get("upazila")),address=String(fd.get("address")).trim();if(!dist||!upa){errorBox.textContent="লাইভ সার্চ থেকে জেলা এবং উপজেলা / থানা নির্বাচন করুন।";return;}if(isBdVoipPhone(phoneInput)){errorBox.textContent="Brilliant Connect, Alaap, Amber IT IP Phone-সহ IP Telephony নম্বর দিয়ে অর্ডার করা যাবে না। অনুগ্রহ করে সাধারণ মোবাইল SIM নম্বর দিন।";return;}if(!phone){errorBox.textContent="সঠিক বাংলাদেশি মোবাইল নম্বর লিখুন: 01XXXXXXXXX, 8801XXXXXXXXX অথবা +8801XXXXXXXXX।";return;}form.elements.phone.value=phone;const items=cart.map(p=>({product_id:p.id,product_name:p.name+(p.size?" / Size: "+p.size:"")+(p.color?" / Colour: "+p.color:""),size:p.size||null,color:p.color||null,quantity:p.qty,price:p.price}));const deliveryCharge=getDeliveryCharge();if(deliveryCharge===null){errorBox.textContent="অনুগ্রহ করে জেলা নির্বাচন করুন।";return;}const total=cart.reduce((n,p)=>n+p.price*p.qty,0)+deliveryCharge;submit.disabled=true;submit.textContent="অর্ডার পাঠানো হচ্ছে…";const orderNo="FZ"+Date.now().toString().slice(-10);const deliveryArea=isDhakaInside()?"ঢাকার ভিতরে":"ঢাকার বাইরে";const fullAddress="উপজেলা / থানা: "+upa+"; ডেলিভারি এলাকা: "+deliveryArea+"; ডেলিভারি চার্জ: ৳"+deliveryCharge+"; ঠিকানা: "+address;const{error}=await db.from("orders").insert({order_no:orderNo,status:"pending",customer_name:name,phone,address:fullAddress,district:dist,items,total_amount:total});if(error){console.error("Fabzora order insert failed:",error);errorBox.textContent="অর্ডার সম্পন্ন হয়নি: "+(error.message||"Database permission error")+(error.code?" ("+error.code+")":"");submit.disabled=false;submit.textContent="অর্ডার নিশ্চিত করুন";return;}if(typeof window.fbq==="function"){window.fbq("track","Purchase",{content_ids:items.map(item=>String(item.product_id)),content_type:"product",contents:items.map(item=>({id:String(item.product_id),quantity:Number(item.quantity||1),item_price:Number(item.price||0)})),value:total,currency:"BDT",num_items:items.reduce((n,item)=>n+Number(item.quantity||0),0)});}
