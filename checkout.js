@@ -19,16 +19,18 @@ let leadSaved=false;
 let checkoutVisitorId="";
 try{checkoutVisitorId=localStorage.getItem("fabzora-checkout-visitor")||"";if(!checkoutVisitorId){checkoutVisitorId=crypto.randomUUID();localStorage.setItem("fabzora-checkout-visitor",checkoutVisitorId);}}catch(_){}
 async function saveCheckoutLead(){
- if(leadSaved||!db||!cart.length)return;
- const name=String(form.elements.name?.value||"").trim();
- const phone=String(form.elements.phone?.value||"").trim();
- if(name.length<2||!/^01[3-9][0-9]{8}$/.test(phone)||!checkoutVisitorId)return;
+ if(!db||!cart.length||!checkoutVisitorId)return false;
+ const name=String(form.querySelector('[name="name"]')?.value||"").trim();
+ const phone=String(form.querySelector('[name="phone"]')?.value||"").trim();
+ if(name.length<2||!/^01[3-9][0-9]{8}$/.test(phone))return false;
  const items=cart.map(p=>({product_id:p.id,product_name:p.name,size:p.size||null,color:p.color||null,quantity:Number(p.qty||1),price:Number(p.price||0)}));
  const total=items.reduce((sum,p)=>sum+p.price*p.quantity,0);
- const {error}=await db.from("store_checkout_leads").insert({visitor_id:checkoutVisitorId,customer_name:name,phone,cart_items:items,cart_total:total});
- if(!error)leadSaved=true;else console.warn("Checkout lead could not be saved:",error.message);
+ const {error}=await db.from("store_checkout_leads").upsert({visitor_id:checkoutVisitorId,customer_name:name,phone,cart_items:items,cart_total:total,status:"active"},{onConflict:"visitor_id"});
+ if(error){console.warn("Checkout lead could not be saved:",error.message);return false;}
+ leadSaved=true;return true;
 }
 let leadSaveTimer;
-["name","phone"].forEach(field=>form.elements[field]?.addEventListener("input",()=>{clearTimeout(leadSaveTimer);leadSaveTimer=setTimeout(saveCheckoutLead,900);}));
-["name","phone"].forEach(field=>form.elements[field]?.addEventListener("blur",saveCheckoutLead));
+["name","phone"].forEach(field=>form.querySelector('[name="'+field+'"]')?.addEventListener("input",()=>{clearTimeout(leadSaveTimer);leadSaveTimer=setTimeout(saveCheckoutLead,500);}));
+["name","phone"].forEach(field=>form.querySelector('[name="'+field+'"]')?.addEventListener("change",saveCheckoutLead));
+
 renderSummary();loadLocations();})();
