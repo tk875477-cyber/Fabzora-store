@@ -32,6 +32,7 @@
 <button class="menu-item" data-page="banners">▧ <span>Banners & Cover</span></button>
 <button class="menu-item" data-page="coupons">％ <span>Coupons</span></button>
 <p class="menu-label">ANALYTICS & SETTINGS</p>
+<button class="menu-item" data-page="visitor-analytics">◉ <span>Live Visitors</span></button>
 <button class="menu-item" data-page="reports">▥ <span>Reports</span></button>
 <button class="menu-item" data-page="settings">⚙ <span>Website Settings</span></button>
 <button class="menu-item" data-page="domain-hosting">🌐 <span>Domain &amp; Hosting</span></button>
@@ -65,6 +66,11 @@
 <form id="domain-add-form"><label>নতুন Domain<input id="new-domain-name" name="domain" type="text" placeholder="example.com" autocomplete="off" required></label><button class="primary" type="submit">Add domain</button><p id="domain-message" class="muted" role="status"></p></form>
 <h3>Connected domains</h3><div id="domain-list" class="manage-list"><p class="muted">লোড হচ্ছে...</p></div>
 <p class="muted">নতুন ডোমেইন যোগ করার পর Cloudflare-এর DNS নির্দেশনা অনুযায়ী DNS সেট করতে হতে পারে। যাচাই না হওয়া পর্যন্ত বর্তমান ডোমেইন চালু থাকবে।</p></section></section>
+<section class="admin-page" data-view="visitor-analytics">
+<div class="page-heading"><div><p class="eyebrow">STORE TRAFFIC</p><h2>Live Visitors &amp; Analytics</h2><p>ওয়েবসাইটে বর্তমানে কতজন আছে এবং কী করছে দেখুন।</p></div><button id="refresh-analytics" class="secondary" type="button">Refresh</button></div>
+<section class="panel analytics-panel"><p class="analytics-note">শুধু বেনামী ভিজিটর ডেটা। কোনো নাম, ফোন নম্বর বা পূর্ণ IP সংরক্ষণ করা হয় না।</p>
+<div class="visitor-stats"><article><span>এখন অনলাইনে</span><strong id="live-visitors-count">—</strong></article><article><span>আজকের ভিজিটর</span><strong id="today-visitors-count">—</strong></article><article><span>আজকের Page Views</span><strong id="today-pageviews-count">—</strong></article><article><span>আজ Add to Cart</span><strong id="today-cart-count">—</strong></article><article><span>আজ Checkout</span><strong id="today-checkout-count">—</strong></article></div>
+<div class="analytics-columns"><div><h3>এখনকার ভিজিটর</h3><div id="live-visitors-list" class="analytics-list"><p class="muted">লোড হচ্ছে...</p></div></div><div><h3>সাম্প্রতিক কার্যক্রম</h3><div id="visitor-activity-list" class="analytics-list"><p class="muted">লোড হচ্ছে...</p></div></div></div><p id="analytics-updated" class="analytics-updated">ডেটা লোড হচ্ছে…</p></section></section>
 <section class="admin-page" data-view="settings">
 <div class="page-heading"><div><p class="eyebrow">CONFIGURATION</p><h2>Website Settings</h2><p>স্টোরের তথ্য, ডেলিভারি চার্জ ও ওয়েবসাইটের সাধারণ সেটিংস।</p></div></div>
 <form id="settings-form">
