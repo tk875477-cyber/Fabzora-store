@@ -4,6 +4,25 @@ if(cart.length)window.fabzoraTrack?.("checkout_start",{product_id:cart.map(p=>St
 if(cart.length&&typeof window.fbq==="function"){const checkoutValue=cart.reduce((n,p)=>n+Number(p.price||0)*Number(p.qty||0),0);window.fbq("track","InitiateCheckout",{content_ids:cart.map(p=>String(p.id)),content_type:"product",value:checkoutValue,currency:"BDT",num_items:cart.reduce((n,p)=>n+Number(p.qty||0),0)});}
 function persistCart(){localStorage.setItem("fabzora-cart",JSON.stringify(cart));}
 function renderSummary(){const total=cart.reduce((n,p)=>n+Number(p.price||0)*Number(p.qty||0),0);const itemsBox=document.getElementById("checkout-items");if(!cart.length){itemsBox.innerHTML='<p class="checkout-subtitle">আপনার কার্ট খালি। <a href="./index.html#shop">পণ্য দেখুন</a></p>';submit.disabled=true;}else{itemsBox.innerHTML=cart.map((p,i)=>'<div class="checkout-item"><img src="'+p.image+'" alt=""><div class="checkout-item-info"><strong>'+p.name+'</strong><p>'+(p.size?'সাইজ: '+p.size+' · ':'')+(p.color?'রং: '+p.color+' · ':'')+'পরিমাণ: '+p.qty+'</p><button type="button" class="checkout-remove" data-remove-index="'+i+'">পণ্য সরান</button></div><strong>'+money(p.price*p.qty)+'</strong></div>').join("");submit.disabled=false;}document.getElementById("checkout-subtotal").textContent=money(total);const fee=getDeliveryCharge();document.getElementById("checkout-delivery").textContent=fee===null?"ঢাকার ভিতরে Tk 70.00 · ঢাকার বাইরে Tk 120.00":(isDhakaInside()?"ঢাকার ভিতরে ":"ঢাকার বাইরে ")+money(fee);document.getElementById("checkout-total").textContent=fee===null?"জেলা নির্বাচন করুন":money(total+fee);}
+const whatsappOrderLink=document.getElementById("checkout-whatsapp-order");
+whatsappOrderLink?.addEventListener("click",()=>{
+ const customerName=String(form.querySelector('[name="name"]')?.value||"").trim();
+ const customerPhone=String(form.querySelector('[name="phone"]')?.value||"").trim();
+ const selectedDistrict=String(district.value||"").trim();
+ const selectedUpazila=String(upazila.value||"").trim();
+ const customerAddress=String(form.querySelector('[name="address"]')?.value||"").trim();
+ const lines=["আসসালামু আলাইকুম, আমি FABZORA-তে WhatsApp-এর মাধ্যমে অর্ডার করতে চাই।","পণ্যের তালিকা:"];
+ cart.forEach((p,i)=>lines.push((i+1)+". "+p.name+" | পরিমাণ: "+p.qty+(p.size?" | সাইজ: "+p.size:"")+(p.color?" | রং: "+p.color:"")+" | মূল্য: ৳"+(Number(p.price||0)*Number(p.qty||0))));
+ if(customerName)lines.push("নাম: "+customerName);
+ if(customerPhone)lines.push("মোবাইল: "+customerPhone);
+ if(selectedDistrict)lines.push("জেলা: "+selectedDistrict);
+ if(selectedUpazila)lines.push("উপজেলা/থানা: "+selectedUpazila);
+ if(customerAddress)lines.push("ঠিকানা: "+customerAddress);
+ const fee=getDeliveryCharge();
+ if(fee!==null)lines.push("ডেলিভারি চার্জ: ৳"+fee);
+ lines.push("অনুগ্রহ করে অর্ডারটি নিশ্চিত করতে সাহায্য করুন।");
+ whatsappOrderLink.href="https://wa.me/8801733804871?text="+encodeURIComponent(lines.join("\n"));
+});
 document.getElementById("checkout-items").addEventListener("click",e=>{const button=e.target.closest("[data-remove-index]");if(!button)return;const index=Number(button.dataset.removeIndex);if(!Number.isInteger(index)||index<0||index>=cart.length)return;cart.splice(index,1);persistCart();renderSummary();});
 function optionLabel(x){return (x.bn_name||x.name)+(x.name&&x.bn_name?" ("+x.name+")":"");}
 function fill(el,items,placeholder){el.innerHTML='<option value="">'+placeholder+'</option>'+items.map(x=>'<option value="'+x.name+'">'+optionLabel(x)+'</option>').join("");el.disabled=false;}
