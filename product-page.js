@@ -36,6 +36,7 @@ function render(){
    ${p.sizes.length?`<label class="product-page-size-select">Size<select id="page-size"><option value="">Choose a size</option>${p.sizes.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("")}</select></label>`:""}
    <div class="product-page-quantity product-page-quantity-actions"><span>Quantity</span><div class="product-page-quantity-control"><button type="button" id="qty-minus" aria-label="Decrease quantity">−</button><output id="page-qty">1</output><button type="button" id="qty-plus" aria-label="Increase quantity">+</button></div><button type="button" class="product-add-cart" id="page-add-to-cart" ${outOfStock?"disabled":""}>${outOfStock?"OUT OF STOCK":"ADD TO CART"}</button></div>
    <div class="product-page-actions"><button type="button" class="product-shop-now" id="page-shop-now" ${outOfStock?"disabled":""}>${outOfStock?"OUT OF STOCK":"SHOP NOW"}</button></div>
+   <a href="#" class="product-whatsapp-order" id="page-whatsapp-order" style="display:block;margin-top:10px;padding:13px 16px;text-align:center;border:1px solid #25D366;border-radius:8px;color:#128C45;background:#F3FFF6;text-decoration:none;font-size:14px;font-weight:700">WhatsApp-এ অর্ডার করুন</a>
    <p id="page-cart-message" class="product-page-message" role="status"></p>
    <div class="product-page-benefits"><div><b>✓</b><span>Cash on Delivery<small>Pay when your order arrives</small></span></div><div><b>↗</b><span>Delivery Available<small>Across Bangladesh</small></span></div></div>
   </section>
@@ -128,6 +129,18 @@ function render(){
  }
  document.getElementById("page-add-to-cart").addEventListener("click",()=>add(false));
  document.getElementById("page-shop-now").addEventListener("click",()=>add(true));
+ const waOrder=document.getElementById("page-whatsapp-order");
+ waOrder.addEventListener("click",event=>{
+  event.preventDefault();
+  const size=document.getElementById("page-size")?.value||"";
+  const color=root.querySelector('input[name="page-color"]:checked')?.value||"";
+  const msg=document.getElementById("page-cart-message");
+  if(p.sizes.length&&!size){msg.textContent="Please select a size.";return;}
+  if(p.colors.length&&!color){msg.textContent="Please select a color.";return;}
+  const quantity=Number(document.getElementById("page-qty")?.textContent||1);
+  const message=["আসসালামু আলাইকুম, FABZORA থেকে এই পণ্যটি অর্ডার করতে চাই।","পণ্য: "+p.name,"দাম: "+money(p.price),"পরিমাণ: "+quantity,size?"সাইজ: "+size:"",color?"রং: "+color:""].filter(Boolean).join("\\n");
+  window.open("https://wa.me/8801733804871?text="+encodeURIComponent(message),"_blank","noopener");
+ });
  loadRelated();
 }
 function fromRow(d){const sale=Number(d.sale_price||0),base=Number(d.price||0),image=d.img||d.image_url||fallback;return{id:d.id,name:d.name,price:sale>0?sale:base,oldPrice:sale>0?base:Number(d.old_price||0),description:d.descr||d.description||"",stockQuantity:Number(d.stock_quantity??0),image,images:Array.isArray(d.images)&&d.images.length?d.images:[image],sizes:Array.isArray(d.sizes)?d.sizes:[],colors:Array.isArray(d.colors)?d.colors:[],colorImages:d.color_images&&typeof d.color_images==="object"?d.color_images:{}};}
