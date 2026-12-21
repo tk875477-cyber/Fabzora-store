@@ -256,12 +256,45 @@ async function loadAbandonedCartAnalytics(){
 document.getElementById("refresh-abandoned-carts")?.addEventListener("click",loadAbandonedCartAnalytics);
 
 
-// Courier fraud-check phone helper in the dedicated admin menu page.
-document.getElementById("copy-courier-phone")?.addEventListener("click",async()=>{
- const input=document.getElementById("courier-history-phone");
- const message=document.getElementById("courier-history-message");
- const phone=(input?.value||"").trim();
- if(!phone){if(message)message.textContent="আগে কাস্টমারের ফোন নম্বর লিখুন।";input?.focus();return;}
- try{await navigator.clipboard.writeText(phone);if(message)message.textContent="নম্বর কপি হয়েছে। এবার কুরিয়ার Merchant Panel খুলুন।";}
- catch(e){input?.focus();input?.select();if(message)message.textContent="নম্বরটি সিলেক্ট করা হয়েছে—Copy করুন।";}
+// BDCourier integration: API key is stored server-side, never in browser storage.
+function courierEscape(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function courierNumber(v){const n=Number(v);return Number.isFinite(n)?n.toLocaleString("bn-BD"):"—";}
+function courierRenderResult(payload){
+ const box=document.getElementById("bdcourier-results");if(!box)return;
+ const root=payload?.result??payload?.data??payload;
+ const data=Array.isArray(root?.data)?root.data:(Array.isArray(root)?root:[]);
+ const summary=root?.summary||root;
+ const pick=(obj,keys)=>{for(const k of keys)if(obj?.[k]!==undefined&&obj?.[k]!==null)return obj[k];return null;};
+ const total=pick(summary,["total_parcel","totalParcel","total"]);
+ const delivered=pick(summary,["success_parcel","delivered","received","success"]);
+ const cancelled=pick(summary,["cancelled_parcel","cancelled","canceled"]);
+ const ratio=pick(root,["success_ratio"])??pick(summary,["success_ratio","successRatio"]);
+ const risk=pick(root,["risk_level","risk_verdict"])??pick(summary,["risk_level","risk_verdict"]);
+ const cards=[["মোট পার্সেল",total],["Delivered / Received",delivered],["Cancelled",cancelled],["Success Rate",ratio===null?"—":(String(ratio).includes("%")?ratio:ratio+"%")]];
+ let out='<div class="bdcourier-summary">'+cards.map(([label,value])=>'<article><span>'+label+'</span><strong>'+courierEscape(value===null?"—":typeof value==="number"?courierNumber(value):value)+'</strong></article>').join("")+'</div>';
+ if(risk)out+='<p class="bdcourier-risk"><b>Risk Level:</b> '+courierEscape(String(risk).toUpperCase())+'</p>';
+ if(data.length){
+  out+='<h3>কুরিয়ারভিত্তিক রিপোর্ট</h3><div class="bdcourier-table-wrap"><table class="bdcourier-table"><thead><tr><th>Courier</th><th>Total</th><th>Delivered</th><th>Cancelled</th><th>Success</th></tr></thead><tbody>';
+  out+=data.map(x=>'<tr><td>'+courierEscape(x.courier_name||x.courier||x.name||"Courier")+'</td><td>'+courierEscape(courierNumber(x.total_parcel??x.total))+'</td><td>'+courierEscape(courierNumber(x.success_parcel??x.delivered))+'</td><td>'+courierEscape(courierNumber(x.cancelled_parcel??x.cancelled))+'</td><td>'+courierEscape(x.success_ratio??"—")+'</td></tr>').join("");
+  out+='</tbody></table></div>';
+ }else if(!total&&!delivered&&!cancelled){out+='<pre class="bdcourier-raw">'+courierEscape(JSON.stringify(root,null,2))+'</pre>';}
+ box.innerHTML=out;
+}
+document.getElementById("save-bdcourier-key")?.addEventListener("click",async()=>{
+ const input=document.getElementById("bdcourier-api-key"),status=document.getElementById("bdcourier-key-status"),button=document.getElementById("save-bdcourier-key");
+ const key=input?.value.trim();if(!key){status.textContent="আগে API Key পেস্ট করুন।";input?.focus();return;}
+ button.disabled=true;status.textContent="নিরাপদে সংরক্ষণ হচ্ছে...";
+ const {data,error}=await db.functions.invoke("courier-check",{body:{action:"save_key",api_key:key}});
+ button.disabled=false;
+ if(error){status.textContent="Save হয়নি: "+error.message;return;}
+ input.value="";status.textContent=data?.message||"API Key সংরক্ষণ হয়েছে।";
+});
+document.getElementById("search-courier-history")?.addEventListener("click",async()=>{
+ const input=document.getElementById("courier-history-phone"),message=document.getElementById("courier-history-message"),button=document.getElementById("search-courier-history"),box=document.getElementById("bdcourier-results");
+ const phone=(input?.value||"").trim();if(!phone){message.textContent="আগে ফোন নম্বর লিখুন।";input?.focus();return;}
+ button.disabled=true;message.textContent="কুরিয়ার হিস্ট্রি খোঁজা হচ্ছে...";box.innerHTML="";
+ const {data,error}=await db.functions.invoke("courier-check",{body:{action:"search",phone}});
+ button.disabled=false;
+ if(error){let detail=error.message||"Search failed";try{if(error.context?.json){const b=await error.context.json();detail=b.error||detail;}}catch(_){}message.textContent="সার্চ হয়নি: "+detail;return;}
+ message.textContent="সার্চ সম্পন্ন হয়েছে।";courierRenderResult(data);
 });
