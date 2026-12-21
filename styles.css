@@ -1552,3 +1552,5 @@ body.fabzora-header-scroll-away .site-header.reference-header{
 
 /* Enforce exact FabZora brand casing in every storefront wordmark. */
 .brand-lockup,.brand-lockup span,.brand{ text-transform:none!important; }
+
+.fz-header-account{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;padding:9px 15px;border:1px solid #222;border-radius:3px;background:#fff;color:#222;font:700 12px "DM Sans",sans-serif;white-space:nowrap}.fz-header-account:hover{background:#222;color:#fff}@media(max-width:760px){.fz-header-account{padding:8px 11px;font-size:11px}}
