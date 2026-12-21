@@ -32,4 +32,7 @@
   <button class="fabzora-bottom-item fz-track-nav" id="fz-track-fab" type="button" aria-haspopup="dialog" aria-controls="fz-track-backdrop" aria-label="Order Tracking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg><span>Tracking</span></button>
 </nav>
 <script>document.querySelector('[data-bottom-action="search"]')?.addEventListener("click",()=>document.querySelector(".search-toggle")?.click());</script>
+<script>
+(()=>{const badge=document.getElementById("fabzora-cart-count");if(!badge)return;const sync=()=>{let items=[];try{items=JSON.parse(localStorage.getItem("fabzora-cart")||"[]");if(!Array.isArray(items))items=[];}catch{}const count=items.reduce((total,item)=>total+Math.max(0,Number(item.qty)||0),0);badge.textContent=String(count);badge.hidden=count<1;badge.setAttribute("aria-label",count+" items in cart");};sync();window.addEventListener("storage",event=>{if(event.key==="fabzora-cart")sync();});window.addEventListener("pageshow",sync);})();
+</script>
 </body></html>
