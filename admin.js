@@ -27,12 +27,26 @@ async function loadVisitorAnalytics(){
 document.getElementById("refresh-analytics")?.addEventListener("click",loadVisitorAnalytics);
 async function loadProducts(){const{data,error}=await db.from("products").select("id,name,cat,price,old_price,descr,img,images,sizes,colors,color_images,is_active,stock_quantity").order("created_at",{ascending:false});if(error){showMessage(document.getElementById("form-message"),"Could not load products: "+error.message);return;}products=(data||[]).map(rowToProduct);document.getElementById("product-count").textContent=products.length;document.getElementById("stock-count").textContent=products.reduce((n,p)=>n+p.stock_quantity,0).toLocaleString("en-BD");renderInventory();list.innerHTML=products.length?products.map(p=>'<div class="product-row"><img src="'+p.image+'" alt=""><div><strong>'+p.name+'</strong><small>'+p.category+' · '+money(p.price)+(p.sale_price?' · Old price '+money(p.sale_price):'')+' · Stock '+p.stock_quantity+'</small></div><div class="row-actions"><button data-edit="'+p.id+'">Edit</button><button data-delete="'+p.id+'">Delete</button></div></div>').join(""):'<p class="empty">No products yet.</p>';refreshFabzoraDashboard();}
 async function loadOrders(){
- const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});
- const box=document.getElementById("orders-list");if(error){box.innerHTML='<p class="empty">Could not load orders: '+escapeHtml(error.message)+'</p>';return;}
- orderRows=data||[];document.getElementById("order-count").textContent=orderRows.length;
- document.getElementById("revenue-total").textContent=money(orderRows.filter(o=>!['cancelled','canceled'].includes(String(o.status).toLowerCase())).reduce((n,o)=>n+Number(o.total_amount||o.total||0),0));
- renderOrders();
- refreshFabzoraDashboard();
+ const box=document.getElementById("orders-list"),recent=document.getElementById("dash-recent-orders"),activity=document.getElementById("dash-activity-feed");
+ try{
+  const request=db.from("orders").select("*").order("created_at",{ascending:false});
+  const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error("Supabase orders request timed out after 15 seconds. Check orders table access / network.")),15000));
+  const {data,error}=await Promise.race([request,timeout]);
+  if(error)throw error;
+  orderRows=Array.isArray(data)?data:[];
+  const count=document.getElementById("order-count");if(count)count.textContent=orderRows.length.toLocaleString("en-BD");
+  const revenue=document.getElementById("revenue-total");if(revenue)revenue.textContent=money(orderRows.filter(o=>!['cancelled','canceled'].includes(String(o.status).toLowerCase())).reduce((n,o)=>n+Number(o.total_amount||o.total||0),0));
+  renderOrders();refreshFabzoraDashboard();
+ }catch(error){
+  const message=escapeHtml(error?.message||String(error));
+  if(box)box.innerHTML='<p class="empty">অর্ডার লোড হয়নি: '+message+'</p>';
+  if(recent)recent.innerHTML='<p class="empty">অর্ডার লোড হয়নি: '+message+'</p>';
+  if(activity)activity.innerHTML='<p class="empty">অ্যাক্টিভিটি লোড হয়নি: '+message+'</p>';
+  const count=document.getElementById("order-count");if(count)count.textContent="—";
+  const revenue=document.getElementById("revenue-total");if(revenue)revenue.textContent="—";
+  ["dash-revenue","dash-active-orders","dash-pending-orders"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent="—";});
+  console.error("Fabzora loadOrders failed:",error);
+ }
 }
 function statusLabel(s){const v=String(s||'pending').toLowerCase();return ({pending:'নতুন',confirmed:'কনফার্মড',packing:'প্যাকিং',shipped:'ডেলিভারিতে',delivered:'ডেলিভারড',cancelled:'বাতিল',canceled:'বাতিল'})[v]||s;}
 function renderOrders(){
