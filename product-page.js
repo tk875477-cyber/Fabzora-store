@@ -34,6 +34,7 @@ function render(){
    <div class="product-page-price-row"><strong class="product-page-price">${money(p.price)}</strong>${p.oldPrice>p.price?`<del>${money(p.oldPrice)}</del><span class="product-page-discount">${discount}% OFF</span>`:""}</div>
    ${p.colors.length?`<fieldset class="product-page-color-options"><legend>Color <span id="selected-color-label">— Select color</span></legend><div class="product-page-color-list">${p.colors.map(v=>`<label><input type="radio" name="page-color" value="${esc(v)}"><span>${esc(v)}</span></label>`).join("")}</div></fieldset>`:""}
    ${p.sizes.length?`<label class="product-page-size-select">Size<select id="page-size"><option value="">Choose a size</option>${p.sizes.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("")}</select></label>`:""}
+   ${p.sizes.length?`<button type="button" id="page-size-guide" style="background:none;border:0;text-decoration:underline;cursor:pointer;padding:4px 0 12px;color:inherit;font:inherit">📏 সাইজ গাইড</button>`:""}
    <div class="product-page-quantity product-page-quantity-actions"><span>Quantity</span><div class="product-page-quantity-control"><button type="button" id="qty-minus" aria-label="Decrease quantity">−</button><output id="page-qty">1</output><button type="button" id="qty-plus" aria-label="Increase quantity">+</button></div><button type="button" class="product-add-cart" id="page-add-to-cart" ${outOfStock?"disabled":""}>${outOfStock?"OUT OF STOCK":"ADD TO CART"}</button></div>
    <div class="product-page-actions"><button type="button" class="product-shop-now" id="page-shop-now" ${outOfStock?"disabled":""}>${outOfStock?"OUT OF STOCK":"ORDER NOW"}</button></div>
    <a href="#" class="product-whatsapp-order" id="page-whatsapp-order" style="display:block;margin-top:10px;padding:13px 16px;text-align:center;border:1px solid #25D366;border-radius:8px;color:#128C45;background:#F3FFF6;text-decoration:none;font-size:14px;font-weight:700">WhatsApp-এ অর্ডার করুন</a>
@@ -129,6 +130,18 @@ function render(){
  }
  document.getElementById("page-add-to-cart").addEventListener("click",()=>add(false));
  document.getElementById("page-shop-now").addEventListener("click",()=>add(true));
+ const guideButton=document.getElementById("page-size-guide");
+ if(guideButton)guideButton.addEventListener("click",()=>{
+  let dialog=document.getElementById("fabzora-size-guide");
+  if(!dialog){
+   dialog=document.createElement("dialog");dialog.id="fabzora-size-guide";
+   dialog.style.cssText="max-width:min(90vw,440px);border:1px solid #ddd;border-radius:14px;padding:22px;color:#222;background:#fff";
+   dialog.innerHTML='<h2 style="margin:0 0 12px">সাইজ গাইড</h2><p>সঠিক সাইজ বেছে নিতে আপনার আরামদায়ক পোশাকটি সমতল জায়গায় রেখে মাপ নিন।</p><ul style="padding-left:20px;line-height:1.7"><li>বুক: বগল থেকে বগল পর্যন্ত মেপে দ্বিগুণ করুন।</li><li>লম্বা: কাঁধের ওপর থেকে পোশাকের নিচ পর্যন্ত মাপুন।</li><li>কাঁধ: এক কাঁধের সেলাই থেকে অন্য কাঁধ পর্যন্ত মাপুন।</li></ul><p>পণ্যভেদে সাইজ আলাদা হতে পারে। অর্ডারের আগে নির্দিষ্ট মাপ জানতে WhatsApp-এ যোগাযোগ করুন।</p><button type="button" style="padding:10px 20px;border:1px solid #aaa;border-radius:8px;background:#fff;color:#222;cursor:pointer">বন্ধ করুন</button>';
+   document.body.appendChild(dialog);dialog.querySelector("button").addEventListener("click",()=>dialog.close());
+   dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+  }
+  dialog.showModal();
+ });
  const waOrder=document.getElementById("page-whatsapp-order");
  waOrder.addEventListener("click",event=>{
   event.preventDefault();
