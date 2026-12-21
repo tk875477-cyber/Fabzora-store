@@ -107,7 +107,7 @@ async function loadOrders(){
   const address=[o.district||"",o.address||""].filter(Boolean).join(" · ");
   const action=(s,label,cls)=>'<button type="button" class="order-action '+cls+'" data-order-status="'+o.id+'" data-next-status="'+s+'" '+((status===s||status==="cancelled"||status==="delivered")?"disabled":"")+'>'+label+'</button>';
   const rawPhone=String(o.phone||"");
-  const digits=rawPhone.replace(/\\D/g,"");
+  const digits=rawPhone.replace(/\D/g,"");
   const waPhone=digits.startsWith("00")?digits.slice(2):digits.startsWith("0")?"88"+digits:digits;
   const phoneLink=rawPhone?'<a class="contact-action call" href="tel:'+esc(rawPhone)+'">☎ কল</a>':"";
   const smsBody=(o.customer_name||"গ্রাহক")+" সাহেব/ম্যাডাম, আপনার Fabzora অর্ডার #"+(o.order_no||o.id)+" কনফার্ম করা হয়েছে। অর্ডারের মোট মূল্য "+money(total)+". ধন্যবাদ — Fabzora";
@@ -120,7 +120,7 @@ async function loadOrders(){
 async function searchCustomerCourierHistory(phone){
  const message=document.getElementById("courier-history-message");
  const results=document.getElementById("courier-history-results");
- const digits=String(phone||"").replace(/\\D/g,"");
+ const digits=String(phone||"").replace(/\D/g,"");
  if(digits.length<10){message.textContent="সঠিক ফোন নম্বর লিখুন (কমপক্ষে ১০ ডিজিট)।";results.innerHTML="";return;}
  const suffix=digits.slice(-10);
  message.textContent="অর্ডার হিস্ট্রি খোঁজা হচ্ছে…";results.innerHTML="";
