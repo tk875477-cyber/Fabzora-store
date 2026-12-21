@@ -1,2 +1,9 @@
-/*
-  Cache-Control: no-cache, no-store, must-revalidate
+/* HTML: always revalidate so new storefront versions appear immediately */
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.{css,js}
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
