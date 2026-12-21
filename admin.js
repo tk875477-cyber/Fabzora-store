@@ -115,7 +115,37 @@ async function loadOrders(){
   return '<article class="order-card"><div class="order-card-head"><div><strong class="order-number">'+esc(o.order_no||("Order #"+o.id))+'</strong><small>'+esc(created)+'</small></div><span class="order-status status-'+esc(status)+'">'+esc(statusName(status))+'</span></div><div class="order-customer"><div><small>কাস্টমার</small><strong>'+esc(o.customer_name||"নাম নেই")+'</strong><small>'+esc(rawPhone||"ফোন নেই")+'</small></div><div class="contact-actions">'+phoneLink+messageLink+'</div></div><p class="order-address"><b>ঠিকানা:</b> '+esc(address||"ঠিকানা দেওয়া হয়নি")+'</p><div class="order-items">'+(itemHtml||'<small>প্রোডাক্ট তথ্য পাওয়া যায়নি</small>')+'</div><div class="order-total-lines"><span>প্রোডাক্ট মূল্য</span><b>'+money(subtotal)+'</b><span>ডেলিভারি চার্জ</span><b>'+money(delivery)+'</b>'+(discount?'<span>ডিসকাউন্ট</span><b>−'+money(discount)+'</b>':'')+'<span class="grand-label">সর্বমোট · '+esc(o.payment_method||"COD")+'</span><strong class="grand-total">'+money(total)+'</strong></div><div class="order-actions">'+action("confirmed","✓ কনফার্ম","confirm")+action("shipped","শিপড","ship")+action("delivered","ডেলিভারড","deliver")+action("cancelled","✕ ক্যান্সেল","cancel")+'</div></article>';
  }).join(""):(orders.length?'<p class="empty">এই ক্যাটাগরিতে কোনো অর্ডার নেই।</p>':'<p class="empty">এখনো কোনো কাস্টমার অর্ডার নেই।</p>');
 }
-loginForm.addEventListener("submit",async e=>{e.preventDefault();const button=loginForm.querySelector("button[type=submit]");button.disabled=true;showMessage(loginMessage,"Signing in…");const fd=new FormData(loginForm);const{data,error}=await db.auth.signInWithPassword({email:String(fd.get("email")).trim(),password:String(fd.get("password"))});button.disabled=false;if(error){showMessage(loginMessage,"Login failed. Check your email and password.");return;}await checkAdmin(data.session);});
+
+// Customer courier history: searches Fabzora's own order records by phone number.
+async function searchCustomerCourierHistory(phone){
+ const message=document.getElementById("courier-history-message");
+ const results=document.getElementById("courier-history-results");
+ const digits=String(phone||"").replace(/\\D/g,"");
+ if(digits.length<10){message.textContent="সঠিক ফোন নম্বর লিখুন (কমপক্ষে ১০ ডিজিট)।";results.innerHTML="";return;}
+ const suffix=digits.slice(-10);
+ message.textContent="অর্ডার হিস্ট্রি খোঁজা হচ্ছে…";results.innerHTML="";
+ const{data,error}=await db.from("orders").select("id,order_no,status,customer_name,phone,address,district,total,total_amount,created_at,courier,tracking_id,tracking_url").ilike("phone","%"+suffix+"%").order("created_at",{ascending:false}).limit(100);
+ if(error){message.textContent="History load হয়নি: "+error.message;return;}
+ const rows=data||[];
+ if(!rows.length){message.textContent="এই নম্বরে FABZORA-র কোনো অর্ডার পাওয়া যায়নি।";results.innerHTML="";return;}
+ const status=s=>({pending:"অপেক্ষমাণ",confirmed:"কনফার্ম",shipped:"শিপড",delivered:"ডেলিভারড",cancelled:"ক্যান্সেল",returned:"রিটার্ন"}[String(s||"").toLowerCase()]||s||"অজানা");
+ const norm=s=>String(s||"").toLowerCase();
+ const delivered=rows.filter(o=>norm(o.status)==="delivered").length;
+ const returned=rows.filter(o=>["returned","return","cancelled","canceled"].includes(norm(o.status))).length;
+ const providers=["Pathao","Steadfast","Carrybee"];
+ const providerCount=Object.fromEntries(providers.map(p=>[p,rows.filter(o=>norm(o.courier)===norm(p)).length]));
+ const success=Math.round(delivered/rows.length*100);
+ message.textContent=rows.length+"টি FABZORA অর্ডার পাওয়া গেছে।";
+ results.innerHTML='<div class="courier-history-stats"><article><small>Total Orders</small><strong>'+rows.length+'</strong></article><article><small>Delivered</small><strong>'+delivered+'</strong></article><article><small>Returned / Cancelled</small><strong>'+returned+'</strong></article><article><small>Delivery Success</small><strong>'+success+'%</strong></article></div>'+
+ '<div class="courier-provider-counts">'+providers.map(p=>'<span>'+p+' <b>'+providerCount[p]+'</b></span>').join("")+'</div>'+
+ '<div class="courier-history-list">'+rows.map(o=>{
+ const provider=providers.find(p=>norm(p)===norm(o.courier))||o.courier||"কুরিয়ার নির্ধারিত নয়";
+ const tracking=o.tracking_url?'<a href="'+esc(o.tracking_url)+'" target="_blank" rel="noopener noreferrer">Tracking ↗</a>':"";
+ return '<article class="courier-history-order"><div><strong>'+esc(o.order_no||("Order #"+o.id))+'</strong><span class="order-status status-'+esc(norm(o.status))+'">'+esc(status(o.status))+'</span></div><small>'+esc(o.created_at?new Date(o.created_at).toLocaleString("bn-BD",{dateStyle:"medium",timeStyle:"short"}):"")+'</small><p>'+esc(provider)+' · '+esc(o.tracking_id||"Tracking ID নেই")+' '+tracking+'</p><b>'+money(o.total??o.total_amount??0)+'</b></article>';
+ }).join("")+'</div><p class="courier-history-note">এই রিপোর্ট FABZORA-র নিজস্ব অর্ডার ডেটা থেকে তৈরি। অন্য মার্চেন্টের Pathao, Steadfast বা Carrybee পার্সেল এতে অন্তর্ভুক্ত নয়।</p>';
+}
+document.getElementById("courier-history-form")?.addEventListener("submit",e=>{e.preventDefault();searchCustomerCourierHistory(document.getElementById("courier-history-phone").value);});
+\nloginForm.addEventListener("submit",async e=>{e.preventDefault();const button=loginForm.querySelector("button[type=submit]");button.disabled=true;showMessage(loginMessage,"Signing in…");const fd=new FormData(loginForm);const{data,error}=await db.auth.signInWithPassword({email:String(fd.get("email")).trim(),password:String(fd.get("password"))});button.disabled=false;if(error){showMessage(loginMessage,"Login failed. Check your email and password.");return;}await checkAdmin(data.session);});
 document.getElementById("admin-logout").addEventListener("click",async()=>{await db.auth.signOut();loginPanel.hidden=false;adminContent.hidden=true;});
 document.getElementById("add-toggle").addEventListener("click",()=>{form.hidden=!form.hidden;form.reset();form.elements.id.value="";currentColorImages={};renderColorImageFields();});
 document.getElementById("cancel-edit").addEventListener("click",resetForm);
