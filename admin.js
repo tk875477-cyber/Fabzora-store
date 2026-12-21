@@ -121,7 +121,7 @@ function esc(v){return String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&
 async function loadOrders(){
  const box=document.getElementById("orders-list");
  box.innerHTML='<p class="empty">Loading orders…</p>';
- const{data,error}=await db.from("orders").select("id,order_no,status,customer_name,phone,address,district,items,total,total_amount,created_at,coupon_code,discount_amount,payment_method").order("created_at",{ascending:false});
+ const{data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});
  if(error){box.innerHTML='<p class="empty">অর্ডার লোড করা যায়নি: '+esc(error.message)+'</p>';return;}
  const orders=data||[];
  const filterHost=document.getElementById("order-filters")||document.createElement("div");
