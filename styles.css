@@ -1554,3 +1554,15 @@ body.fabzora-header-scroll-away .site-header.reference-header{
 .brand-lockup,.brand-lockup span,.brand{ text-transform:none!important; }
 
 .fz-header-account{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;padding:9px 15px;border:1px solid #222;border-radius:3px;background:#fff;color:#222;font:700 12px "DM Sans",sans-serif;white-space:nowrap}.fz-header-account:hover{background:#222;color:#fff}@media(max-width:760px){.fz-header-account{padding:8px 11px;font-size:11px}}
+
+/* Checkout header actions stay aligned to the right of the FabZora wordmark. */
+.fabzora-checkout .checkout-brandbar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;flex-wrap:nowrap!important}
+.fabzora-checkout .checkout-brandbar>.brand-lockup{flex:0 1 auto!important;min-width:0!important;margin:0!important}
+.fabzora-checkout .checkout-header-actions{margin-left:auto;display:flex;align-items:center;justify-content:flex-end;gap:18px;flex:0 0 auto}
+.fabzora-checkout .checkout-header-actions .fz-header-account{margin:0!important}
+.fabzora-checkout .coupon-actions{display:flex;align-items:center;gap:8px;margin-top:8px}
+.fabzora-checkout #apply-coupon,.fabzora-checkout #remove-coupon{min-height:38px;padding:0 14px;border:1px solid #252525;border-radius:5px;background:#252525;color:#fff;font:600 12px "DM Sans","Noto Sans Bengali",sans-serif;cursor:pointer}
+.fabzora-checkout #remove-coupon{background:#fff;color:#a32626;border-color:#e4caca}
+.fabzora-checkout #apply-coupon[hidden],.fabzora-checkout #remove-coupon[hidden]{display:none!important}
+.fabzora-checkout #coupon-code{width:100%;max-width:100%;min-height:42px;padding:0 12px;border:1px solid #ddd;border-radius:5px}
+@media(max-width:520px){.fabzora-checkout .checkout-brandbar{padding:0 12px!important;gap:8px!important}.fabzora-checkout .checkout-header-actions{gap:9px}.fabzora-checkout .checkout-header-actions .checkout-home{font-size:11px;white-space:nowrap}.fabzora-checkout .checkout-header-actions .fz-header-account{padding:7px 9px;font-size:10px}}
