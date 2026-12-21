@@ -302,3 +302,53 @@ document.getElementById("search-courier-history")?.addEventListener("click",asyn
  if(error){let detail=error.message||"Search failed";try{if(error.context?.json){const b=await error.context.json();detail=b.error||detail;}}catch(_){}message.textContent="সার্চ হয়নি: "+detail;return;}
  message.textContent="সার্চ সম্পন্ন হয়েছে।";courierRenderResult(data);
 });
+
+
+// Order tools: customer history, printable invoice and stock alerts.
+(function(){
+ const esc=escapeHtml;
+ const phoneKey=v=>{let p=String(v||'').replace(/\D/g,'');return p.startsWith('880')&&p.length===13?'0'+p.slice(3):p;};
+ const total=o=>Number(o.total_amount??o.total??0);
+ const cancelled=o=>['cancelled','canceled'].includes(String(o.status||'').toLowerCase());
+ const delivered=o=>String(o.status||'').toLowerCase()==='delivered';
+ const history=document.getElementById('customers-list');
+ if(history){
+  history.addEventListener('click',e=>{
+   const b=e.target.closest('[data-customer-history]');if(!b)return;
+   const c=customerRows[Number(b.dataset.customerHistory)];if(!c)return;
+   let panel=document.getElementById('customer-history-detail');
+   if(!panel){panel=document.createElement('section');panel.id='customer-history-detail';history.after(panel);}
+   const rows=orderRows.filter(o=>phoneKey(o.phone||o.customer_phone)===phoneKey(c.phone));
+   panel.innerHTML='<h3>অর্ডার ইতিহাস: '+esc(c.customer_name||c.phone)+'</h3>'+rows.map(o=>'<p>#'+esc(o.order_no||o.id)+' · '+esc(statusLabel(o.status))+' · '+money(total(o))+'</p>').join('');
+  });
+  const original=renderCustomers;
+  renderCustomers=function(){original();history.querySelectorAll('.customer-row').forEach((row,i)=>{
+   const name=row.querySelector('strong')?.textContent,phone=row.querySelector('small')?.textContent||'';
+   const idx=customerRows.findIndex(c=>(c.customer_name||'Customer')===name&&phone.includes(c.phone||''));
+   if(idx>=0){const b=document.createElement('button');b.type='button';b.dataset.customerHistory=idx;b.textContent='অর্ডার ইতিহাস';row.append(b);}
+  });};
+ }
+ const detail=document.getElementById('order-detail');
+ detail?.addEventListener('click',e=>{
+  const b=e.target.closest('[data-print-invoice]');if(!b)return;
+  const o=orderRows.find(x=>String(x.id)===b.dataset.printInvoice);if(!o)return;
+  const win=window.open('','_blank');if(!win){alert('প্রিন্টের জন্য পপআপ অনুমতি দিন।');return;}
+  const items=Array.isArray(o.items)?o.items:[];
+  win.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Fabzora Invoice</title><style>body{font:16px sans-serif;padding:24px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #aaa;padding:8px;text-align:left}@media print{button{display:none}}</style></head><body><h1>FABZORA</h1><h2>Invoice #'+esc(o.order_no||o.id)+'</h2><p>'+esc(o.customer_name||'')+' · '+esc(o.phone||o.customer_phone||'')+'</p><p>'+esc([o.address,o.area,o.upazila,o.district].filter(Boolean).join(', '))+'</p><table><tr><th>Product</th><th>Qty</th><th>Price</th></tr>'+items.map(i=>'<tr><td>'+esc(i.product_name||i.name||'Product')+' '+esc(i.size||'')+' '+esc(i.color||'')+'</td><td>'+esc(i.quantity||i.qty||1)+'</td><td>'+money(i.price||i.unit_price)+'</td></tr>').join('')+'</table><h2>Total: '+money(total(o))+'</h2><button onclick="window.print()">Print</button></body></html>');win.document.close();win.focus();win.print();
+ });
+ const originalDetail=renderOrderDetail;
+ renderOrderDetail=function(id){originalDetail(id);if(detail&&!detail.hidden){const b=document.createElement('button');b.type='button';b.className='secondary';b.dataset.printInvoice=String(id);b.textContent='ইনভয়েস প্রিন্ট';detail.append(b);}};
+ const inv=document.getElementById('inventory-list');
+ if(inv){const alertBox=document.createElement('p');alertBox.id='low-stock-alert';inv.before(alertBox);
+ const refresh=()=>{const low=products.filter(p=>p.stock_quantity<=5);alertBox.textContent=low.length?'কম স্টক (৫ বা কম): '+low.map(p=>p.name+' ('+p.stock_quantity+')').join(', '):'কম স্টক নেই।';};
+ const old=renderInventory;renderInventory=function(){old();refresh();};refresh();}
+ const report=document.querySelector('[data-view="reports"]');
+ if(report){const panel=document.createElement('section');panel.className='panel';panel.innerHTML='<h2>বিক্রয় ও COD হিসাব</h2><div id="cod-report"></div><p class="muted">লাভের জন্য পণ্যের ক্রয়মূল্য ও অন্যান্য খরচ প্রয়োজন। এখানে বিক্রয় ও ডেলিভারি স্ট্যাটাস দেখানো হয়।</p>';report.append(panel);
+ const update=()=>{const range=document.getElementById('report-range').value,cut=new Date();if(range==='day')cut.setHours(0,0,0,0);if(range==='week')cut.setDate(cut.getDate()-7);if(range==='month')cut.setDate(cut.getDate()-30);
+ const rows=orderRows.filter(o=>range==='all'||new Date(o.created_at)>=cut);
+ const sum=arr=>arr.reduce((n,o)=>n+total(o),0);
+ document.getElementById('cod-report').innerHTML='<p>ডেলিভারি সম্পন্ন: '+money(sum(rows.filter(delivered)))+'</p><p>ডেলিভারিতে: '+money(sum(rows.filter(o=>String(o.status).toLowerCase()==='shipped')))+'</p><p>বাতিল: '+rows.filter(cancelled).length+'টি</p><p class="muted">ডেলিভারি সম্পন্ন মানেই কুরিয়ার থেকে টাকা পাওয়া নয়।</p>';};
+ document.getElementById('report-range').addEventListener('change',update);
+ const old=loadReports;loadReports=function(){old();update();};update();
+ }
+})();
