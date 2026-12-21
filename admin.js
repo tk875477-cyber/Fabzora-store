@@ -3,7 +3,7 @@ const money=n=>"৳"+Number(n||0).toLocaleString("en-BD");
 const loginPanel=document.getElementById("admin-login"),adminContent=document.getElementById("admin-content");
 const loginForm=document.getElementById("admin-login-form"),loginMessage=document.getElementById("login-message");
 const form=document.getElementById("product-form"),list=document.getElementById("products-list");
-let products=[];let currentImages=[];let currentColorImages={};let activeOrderFilter="pending";
+let products=[];let currentImages=[];let currentColorImages={};let activeOrderFilter="all";
 function showMessage(el,msg){el.textContent=msg;}
 async function loadDomainHosting(){
  const message=document.getElementById("domain-hosting-message"),box=document.getElementById("cloudflare-domain-list");
