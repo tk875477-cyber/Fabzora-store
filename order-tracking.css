@@ -7,3 +7,16 @@
  .fabzora-bottom-nav>.fabzora-bottom-item svg,.fabzora-bottom-nav>.fz-track-nav svg{width:20px!important;height:20px!important;flex:0 0 20px!important}
  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}
 }
+
+/* Tracking is a permanent fifth item in the fixed bottom bar, never a floating action. */
+.fz-track-nav{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;min-width:0}
+.fz-track-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fz-track-nav span{white-space:nowrap}
+@media(max-width:760px){
+ .fabzora-bottom-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-flow:initial!important;grid-auto-columns:initial!important;width:100%!important;height:calc(62px + env(safe-area-inset-bottom))!important;padding:5px 2px calc(5px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important;z-index:9999!important;gap:0!important}
+ .fabzora-bottom-nav>*{grid-row:1!important;min-width:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+ .fabzora-bottom-nav .fabzora-bottom-item{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:2px 0!important;white-space:nowrap!important;font-size:10px!important;line-height:1.1!important}
+ .fabzora-bottom-nav .fabzora-bottom-item span{white-space:nowrap!important;font-size:10px!important}
+ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))!important}
+}
+@media(min-width:761px){.fabzora-bottom-nav{display:none!important}}
