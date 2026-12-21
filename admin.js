@@ -125,6 +125,54 @@ document.getElementById("copy-courier-phone")?.addEventListener("click",async()=
  try{await navigator.clipboard.writeText(input.value.trim());message.textContent="ফোন নম্বর কপি হয়েছে। এখন নিচের কুরিয়ার প্যানেল খুলে নম্বরটি পেস্ট করুন।";}
  catch{input.focus();input.select();message.textContent="নম্বরটি সিলেক্ট করা হয়েছে—Copy চাপুন, তারপর কুরিয়ার প্যানেল খুলুন।";}
 });
+const recoveryForm=document.getElementById("admin-recovery-form");
+const recoveryMessage=document.getElementById("recovery-message");
+const recoveryEmail=document.getElementById("recovery-email");
+document.getElementById("forgot-password-open")?.addEventListener("click",()=>{
+ recoveryEmail.value=String(loginForm.elements.email.value||"").trim();
+ recoveryForm.hidden=false;
+ showMessage(recoveryMessage,"");
+});
+document.getElementById("recovery-back")?.addEventListener("click",()=>{
+ recoveryForm.hidden=true;
+ document.getElementById("recovery-new-password-box").hidden=true;
+ showMessage(recoveryMessage,"");
+});
+document.getElementById("send-recovery-otp")?.addEventListener("click",async()=>{
+ const email=String(recoveryEmail.value||"").trim();
+ if(!email){showMessage(recoveryMessage,"Admin email লিখুন।");return;}
+ const button=document.getElementById("send-recovery-otp");button.disabled=true;
+ showMessage(recoveryMessage,"OTP পাঠানো হচ্ছে…");
+ const{error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+"/admin.html"});
+ button.disabled=false;
+ showMessage(recoveryMessage,error?"OTP পাঠানো যায়নি। Supabase Email settings যাচাই করুন।":"ইমেইলটি যদি Admin অ্যাকাউন্টের হয়, তাহলে OTP পাঠানো হয়েছে। Inbox/Spam দেখুন।");
+});
+document.getElementById("verify-recovery-otp")?.addEventListener("click",async()=>{
+ const email=String(recoveryEmail.value||"").trim(),token=String(document.getElementById("recovery-otp").value||"").trim();
+ if(!email||!/^\\d{6}$/.test(token)){showMessage(recoveryMessage,"ইমেইল ও ৬ সংখ্যার OTP দিন।");return;}
+ const button=document.getElementById("verify-recovery-otp");button.disabled=true;
+ const{data,error}=await db.auth.verifyOtp({email,token,type:"recovery"});
+ button.disabled=false;
+ if(error){showMessage(recoveryMessage,"OTP সঠিক নয় বা মেয়াদ শেষ হয়েছে। আবার চেষ্টা করুন।");return;}
+ const{data:profile,error:profileError}=await db.from("profiles").select("role").eq("id",data.user.id).maybeSingle();
+ if(profileError||profile?.role!=="admin"){await db.auth.signOut();showMessage(recoveryMessage,"এই অ্যাকাউন্টটি Admin নয়।");return;}
+ document.getElementById("recovery-new-password-box").hidden=false;
+ showMessage(recoveryMessage,"OTP যাচাই সফল। এখন নতুন পাসওয়ার্ড দিন।");
+});
+document.getElementById("save-recovery-password")?.addEventListener("click",async()=>{
+ const password=String(document.getElementById("recovery-new-password").value||"");
+ if(password.length<8){showMessage(recoveryMessage,"কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দিন।");return;}
+ const button=document.getElementById("save-recovery-password");button.disabled=true;
+ const{data:{user},error:authError}=await db.auth.getUser();
+ if(authError||!user){button.disabled=false;showMessage(recoveryMessage,"Recovery session পাওয়া যায়নি। আবার OTP নিন।");return;}
+ const{data:profile,error:profileError}=await db.from("profiles").select("role").eq("id",user.id).maybeSingle();
+ if(profileError||profile?.role!=="admin"){button.disabled=false;await db.auth.signOut();showMessage(recoveryMessage,"Admin অনুমোদন যাচাই করা যায়নি।");return;}
+ const{error}=await db.auth.updateUser({password});
+ button.disabled=false;
+ if(error){showMessage(recoveryMessage,"পাসওয়ার্ড পরিবর্তন হয়নি: "+error.message);return;}
+ showMessage(recoveryMessage,"পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে। এখন নতুন পাসওয়ার্ড দিয়ে Login করুন।");
+ await db.auth.signOut();recoveryForm.hidden=true;document.getElementById("recovery-new-password-box").hidden=true;
+});
 loginForm.addEventListener("submit",async e=>{e.preventDefault();const button=loginForm.querySelector("button[type=submit]");button.disabled=true;showMessage(loginMessage,"Signing in…");const fd=new FormData(loginForm);const{data,error}=await db.auth.signInWithPassword({email:String(fd.get("email")).trim(),password:String(fd.get("password"))});button.disabled=false;if(error){showMessage(loginMessage,"Login failed. Check your email and password.");return;}await checkAdmin(data.session);});
 document.getElementById("admin-logout").addEventListener("click",async()=>{await db.auth.signOut();loginPanel.hidden=false;adminContent.hidden=true;});
 document.getElementById("add-toggle").addEventListener("click",()=>{form.hidden=!form.hidden;form.reset();form.elements.id.value="";currentColorImages={};renderColorImageFields();});
