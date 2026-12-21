@@ -370,3 +370,45 @@ document.getElementById("admin-theme-toggle")?.addEventListener("click",()=>{doc
 try{if(localStorage.getItem("fabzora-admin-theme")==="dark")document.body.classList.add("fabzora-dark");}catch(e){}
 
 })();
+
+
+/* Persistent desktop sidebar + mobile slide-out menu. Keeps all existing page modules intact. */
+(function(){
+ const root=document.getElementById("admin-content");
+ const dashboard=root?.querySelector(':scope > [data-view="dashboard"]');
+ const oldLayout=dashboard?.querySelector(".admin-layout");
+ const sidebar=oldLayout?.querySelector(".sidebar");
+ const dashboardMain=oldLayout?.querySelector(".admin-main");
+ if(!root||!dashboard||!oldLayout||!sidebar||!dashboardMain)return;
+ oldLayout.replaceWith(dashboardMain);
+ const pages=Array.from(root.querySelectorAll(':scope > .admin-page'));
+ const shell=document.createElement("div");
+ shell.className="admin-shell";
+ const pageArea=document.createElement("div");
+ pageArea.className="admin-pages";
+ pages.forEach(page=>pageArea.appendChild(page));
+ shell.append(sidebar,pageArea);
+ root.appendChild(shell);
+ const toggle=document.getElementById("mobile-menu-toggle");
+ const backdrop=document.createElement("button");
+ backdrop.type="button";
+ backdrop.id="admin-mobile-menu-backdrop";
+ backdrop.className="admin-mobile-menu-backdrop";
+ backdrop.setAttribute("aria-label","Close menu");
+ root.appendChild(backdrop);
+ const close=()=>{
+  document.body.classList.remove("admin-menu-open");
+  toggle?.setAttribute("aria-expanded","false");
+ };
+ const open=()=>{
+  document.body.classList.add("admin-menu-open");
+  toggle?.setAttribute("aria-expanded","true");
+ };
+ toggle?.addEventListener("click",()=>document.body.classList.contains("admin-menu-open")?close():open());
+ backdrop.addEventListener("click",close);
+ sidebar.addEventListener("click",e=>{
+  if(e.target.closest("[data-page]"))close();
+ });
+ document.querySelector("[data-admin-home]")?.addEventListener("click",close);
+ window.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+})();
