@@ -1548,3 +1548,7 @@ body.fabzora-header-scroll-away .site-header.reference-header{
  border:1.5px solid #fff!important;z-index:2!important;
 }
 .fabzora-cart-count[hidden]{display:none!important}
+
+
+/* Enforce exact FabZora brand casing in every storefront wordmark. */
+.brand-lockup,.brand-lockup span,.brand{ text-transform:none!important; }
