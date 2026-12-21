@@ -3,7 +3,7 @@ const money=n=>"৳"+Number(n||0).toLocaleString("en-BD");
 const loginPanel=document.getElementById("admin-login"),adminContent=document.getElementById("admin-content");
 const loginForm=document.getElementById("admin-login-form"),loginMessage=document.getElementById("login-message");
 const form=document.getElementById("product-form"),list=document.getElementById("products-list");
-let products=[];let currentImages=[];let currentColorImages={};let orderRows=[];let orderFilter='pending';
+let products=[];let currentImages=[];let currentColorImages={};let orderRows=[];let orderFilter='all';
 function showMessage(el,msg){el.textContent=msg;}
 function resetForm(){form.reset();form.elements.id.value="";form.hidden=true;currentImages=[];currentColorImages={};document.getElementById("photo-preview").innerHTML="";document.getElementById("color-image-fields").innerHTML="";showMessage(document.getElementById("form-message"),"");}
 function rowToProduct(p){return{id:p.id,name:p.name,category:p.cat||"Men",price:p.price,sale_price:p.old_price||"",description:p.descr||"",sizes:Array.isArray(p.sizes)?p.sizes:[],colors:Array.isArray(p.colors)?p.colors:[],stock_quantity:Number(p.stock_quantity||0),is_active:p.is_active===true,image:p.img||"",images:Array.isArray(p.images)&&p.images.length?p.images:(p.img?[p.img]:[]),colorImages:p.color_images&&typeof p.color_images==="object"?p.color_images:{}};}
