@@ -254,3 +254,14 @@ async function loadAbandonedCartAnalytics(){
  const updated=document.getElementById("abandoned-cart-updated");if(updated)updated.textContent="সর্বশেষ আপডেট: "+new Date().toLocaleTimeString("bn-BD");
 }
 document.getElementById("refresh-abandoned-carts")?.addEventListener("click",loadAbandonedCartAnalytics);
+
+
+// Courier fraud-check phone helper in the dedicated admin menu page.
+document.getElementById("copy-courier-phone")?.addEventListener("click",async()=>{
+ const input=document.getElementById("courier-history-phone");
+ const message=document.getElementById("courier-history-message");
+ const phone=(input?.value||"").trim();
+ if(!phone){if(message)message.textContent="আগে কাস্টমারের ফোন নম্বর লিখুন।";input?.focus();return;}
+ try{await navigator.clipboard.writeText(phone);if(message)message.textContent="নম্বর কপি হয়েছে। এবার কুরিয়ার Merchant Panel খুলুন।";}
+ catch(e){input?.focus();input?.select();if(message)message.textContent="নম্বরটি সিলেক্ট করা হয়েছে—Copy করুন।";}
+});
