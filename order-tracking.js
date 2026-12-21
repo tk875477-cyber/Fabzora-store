@@ -1,12 +1,9 @@
 (()=> {
-  if(document.getElementById("fz-track-fab")) return;
-  const button=document.createElement("button");
-  button.id="fz-track-fab";button.className="fabzora-bottom-item fz-track-nav";button.type="button";
-  button.setAttribute("aria-haspopup","dialog");button.setAttribute("aria-controls","fz-track-backdrop");
-  button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg><span>Tracking</span>';
+  const button=document.getElementById("fz-track-fab");
+  if(!button || document.getElementById("fz-track-backdrop")) return;
   const backdrop=document.createElement("div");backdrop.id="fz-track-backdrop";backdrop.className="fz-track-backdrop";
   backdrop.innerHTML='<section class="fz-track-modal" role="dialog" aria-modal="true" aria-labelledby="fz-track-title"><div class="fz-track-head"><h2 id="fz-track-title">আপনার অর্ডার ট্র্যাক করুন</h2><button class="fz-track-close" type="button" aria-label="বন্ধ করুন">×</button></div><form class="fz-track-form"><label for="fz-track-order">অর্ডার নম্বর</label><input id="fz-track-order" name="order_no" placeholder="যেমন: FZ1234567890" autocomplete="off" required><label for="fz-track-phone">অর্ডারের মোবাইল নম্বর</label><input id="fz-track-phone" name="phone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="tel" required><button class="fz-track-submit" type="submit">অর্ডারের অবস্থা দেখুন</button><p class="fz-track-msg" role="status" aria-live="polite"></p></form><div class="fz-track-output"></div></section>';
-  const cartNav=document.querySelector(".fabzora-cart-nav");\n  if(cartNav?.parentElement?.classList.contains("fabzora-bottom-nav")) cartNav.insertAdjacentElement("afterend",button);\n  else { button.classList.add("fz-track-fab"); document.body.append(button); }\n  document.body.append(backdrop);
+  document.body.append(backdrop);
   const close=()=>{backdrop.classList.remove("is-open");button.focus();};
   button.addEventListener("click",()=>{backdrop.classList.add("is-open");backdrop.querySelector("input").focus();});
   backdrop.querySelector(".fz-track-close").addEventListener("click",close);
