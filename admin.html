@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f5f0"><title>Fabzora Admin</title>
-<link rel="stylesheet" href="./admin.css?v=20261219-abandoned-leads-2">
+<link rel="stylesheet" href="./admin.css?v=20261221-courier-check">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="./supabase-config.js" defer></script>
-<script src="./admin.js?v=20261219-abandoned-leads-2" defer></script>
+<script src="./admin.js?v=20261221-courier-check" defer></script>
 </head>
 <body>
 <header class="top"><a class="brand" href="#dashboard" data-admin-home aria-label="Fabzora Admin Homepage"><svg class="brand-logo" viewBox="0 0 512 320" aria-hidden="true"><path d="M30 292 112 125C137 75 177 50 238 47L482 35C464 78 438 96 399 98L238 108C197 111 176 130 157 169L105 270C87 298 61 305 30 292Z"/><path d="M153 294 207 190C229 149 260 135 307 133L438 126C421 160 399 177 365 179L309 182C280 184 264 197 250 225L216 290Z"/><path d="M276 289 302 255C316 237 335 230 360 229L411 226C396 265 374 284 340 287Z"/></svg><span class="brand-word">FABZORA</span></a><span>STORE MANAGEMENT</span><a href="./">View store ↗</a></header>
@@ -28,6 +28,7 @@
 <button class="menu-item" data-page="orders">▧ <span>Orders</span></button>
 <button class="menu-item" data-page="inventory">▥ <span>Inventory / Stock</span></button>
 <button class="menu-item" data-page="customers">♙ <span>Customers</span></button>
+<button class="menu-item" data-page="courier-check">▣ <span>Courier Fraud Check</span></button>
 <p class="menu-label">STORE CONTENT</p>
 <button class="menu-item" data-page="banners">▧ <span>Banners & Cover</span></button>
 <button class="menu-item" data-page="coupons">％ <span>Coupons</span></button>
@@ -77,6 +78,18 @@
 <section class="panel analytics-panel"><p class="analytics-note">শুধু বেনামী ভিজিটর ডেটা। কোনো নাম, ফোন নম্বর বা পূর্ণ IP সংরক্ষণ করা হয় না।</p>
 <div class="visitor-stats"><article><span>এখন অনলাইনে</span><strong id="live-visitors-count">—</strong></article><article><span>আজকের ভিজিটর</span><strong id="today-visitors-count">—</strong></article><article><span>আজকের Page Views</span><strong id="today-pageviews-count">—</strong></article><article><span>আজ Add to Cart</span><strong id="today-cart-count">—</strong></article><article><span>আজ Checkout</span><strong id="today-checkout-count">—</strong></article></div>
 <div class="analytics-columns"><div><h3>এখনকার ভিজিটর</h3><div id="live-visitors-list" class="analytics-list"><p class="muted">লোড হচ্ছে...</p></div></div><div><h3>সাম্প্রতিক কার্যক্রম</h3><div id="visitor-activity-list" class="analytics-list"><p class="muted">লোড হচ্ছে...</p></div></div></div><p id="analytics-updated" class="analytics-updated">ডেটা লোড হচ্ছে…</p></section></section>
+<section class="admin-page" data-view="courier-check">
+<div class="page-heading"><div><p class="eyebrow">CUSTOMER CHECK</p><h2>Courier Fraud Check</h2><p>কাস্টমারের ফোন নম্বর দিয়ে কুরিয়ার প্যানেলে দ্রুত যাচাই করুন।</p></div></div>
+<section class="panel courier-history-panel">
+<p class="courier-history-note">ফোন নম্বর লিখে কপি করুন, তারপর Pathao, Steadfast বা Carrybee Merchant Panel খুলে নম্বরটি দিয়ে সার্চ করুন।</p>
+<div class="courier-phone-tool"><label for="courier-history-phone">কাস্টমারের ফোন নম্বর</label><div class="courier-search-row"><input id="courier-history-phone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="off"><button id="copy-courier-phone" class="primary" type="button">নম্বর কপি</button></div><p id="courier-history-message" class="courier-history-note" role="status">প্রথমে ফোন নম্বর লিখুন।</p></div>
+<div class="courier-provider-grid">
+<a class="courier-provider-card" href="https://merchant.pathao.com/" target="_blank" rel="noopener noreferrer"><strong>Pathao</strong><span>Merchant Panel খুলুন ↗</span></a>
+<a class="courier-provider-card" href="https://steadfast.com.bd/" target="_blank" rel="noopener noreferrer"><strong>Steadfast</strong><span>Merchant Panel খুলুন ↗</span></a>
+<a class="courier-provider-card" href="https://merchant.carrybee.com/" target="_blank" rel="noopener noreferrer"><strong>Carrybee</strong><span>Merchant Panel খুলুন ↗</span></a>
+</div>
+<p class="courier-history-note">নোট: কুরিয়ারগুলোর Received/Cancelled হিস্ট্রি স্বয়ংক্রিয়ভাবে দেখাতে তাদের অনুমোদিত API বা ডেটা অ্যাক্সেস প্রয়োজন।</p>
+</section></section>
 <section class="admin-page" data-view="settings">
 <div class="page-heading"><div><p class="eyebrow">CONFIGURATION</p><h2>Website Settings</h2><p>স্টোরের তথ্য, ডেলিভারি চার্জ ও ওয়েবসাইটের সাধারণ সেটিংস।</p></div></div>
 <form id="settings-form">
