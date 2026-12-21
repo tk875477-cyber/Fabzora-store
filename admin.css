@@ -365,3 +365,58 @@ img,canvas,svg,video{max-width:100%}
  .top>a:last-child{grid-column:3;grid-row:1;justify-self:end;font-size:0;white-space:nowrap}
  .top>a:last-child::after{content:"↗";font-size:18px}
 }
+
+
+
+/* FABZORA Emerald Pro premium theme — preserves existing layout and modules */
+body.fabzora-dark{
+  --ink:#e7f5ee;--muted:#9bb8a8;--page:#071a14;--panel:#0d261d;
+  --card:#123326;--line:#20513c;--accent:#10b981;
+  background:radial-gradient(ellipse at 15% 0%,rgba(16,185,129,.12),transparent 38%),var(--page);
+  color:var(--ink);
+}
+body.fabzora-dark .top,
+body.fabzora-dark .admin-toolbar{
+  background:rgba(13,38,29,.96);color:var(--ink);border-color:var(--line);
+  box-shadow:0 8px 28px rgba(0,0,0,.16)
+}
+body.fabzora-dark .admin-shell>.sidebar{
+  background:linear-gradient(180deg,#103528 0%,#0b2119 100%);
+  border:1px solid #20513c;box-shadow:0 14px 36px rgba(0,0,0,.24)
+}
+body.fabzora-dark .menu-item{color:#c5dfd1;border-color:transparent}
+body.fabzora-dark .menu-item:hover,
+body.fabzora-dark .menu-item.active{
+  color:#ecfff5;background:linear-gradient(100deg,rgba(16,185,129,.23),rgba(16,185,129,.08));
+  border-color:rgba(52,211,153,.22)
+}
+body.fabzora-dark .panel,
+body.fabzora-dark .stats article,
+body.fabzora-dark .dashboard-kpis article{
+  background:linear-gradient(145deg,#123326,#0d291f);
+  border:1px solid #20513c;box-shadow:0 8px 24px rgba(0,0,0,.14)
+}
+body.fabzora-dark input,
+body.fabzora-dark select,
+body.fabzora-dark textarea{
+  background:#081d15;color:#e7f5ee;border-color:#286448
+}
+body.fabzora-dark input:focus,
+body.fabzora-dark select:focus,
+body.fabzora-dark textarea:focus{
+  outline:2px solid rgba(52,211,153,.28);border-color:#34d399
+}
+body.fabzora-dark button.primary,
+body.fabzora-dark .dashboard-range.active{
+  background:linear-gradient(135deg,#059669,#10b981);color:#032116;
+  border-color:#34d399;box-shadow:0 5px 16px rgba(16,185,129,.2)
+}
+body.fabzora-dark .secondary{
+  background:#153b2c;color:#d9f5e7;border-color:#286448
+}
+body.fabzora-dark .dashboard-live-label{color:#a7f3d0;background:#064e3b}
+body.fabzora-dark .dashboard-activity-dot{background:#34d399}
+body.fabzora-dark .admin-mobile-menu-backdrop{background:rgba(1,12,8,.68)}
+body.fabzora-dark a{color:#6ee7b7}
+body.fabzora-dark .top .brand-word{color:#ecfdf5}
+body.fabzora-dark .menu-item.active{font-weight:800}
