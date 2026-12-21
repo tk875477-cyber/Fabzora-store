@@ -16,3 +16,6 @@
 #product-grid .product-meta strong{min-height:2.8em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
 #product-grid .product-meta>span{min-height:1.4em;}
 #product-grid .quick-add.shop-now{margin-top:auto;flex:0 0 auto;}
+
+/* Customer account link in the top-right header */
+.fz-header-account{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;padding:9px 15px;border:1px solid #222;border-radius:3px;background:#fff;color:#222;font:700 12px "DM Sans",sans-serif;white-space:nowrap}.fz-header-account:hover{background:#222;color:#fff}@media(max-width:760px){.reference-header .fz-header-account{padding:8px 11px;font-size:11px}}
