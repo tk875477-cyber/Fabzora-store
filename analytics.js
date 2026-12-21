@@ -25,7 +25,6 @@
   window.fabzoraTrack = send;
   send("page_view");
   const heartbeat = () => { if (!document.hidden) send("heartbeat"); };
-  heartbeat();
   window.addEventListener("pageshow", heartbeat);
   document.addEventListener("visibilitychange", heartbeat);
   window.setInterval(heartbeat, 30000);
