@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css?v=20261214-checkout">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="./supabase-config.js" defer></script><script src="./analytics.js?v=1" defer></script>
-<script src="./checkout.js?v=20261219-leads-main-4" defer></script>
+<script src="./checkout.js?v=20261221-coupon-1" defer></script>
 </head>
 <body class="fabzora-checkout">
 <header class="checkout-brandbar">
@@ -56,7 +56,7 @@
     <aside class="order-summary">
       <div class="summary-heading"><h2>Order summary</h2></div>
       <div id="checkout-items"><p class="checkout-subtitle">কার্টের পণ্য লোড হচ্ছে…</p></div>
-      <div class="checkout-summary-lines">
+      <div class="checkout-summary-lines"><div class="checkout-totals"><label for="coupon-code">কুপন কোড</label><input id="coupon-code" placeholder="কুপন কোড লিখুন" autocomplete="off"><button type="button" id="apply-coupon">Apply</button><p id="coupon-message" role="status"></p></div><div class="checkout-totals"><span>Discount</span><strong id="coupon-discount">৳0</strong></div>
         <div class="checkout-totals"><span>Subtotal</span><strong id="checkout-subtotal">৳0</strong></div>
         <div class="checkout-totals"><span>Delivery charge</span><strong id="checkout-delivery">ঢাকার ভিতর ৭০৳<br>ঢাকার বাইরে ১২০৳</strong></div>
         <div class="checkout-totals checkout-total"><span>Total payable</span><strong id="checkout-total">৳0</strong></div>
