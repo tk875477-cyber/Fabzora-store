@@ -261,23 +261,27 @@ function courierEscape(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp
 function courierNumber(v){const n=Number(v);return Number.isFinite(n)?n.toLocaleString("bn-BD"):"—";}
 function courierRenderResult(payload){
  const box=document.getElementById("bdcourier-results");if(!box)return;
- const root=payload?.result??payload?.data??payload;
- const data=Array.isArray(root?.data)?root.data:(Array.isArray(root)?root:[]);
- const summary=root?.summary||root;
+ // Supabase Edge Function may return the API body directly or inside a data/result envelope.
+ let response=payload?.result??payload;
+ if(response?.data?.data&&response?.data?.status)response=response.data;
+ const courierData=response?.data&&typeof response.data==="object"?response.data:{};
+ const summary=courierData.summary||response?.summary||{};
  const pick=(obj,keys)=>{for(const k of keys)if(obj?.[k]!==undefined&&obj?.[k]!==null)return obj[k];return null;};
  const total=pick(summary,["total_parcel","totalParcel","total"]);
  const delivered=pick(summary,["success_parcel","delivered","received","success"]);
  const cancelled=pick(summary,["cancelled_parcel","cancelled","canceled"]);
- const ratio=pick(root,["success_ratio"])??pick(summary,["success_ratio","successRatio"]);
- const risk=pick(root,["risk_level","risk_verdict"])??pick(summary,["risk_level","risk_verdict"]);
+ const ratio=pick(summary,["success_ratio","successRatio"])??pick(response,["success_ratio"]);
+ const risk=response?.risk_verdict??response?.risk_level??courierData?.risk_verdict??null;
+ const riskLabel=typeof risk==="object"?(risk.label||risk.level||"Review"):risk;
  const cards=[["মোট পার্সেল",total],["Delivered / Received",delivered],["Cancelled",cancelled],["Success Rate",ratio===null?"—":(String(ratio).includes("%")?ratio:ratio+"%")]];
  let out='<div class="bdcourier-summary">'+cards.map(([label,value])=>'<article><span>'+label+'</span><strong>'+courierEscape(value===null?"—":typeof value==="number"?courierNumber(value):value)+'</strong></article>').join("")+'</div>';
- if(risk)out+='<p class="bdcourier-risk"><b>Risk Level:</b> '+courierEscape(String(risk).toUpperCase())+'</p>';
- if(data.length){
+ if(riskLabel){out+='<p class="bdcourier-risk"><b>Risk Level:</b> '+courierEscape(String(riskLabel).toUpperCase())+'</p>';if(typeof risk==="object"&&risk.action)out+='<p class="courier-history-note">'+courierEscape(risk.action)+'</p>';if(typeof risk==="object"&&Array.isArray(risk.reasons)&&risk.reasons.length)out+='<p class="courier-history-note">'+risk.reasons.map(courierEscape).join(" · ")+'</p>';}
+ const rows=Object.entries(courierData).filter(([key,value])=>key!=="summary"&&value&&typeof value==="object"&&!Array.isArray(value));
+ if(rows.length){
   out+='<h3>কুরিয়ারভিত্তিক রিপোর্ট</h3><div class="bdcourier-table-wrap"><table class="bdcourier-table"><thead><tr><th>Courier</th><th>Total</th><th>Delivered</th><th>Cancelled</th><th>Success</th></tr></thead><tbody>';
-  out+=data.map(x=>'<tr><td>'+courierEscape(x.courier_name||x.courier||x.name||"Courier")+'</td><td>'+courierEscape(courierNumber(x.total_parcel??x.total))+'</td><td>'+courierEscape(courierNumber(x.success_parcel??x.delivered))+'</td><td>'+courierEscape(courierNumber(x.cancelled_parcel??x.cancelled))+'</td><td>'+courierEscape(x.success_ratio??"—")+'</td></tr>').join("");
+  out+=rows.map(([key,x])=>'<tr><td>'+courierEscape(x.name||key)+'</td><td>'+courierEscape(courierNumber(x.total_parcel??x.total))+'</td><td>'+courierEscape(courierNumber(x.success_parcel??x.delivered))+'</td><td>'+courierEscape(courierNumber(x.cancelled_parcel??x.cancelled))+'</td><td>'+courierEscape(x.success_ratio===undefined?"—":x.success_ratio+"%")+'</td></tr>').join("");
   out+='</tbody></table></div>';
- }else if(!total&&!delivered&&!cancelled){out+='<pre class="bdcourier-raw">'+courierEscape(JSON.stringify(root,null,2))+'</pre>';}
+ }else if(total===null&&delivered===null&&cancelled===null){out+='<pre class="bdcourier-raw">'+courierEscape(JSON.stringify(response,null,2))+'</pre>';}
  box.innerHTML=out;
 }
 document.getElementById("save-bdcourier-key")?.addEventListener("click",async()=>{
