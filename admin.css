@@ -420,3 +420,9 @@ body.fabzora-dark .admin-mobile-menu-backdrop{background:rgba(1,12,8,.68)}
 body.fabzora-dark a{color:#6ee7b7}
 body.fabzora-dark .top .brand-word{color:#ecfdf5}
 body.fabzora-dark .menu-item.active{font-weight:800}
+
+
+.order-search-wrap{margin:0 0 12px}
+.order-search-wrap input{width:100%;max-width:440px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+body.fabzora-dark .order-search-wrap input{background:#081d15;color:#e7f5ee;border-color:#286448}
+@media(max-width:560px){.order-search-wrap input{max-width:100%;font-size:14px}}
