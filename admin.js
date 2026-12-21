@@ -40,7 +40,56 @@ document.getElementById("add-domain-btn")?.addEventListener("click",async()=>{
 
 function resetForm(){form.reset();form.elements.id.value="";form.hidden=true;currentImages=[];currentColorImages={};document.getElementById("photo-preview").innerHTML="";document.getElementById("color-image-fields").innerHTML="";showMessage(document.getElementById("form-message"),"");}
 function rowToProduct(p){return{id:p.id,name:p.name,category:p.cat||"Men",price:p.price,sale_price:p.old_price||"",description:p.descr||"",sizes:Array.isArray(p.sizes)?p.sizes:[],colors:Array.isArray(p.colors)?p.colors:[],color_images:p.color_images&&typeof p.color_images==="object"?p.color_images:{},stock_quantity:Number(p.stock_quantity||0),image:p.img||"",images:Array.isArray(p.images)&&p.images.length?p.images:(p.img?[p.img]:[])};}
-async function checkAdmin(session){if(!session){loginPanel.hidden=false;adminContent.hidden=true;return;}const{data,error}=await db.from("profiles").select("id,role").eq("id",session.user.id).maybeSingle();if(error){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"Profile check failed: "+error.message);return;}if(!data){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"No profile row found for logged-in UID: "+session.user.id);return;}if(data.role!=="admin"){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"Profile found, but role is: "+String(data.role)+". Expected admin.");return;}loginPanel.hidden=true;adminContent.hidden=false;await loadProducts();await loadOrders();await loadDomainHosting();await loadVisitorAnalytics();}
+
+async function loadHomepageBanner(){
+ const img=document.getElementById("banner-current-image"),empty=document.getElementById("banner-current-empty"),msg=document.getElementById("banner-message"),del=document.getElementById("banner-delete-btn");
+ if(!img)return;
+ const{data,error}=await db.from("storefront_settings").select("value").eq("key","cover_image_url").maybeSingle();
+ if(error){msg.textContent="Banner তথ্য লোড হয়নি: "+error.message;return;}
+ if(data?.value){img.src=data.value;img.hidden=false;empty.hidden=true;del.hidden=false;}
+ else{img.removeAttribute("src");img.hidden=true;empty.hidden=false;del.hidden=true;}
+}
+document.getElementById("banner-file")?.addEventListener("change",e=>{
+ const file=e.target.files?.[0],preview=document.getElementById("banner-preview-image"),msg=document.getElementById("banner-message");
+ if(!file){preview.hidden=true;return;}
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){e.target.value="";msg.textContent="শুধু JPG, PNG বা WebP ছবি নির্বাচন করুন।";return;}
+ if(file.size>5*1024*1024){e.target.value="";preview.hidden=true;msg.textContent="ছবির সাইজ 5 MB-এর বেশি। ছোট ছবি নির্বাচন করুন।";return;}
+ preview.src=URL.createObjectURL(file);preview.hidden=false;msg.textContent=file.name+" · "+(file.size/1024/1024).toFixed(2)+" MB";
+});
+document.getElementById("banner-upload-btn")?.addEventListener("click",async()=>{
+ const input=document.getElementById("banner-file"),file=input.files?.[0],button=document.getElementById("banner-upload-btn"),msg=document.getElementById("banner-message");
+ if(!file){msg.textContent="আগে Gallery থেকে একটি Banner ছবি নির্বাচন করুন।";return;}
+ button.disabled=true;msg.textContent="ছবি Upload হচ্ছে…";
+ const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+ const path="homepage/"+Date.now()+"-"+crypto.randomUUID()+"."+ext;
+ const{error:uploadError}=await db.storage.from("fabzora-banners").upload(path,file,{upsert:false,contentType:file.type});
+ if(uploadError){button.disabled=false;msg.textContent="Upload ব্যর্থ: "+uploadError.message;return;}
+ const url=db.storage.from("fabzora-banners").getPublicUrl(path).data.publicUrl;
+ const dimensions=await new Promise(resolve=>{const image=new Image();image.onload=()=>resolve({width:image.naturalWidth,height:image.naturalHeight});image.onerror=()=>resolve({width:null,height:null});image.src=URL.createObjectURL(file);});
+ const{error:settingError}=await db.from("storefront_settings").upsert({key:"cover_image_url",value:url},{onConflict:"key"});
+ if(settingError){await db.storage.from("fabzora-banners").remove([path]);button.disabled=false;msg.textContent="Banner setting save হয়নি: "+settingError.message;return;}
+ const{data:old}=await db.from("banner_settings").select("id,image_path").order("id",{ascending:false}).limit(1).maybeSingle();
+ const bannerRow={image_url:url,image_path:path,original_width:dimensions.width,original_height:dimensions.height,updated_at:new Date().toISOString()};
+ const saved=old?.id?await db.from("banner_settings").update(bannerRow).eq("id",old.id):await db.from("banner_settings").insert(bannerRow);
+ if(saved.error){button.disabled=false;msg.textContent="Banner URL সেভ হয়েছে, কিন্তু image details সংরক্ষণ হয়নি: "+saved.error.message;await loadHomepageBanner();return;}
+ if(old?.image_path&&old.image_path!==path)await db.storage.from("fabzora-banners").remove([old.image_path]);
+ button.disabled=false;input.value="";document.getElementById("banner-preview-image").hidden=true;
+ msg.textContent="সফল! Homepage Banner আপলোড হয়েছে। Website refresh করলেই দেখা যাবে।";
+ await loadHomepageBanner();
+});
+document.getElementById("banner-delete-btn")?.addEventListener("click",async()=>{
+ const button=document.getElementById("banner-delete-btn"),msg=document.getElementById("banner-message");
+ if(!confirm("Homepage banner সরিয়ে ফেলবেন?"))return;
+ button.disabled=true;
+ const{data:old}=await db.from("banner_settings").select("id,image_path").order("id",{ascending:false}).limit(1).maybeSingle();
+ const{error}=await db.from("storefront_settings").delete().eq("key","cover_image_url");
+ if(error){button.disabled=false;msg.textContent="Banner remove হয়নি: "+error.message;return;}
+ if(old?.id)await db.from("banner_settings").delete().eq("id",old.id);
+ if(old?.image_path)await db.storage.from("fabzora-banners").remove([old.image_path]);
+ button.disabled=false;msg.textContent="Homepage Banner সরানো হয়েছে।";await loadHomepageBanner();
+});
+
+async function checkAdmin(session){if(!session){loginPanel.hidden=false;adminContent.hidden=true;return;}const{data,error}=await db.from("profiles").select("id,role").eq("id",session.user.id).maybeSingle();if(error){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"Profile check failed: "+error.message);return;}if(!data){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"No profile row found for logged-in UID: "+session.user.id);return;}if(data.role!=="admin"){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"Profile found, but role is: "+String(data.role)+". Expected admin.");return;}loginPanel.hidden=true;adminContent.hidden=false;await loadProducts();await loadOrders();await loadDomainHosting();await loadVisitorAnalytics();await loadHomepageBanner();}
 
 function analyticsTime(value){return value?new Date(value).toLocaleTimeString("bn-BD",{hour:"2-digit",minute:"2-digit"}):"";}
 async function loadVisitorAnalytics(){
