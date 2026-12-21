@@ -153,7 +153,7 @@ async function loadWebsiteSettings(){
 document.getElementById("settings-form")?.addEventListener("submit",async e=>{
  e.preventDefault();const form=e.currentTarget,button=form.querySelector('[type="submit"]'),message=document.getElementById("settings-message");
  button.disabled=true;message.textContent="Saving settings…";
- const fd=new FormData(form),next={...currentStoreSettings};
+ const fd=new FormData(form);const {data:latest,error:readError}=await db.from("settings").select("data").eq("id",1).maybeSingle();if(readError){button.disabled=false;message.textContent="Settings load failed: "+readError.message;return;}const next={...(latest?.data||currentStoreSettings)};
  for(const [key,value] of fd.entries())next[key]=String(value).trim();
  next.deliveryInside=Math.max(0,Number(fd.get("deliveryInside")||0));
  next.deliveryOutside=Math.max(0,Number(fd.get("deliveryOutside")||0));
@@ -195,7 +195,7 @@ document.getElementById('banners-list')?.addEventListener('click',async e=>{cons
 let couponRows=[];
 async function loadCoupons(){const{data,error}=await db.from('settings').select('data').eq('id',1).maybeSingle();if(error)return;couponRows=Array.isArray(data?.data?.coupons)?data.data.coupons:[];renderCoupons();}
 function renderCoupons(){const box=document.getElementById('coupons-list');if(!box)return;box.innerHTML=couponRows.map((c,i)=>'<div class="manage-row"><div><strong>'+escapeHtml(c.code)+'</strong><small>'+(c.type==='percent'?c.value+'%':money(c.value))+' discount · '+(c.active?'Active':'Inactive')+(c.expires?' · Expires '+escapeHtml(c.expires):'')+'</small></div><button data-coupon-delete="'+i+'">Delete</button></div>').join('')||'<p class="empty">কোনো কুপন তৈরি হয়নি।</p>';}
-async function saveCouponRows(){const{error}=await db.from('settings').update({data:{...currentStoreSettings,coupons:couponRows}}).eq('id',1);if(error)throw error;}
+async function saveCouponRows(){const {data,error:readError}=await db.from('settings').select('data').eq('id',1).single();if(readError)throw readError;const next={...(data.data||{}),coupons:couponRows};const{error}=await db.from('settings').update({data:next}).eq('id',1);if(error)throw error;currentStoreSettings=next;}
 document.getElementById('coupon-form')?.addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,d=Object.fromEntries(new FormData(f));const row={code:d.code.trim().toUpperCase(),type:d.type,value:Number(d.value),expires:d.expires||null,minimum:Number(d.minimum||0),active:f.elements.active.checked};couponRows=couponRows.filter(x=>x.code!==row.code);couponRows.push(row);try{await saveCouponRows();document.getElementById('coupon-message').textContent='Coupon saved.';f.reset();f.elements.active.checked=true;renderCoupons();}catch(err){document.getElementById('coupon-message').textContent='Save failed: '+err.message;}});
 document.getElementById('coupons-list')?.addEventListener('click',async e=>{const b=e.target.closest('[data-coupon-delete]');if(!b)return;couponRows.splice(Number(b.dataset.couponDelete),1);try{await saveCouponRows();renderCoupons();}catch(err){alert(err.message);}});
 
