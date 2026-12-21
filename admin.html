@@ -5,6 +5,7 @@
 <meta name="theme-color" content="#f7f5f0"><title>Fabzora Admin</title>
 <link rel="stylesheet" href="./admin.css?v=20261221-bdcourier-admin">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
 <script src="./supabase-config.js" defer></script>
 <script src="./admin.js?v=20261221-bdcourier-admin" defer></script>
 </head>
@@ -14,7 +15,7 @@
 <section class="welcome"><p class="eyebrow">FABZORA CONTROL CENTER</p><h1>Store management</h1><p>আপনার অনলাইন স্টোরের সবকিছু এক জায়গা থেকে পরিচালনা করুন।</p></section>
 <section id="admin-login" class="panel login-panel" hidden><h2>Admin sign in</h2><p>Sign in with your Supabase admin account.</p><form id="admin-login-form"><label>Email address<input name="email" type="email" required autocomplete="username" placeholder="Admin email"></label><label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="Password"></label><button class="primary" type="submit">Sign in</button><p id="login-message" role="status"></p></form></section>
 <div id="admin-content" hidden>
-<div class="admin-toolbar"><span>Signed in as administrator</span><button id="admin-logout" class="secondary">Sign out</button></div>
+<div class="admin-toolbar"><span>Signed in as administrator</span><div class="dashboard-toolbar-actions"><input id="dashboard-search" type="search" placeholder="অর্ডার ID / নাম / ফোন খুঁজুন" aria-label="Search orders"><button id="admin-theme-toggle" class="secondary" type="button">☾ Theme</button><button id="admin-logout" class="secondary">Sign out</button></div></div>
 <section class="admin-page active" data-view="dashboard">
 <div class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h2>Dashboard</h2><p>স্টোরের বর্তমান অবস্থা এক নজরে।</p></div></div>
 <section class="stats"><article><span>Total products</span><strong id="product-count">0</strong></article><article><span>Total stock units</span><strong id="stock-count">—</strong></article><article><span>Total orders</span><strong id="order-count">0</strong></article><article><span>Revenue (all orders)</span><strong id="revenue-total">৳0</strong></article></section>
@@ -40,8 +41,11 @@
 <button class="menu-item" data-page="domain-hosting">🌐 <span>Domain &amp; Hosting</span></button>
 </aside>
 <div class="admin-main">
-
-
+<div class="dashboard-range-row"><div><strong>Store overview</strong><small>বাস্তব Supabase অর্ডার ও পণ্যের তথ্য থেকে</small></div><div class="dashboard-range-buttons"><button type="button" class="dashboard-range active" data-dashboard-range="today">Today</button><button type="button" class="dashboard-range" data-dashboard-range="7d">7D</button><button type="button" class="dashboard-range" data-dashboard-range="30d">30D</button><button type="button" class="dashboard-range" data-dashboard-range="all">All</button></div></div>
+<section class="dashboard-kpis"><article><span>Total Revenue</span><strong id="dash-revenue">৳0</strong><small id="dash-revenue-note">নির্বাচিত সময়</small></article><article><span>Active Orders</span><strong id="dash-active-orders">0</strong><small>Pending + confirmed + packing + shipped</small></article><article><span>Pending COD</span><strong id="dash-pending-orders">0</strong><small>কল করে কনফার্ম করুন</small></article><article><span>Low Stock Alerts</span><strong id="dash-low-stock">0</strong><small>স্টক ৫ বা কম</small></article></section>
+<section class="dashboard-grid"><article class="panel dashboard-chart-panel"><div class="dashboard-panel-head"><div><h3>Sales &amp; Orders Overview</h3><p id="dash-chart-subtitle">নির্বাচিত সময়ের বিক্রয়</p></div><span class="dashboard-live-label">LIVE DATA</span></div><div class="dashboard-chart-wrap"><canvas id="fabzora-sales-chart" aria-label="Sales chart"></canvas></div></article><article class="panel dashboard-chart-panel"><div class="dashboard-panel-head"><div><h3>Order Status Breakdown</h3><p>বর্তমান অর্ডার স্ট্যাটাস অনুযায়ী</p></div></div><div class="dashboard-doughnut-wrap"><canvas id="fabzora-status-chart" aria-label="Order status chart"></canvas></div><div id="dash-status-legend" class="dashboard-status-legend"></div></article></section>
+<section class="dashboard-grid dashboard-bottom-grid"><article class="panel"><div class="dashboard-panel-head"><div><h3>Recent Orders</h3><p>সর্বশেষ কাস্টমার অর্ডার</p></div><button type="button" class="secondary" data-page="orders">সব অর্ডার</button></div><div id="dash-recent-orders" class="dashboard-recent-list"><p class="empty">অর্ডার লোড হচ্ছে…</p></div></article><article class="panel"><div class="dashboard-panel-head"><div><h3>Recent Activity</h3><p>সাম্প্রতিক অর্ডার আপডেট</p></div></div><div id="dash-activity-feed" class="dashboard-activity-list"><p class="empty">অ্যাক্টিভিটি লোড হচ্ছে…</p></div></article></section>
+</div>
 </section>
 <section class="admin-page" data-view="products">
 <div class="page-heading"><div><p class="eyebrow">YOUR CATALOGUE</p><h2>Products</h2><p>প্রোডাক্ট যোগ, সম্পাদনা ও ওয়েবসাইটে দেখানো নিয়ন্ত্রণ করুন।</p></div><button id="add-toggle" class="primary">＋ Add product</button></div>
