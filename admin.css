@@ -223,3 +223,15 @@ footer{font-size:13px}
 .abandoned-cart-row small{display:block;color:var(--muted);overflow-wrap:anywhere}
 .abandoned-status{flex:0 0 auto;font-size:13px;font-weight:700;padding:7px 9px;border:1px solid var(--line);border-radius:7px}
 @media(max-width:650px){.abandoned-cart-stats{grid-template-columns:1fr 1fr}.abandoned-cart-row{align-items:flex-start;flex-direction:column}.abandoned-status{font-size:12px}}
+
+
+/* Courier fraud check page */
+.courier-history-panel{display:grid;gap:16px}
+.courier-history-note{color:var(--muted);line-height:1.6;margin:0}
+.courier-phone-tool{display:grid;gap:9px;max-width:620px}
+.courier-search-row{display:flex;gap:9px;align-items:center}
+.courier-search-row input{flex:1;min-width:0}
+.courier-provider-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.courier-provider-card{display:grid;gap:8px;padding:17px;border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;background:var(--card)}
+.courier-provider-card strong{font-size:17px}.courier-provider-card span{font-size:13px;color:var(--muted)}
+@media(max-width:650px){.courier-provider-grid{grid-template-columns:1fr}.courier-search-row{align-items:stretch;flex-direction:column}.courier-search-row button{width:100%}}
