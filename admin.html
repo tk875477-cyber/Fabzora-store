@@ -45,11 +45,14 @@
 <div class="form-actions"><button type="button" id="cancel-edit" class="secondary">Cancel</button><button class="primary" type="submit">Save product</button></div><p id="form-message" role="status"></p></form>
 <div id="products-list" class="products-list"><p class="empty">Loading products…</p></div></section>
 <section class="panel"><h2>Customer orders</h2><div id="orders-list"><p class="empty">Loading orders…</p></div></section><section class="panel courier-history-panel" id="courier-history">
-<div class="panel-head"><div><p class="eyebrow">CUSTOMER CHECK</p><h2>Customer Courier History</h2></div></div>
-<p class="courier-history-note">ফোন নম্বর দিয়ে FABZORA-তে থাকা আগের অর্ডার এবং কুরিয়ার তথ্য খুঁজুন।</p>
-<form id="courier-history-form" class="courier-search-row"><input id="courier-history-phone" type="tel" inputmode="tel" placeholder="কাস্টমারের ফোন নম্বর লিখুন" autocomplete="off" required><button class="primary" type="submit">Search</button></form>
-<p id="courier-history-message" class="courier-history-note" role="status">এখনো কোনো সার্চ করা হয়নি।</p>
-<div id="courier-history-results"></div>
-<div class="courier-provider-status"><strong>External courier lookup</strong><div class="courier-provider-grid"><span>Pathao <b>API setup needed</b></span><span>Steadfast <b>API setup needed</b></span><span>Carrybee <b>API setup needed</b></span></div><small>তিনটি কুরিয়ারের নিজস্ব Merchant API অনুমোদন ও credentials যুক্ত হলে তাদের নিজস্ব সিস্টেমের parcel history-ও এখানে দেখা যাবে।</small></div>
+<div class="panel-head"><div><p class="eyebrow">CUSTOMER CHECK</p><h2>Courier Fraud Check</h2></div></div>
+<p class="courier-history-note">কাস্টমারের ফোন নম্বর কপি করে নিচের কুরিয়ার Merchant Panel-এ খুলুন। সেখানে নম্বরটি পেস্ট করে Fraud Check করুন।</p>
+<div class="courier-phone-tool"><label for="courier-history-phone">কাস্টমারের ফোন নম্বর</label><div class="courier-search-row"><input id="courier-history-phone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="off"><button id="copy-courier-phone" class="primary" type="button">নম্বর কপি</button></div><p id="courier-history-message" class="courier-history-note" role="status">প্রথমে ফোন নম্বর লিখে কপি করুন, তারপর কুরিয়ার নির্বাচন করুন।</p></div>
+<div class="courier-provider-grid">
+<a class="courier-provider-card" href="https://merchant.pathao.com/" target="_blank" rel="noopener noreferrer"><strong>Pathao</strong><span>Merchant Panel খুলুন ↗</span></a>
+<a class="courier-provider-card" href="https://steadfast.com.bd/" target="_blank" rel="noopener noreferrer"><strong>Steadfast</strong><span>Merchant Panel খুলুন ↗</span></a>
+<a class="courier-provider-card" href="https://merchant.carrybee.com/" target="_blank" rel="noopener noreferrer"><strong>Carrybee</strong><span>Merchant Panel খুলুন ↗</span></a>
+</div>
+<p class="courier-history-note">নোট: এই শর্টকাটগুলো কুরিয়ারের নিজস্ব প্যানেল খুলবে। API সংযোগ ছাড়া FABZORA-তে স্বয়ংক্রিয় Received/Cancelled সংখ্যা দেখানো সম্ভব নয়।</p>
 </section>
 </div></main><footer>FABZORA · YOUR STYLE. YOUR STORY.</footer></body></html>
