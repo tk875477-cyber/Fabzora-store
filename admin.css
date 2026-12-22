@@ -189,3 +189,16 @@
  .order-action{min-width:0!important;width:100%!important;padding:9px 5px!important;font-size:11px!important}
  .order-action.more{margin:0!important;min-width:30px!important}
 }
+
+
+/* Existing admin navigation: Menu > Dashboard > Orders */
+.admin-menu{position:relative;z-index:5;margin:0 0 18px}
+.admin-menu details{display:inline-block;min-width:190px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 8px #00000008}
+.admin-menu summary{list-style:none;cursor:pointer;padding:13px 16px;font-size:14px;font-weight:700;color:var(--ink)}
+.admin-menu summary::-webkit-details-marker{display:none}
+.admin-menu-items{display:flex;flex-direction:column;border-top:1px solid var(--line);padding:6px}
+.admin-menu-items a{display:block;padding:11px 12px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:13px;font-weight:650}
+.admin-menu-items a:hover{background:#f4f2ed}
+.admin-menu-items .admin-menu-child{padding-left:28px;color:#174e5a;background:#f7f9f9}
+#dashboard-overview,#orders-panel{scroll-margin-top:14px}
+@media(max-width:520px){.admin-menu details{width:100%}.admin-menu summary{min-height:44px;display:flex;align-items:center}.admin-menu-items a{min-height:44px;display:flex;align-items:center}}
