@@ -126,7 +126,7 @@ let activeOrderFilter="all";
 const orderFilterDefs=[["all","All"],["pending","Pending"],["confirmed","Confirmed"],["shipped","Shipped"],["delivered","Delivered"],["cancelled","Cancelled"]];
 function orderStatusLabel(status){return({pending:"Pending COD",confirmed:"Confirmed",shipped:"Shipped",delivered:"Delivered",cancelled:"Cancelled"})[String(status||"pending").toLowerCase()]||String(status||"Unknown");}
 function orderTime(value){if(!value)return "";const d=new Date(value);return isNaN(d)? "":d.toLocaleString("en-BD",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});}
-function orderDelivery(o){const text=[o.address,o.district].filter(Boolean).join(" ");const m=text.match(/(?:delivery charge|ডেলিভারি চার্জ)\\s*[:：-]?\\s*৳?\\s*(\\d+)/i);return m?Number(m[1]):0;}
+function orderDelivery(o){const text=[o.address,o.district].filter(Boolean).join(" ");const m=text.match(/(?:delivery charge|ডেলিভারি চার্জ)\s*[:：-]?\s*৳?\s*(\d+)/i);return m?Number(m[1]):0;}
 function orderArea(o){const t=[o.address,o.district].filter(Boolean).join(" ").toLowerCase();if(/inside dhaka|ঢাকার ভিতরে|ঢাকা\s*\(inside/i.test(t))return "Inside Dhaka";if(/outside dhaka|ঢাকার বাইরে|ঢাকা\s*\(outside/i.test(t))return "Outside Dhaka";if(/dhaka|ঢাকা/.test(t))return "Dhaka";return "Outside Dhaka";}
 function orderItems(o){if(Array.isArray(o.items))return o.items;return [];}
 function orderSearchMatch(o,q){if(!q)return true;return [o.order_no,o.id,o.customer_name,o.phone,o.address,o.district].some(v=>String(v||"").toLowerCase().includes(q));}
@@ -184,7 +184,7 @@ function setupOrderRealtime(){
  orderRefreshTimer=setInterval(()=>{if(!adminContent.hidden)loadOrders();},30000);
 }
 async function copyOrderAddress(order,button){
- const text=[order.customer_name,order.phone,order.address,order.district].filter(Boolean).join("\\n");
+ const text=[order.customer_name,order.phone,order.address,order.district].filter(Boolean).join("\n");
  try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(text);else throw new Error("clipboard unavailable");if(button){const old=button.textContent;button.textContent="Copied ✓";setTimeout(()=>button.textContent=old,1600);}}
  catch{const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");if(button)button.textContent="Copied ✓";}finally{ta.remove();}}
 }
@@ -226,7 +226,7 @@ document.getElementById("save-order-update")?.addEventListener("click",async()=>
  const trackingId=document.getElementById("tracking-id").value.trim();
  const trackingUrl=document.getElementById("tracking-url").value.trim();
  const courier=document.getElementById("order-courier").value.trim();
- if(trackingUrl&&!/^https?:\\/\\//i.test(trackingUrl)){message.textContent="Tracking URL অবশ্যই http:// অথবা https:// দিয়ে শুরু হবে।";return;}
+ if(trackingUrl&&!/^https?:\/\//i.test(trackingUrl)){message.textContent="Tracking URL অবশ্যই http:// অথবা https:// দিয়ে শুরু হবে।";return;}
  button.disabled=true;message.textContent="Saving order...";
  const{error}=await db.from("orders").update({status,tracking_id:trackingId||null,tracking_url:trackingUrl||null,courier:courier||null}).eq("id",selectedFabOrder.id);
  button.disabled=false;
