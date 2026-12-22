@@ -16,6 +16,13 @@
 <section id="admin-login" class="panel login-panel" hidden><h2>Admin sign in</h2><p>Sign in with your Supabase admin account.</p><form id="admin-login-form"><label>Email address<input name="email" type="email" required autocomplete="username" placeholder="Admin email"></label><label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="Password"></label><button class="primary" type="submit">Sign in</button><button id="forgot-password-open" class="secondary" type="button">Forgot password?</button><p id="login-message" role="status"></p></form><form id="admin-recovery-form" hidden><h3>পাসওয়ার্ড রিসেট</h3><p>Admin অ্যাকাউন্টের ইমেইলে OTP পাঠানো হবে।</p><label>Admin email<input id="recovery-email" type="email" required autocomplete="email" placeholder="Admin email"></label><button id="send-recovery-otp" class="primary" type="button">Send email OTP</button><label>৬ সংখ্যার OTP<input id="recovery-otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></label><button id="verify-recovery-otp" class="secondary" type="button">Verify OTP</button><div id="recovery-new-password-box" hidden><label>নতুন পাসওয়ার্ড<input id="recovery-new-password" type="password" minlength="8" autocomplete="new-password" placeholder="কমপক্ষে ৮ অক্ষর"></label><button id="save-recovery-password" class="primary" type="button">নতুন পাসওয়ার্ড সংরক্ষণ</button></div><button id="recovery-back" class="secondary" type="button">Back to sign in</button><p id="recovery-message" role="status"></p></form></section>
 <div id="admin-content" hidden>
 <div class="admin-toolbar"><span>Signed in as administrator</span><button id="admin-logout" class="secondary">Sign out</button></div>
+<section class="panel orders-panel" id="orders-panel">
+<div class="panel-head"><div><p class="eyebrow">STORE MANAGEMENT</p><h2>Customer Orders</h2><p class="orders-subtitle">অর্ডার দেখুন, কনফার্ম করুন এবং ডেলিভারি পরিচালনা করুন।</p></div><button id="refresh-orders" class="secondary" type="button">↻ Refresh</button></div>
+<div class="orders-search"><span>⌕</span><input id="order-search" type="search" placeholder="Search order ID, name, phone..." autocomplete="off"></div>
+<div id="order-filters" class="order-filters" aria-label="Order status filters"></div>
+<div id="orders-list"><p class="empty">Loading orders…</p></div>
+</section>
+
 <section class="panel banner-manager" id="banner-manager">
  <div class="panel-head"><div><p class="eyebrow">HOMEPAGE DISPLAY</p><h2>Website Banner</h2></div><span class="infra-status">Admin only</span></div>
  <p class="upload-hint">ফোনের Gallery থেকে Homepage banner নির্বাচন করে Upload করুন। JPG, PNG বা WebP · সর্বোচ্চ 5 MB। ছবির আসল মাপ ও কোয়ালিটি অপরিবর্তিত থাকবে।</p>
@@ -54,12 +61,7 @@
 <div class="photo-picker"><span class="field-label">Product photos (up to 5)</span><input name="photos" id="product-photos" type="file" accept="image/*" multiple><button type="button" id="choose-photos" class="secondary">Choose photos from phone</button><span id="photo-count" class="upload-hint">No photos selected</span></div><p class="upload-hint">Select up to 5 photos from your phone Gallery at once. Selecting new photos while editing replaces the existing gallery.</p><label>Or paste main image URL<input name="image" type="url" placeholder="https://..."></label><div id="photo-preview" class="photo-preview-grid"></div>
 <div class="form-actions"><button type="button" id="cancel-edit" class="secondary">Cancel</button><button class="primary" type="submit">Save product</button></div><p id="form-message" role="status"></p></form>
 <div id="products-list" class="products-list"><p class="empty">Loading products…</p></div></section>
-<section class="panel orders-panel" id="orders-panel">
-<div class="panel-head"><div><p class="eyebrow">STORE MANAGEMENT</p><h2>Customer Orders</h2><p class="orders-subtitle">অর্ডার দেখুন, কনফার্ম করুন এবং ডেলিভারি পরিচালনা করুন।</p></div><button id="refresh-orders" class="secondary" type="button">↻ Refresh</button></div>
-<div class="orders-search"><span>⌕</span><input id="order-search" type="search" placeholder="Search order ID, name, phone..." autocomplete="off"></div>
-<div id="order-filters" class="order-filters" aria-label="Order status filters"></div>
-<div id="orders-list"><p class="empty">Loading orders…</p></div>
-</section>
+
 <div id="order-modal" class="order-modal" hidden>
  <div class="order-modal-backdrop" data-close-order-modal></div>
  <section class="order-modal-content" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
