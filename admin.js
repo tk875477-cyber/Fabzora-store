@@ -125,14 +125,38 @@ let orderRefreshTimer=null;
 let activeOrderFilter="all";
 const orderFilterDefs=[["all","All"],["pending","Pending"],["confirmed","Confirmed"],["shipped","Shipped"],["delivered","Delivered"],["cancelled","Cancelled"]];
 function orderStatusLabel(status){return({pending:"Pending COD",confirmed:"Confirmed",shipped:"Shipped",delivered:"Delivered",cancelled:"Cancelled"})[String(status||"pending").toLowerCase()]||String(status||"Unknown");}
-function orderTime(value){if(!value)return "";const d=new Date(value);return isNaN(d)? "":d.toLocaleString("en-BD",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});}
-function orderDelivery(o){const text=[o.address,o.district].filter(Boolean).join(" ");const m=text.match(/(?:delivery charge|ডেলিভারি চার্জ)\s*[:：-]?\s*৳?\s*(\d+)/i);return m?Number(m[1]):0;}
-function orderArea(o){const t=[o.address,o.district].filter(Boolean).join(" ").toLowerCase();if(/inside dhaka|ঢাকার ভিতরে|ঢাকা\s*\(inside/i.test(t))return "Inside Dhaka";if(/outside dhaka|ঢাকার বাইরে|ঢাকা\s*\(outside/i.test(t))return "Outside Dhaka";if(/dhaka|ঢাকা/.test(t))return "Dhaka";return "Outside Dhaka";}
-function orderItems(o){if(Array.isArray(o.items))return o.items;return [];}
-function orderSearchMatch(o,q){if(!q)return true;return [o.order_no,o.id,o.customer_name,o.phone,o.address,o.district].some(v=>String(v||"").toLowerCase().includes(q));}
+function orderTime(value){
+ if(!value)return "";
+ const d=new Date(value);if(isNaN(d))return "";
+ const mins=Math.max(0,Math.floor((Date.now()-d.getTime())/60000));
+ if(mins<1)return "Just now";if(mins<60)return mins+" min ago";
+ if(mins<1440)return Math.floor(mins/60)+" hr ago";
+ return Math.floor(mins/1440)+" day ago";
+}
+function orderDelivery(o){
+ const text=String(o.address||"")+" "+String(o.district||"");
+ const m=text.match(/(?:delivery charge|ডেলিভারি চার্জ)\\s*[:：-]?\\s*৳?\\s*(\\d+)/i);
+ return m?Number(m[1]):0;
+}
+function orderArea(o){
+ const t=[o.address,o.district].filter(Boolean).join(" ").toLowerCase();
+ if(/inside dhaka|ঢাকার ভিতরে|ঢাকার ভেতরে/.test(t))return "Inside Dhaka";
+ if(/outside dhaka|ঢাকার বাইরে/.test(t))return "Outside Dhaka";
+ if(/dhaka|ঢাকা/.test(t))return "Dhaka";
+ return "Outside Dhaka";
+}
+function orderItems(o){return Array.isArray(o.items)?o.items:[];}
+function orderSearchMatch(o,q){return !q||[o.order_no,o.id,o.customer_name,o.phone,o.address,o.district].some(v=>String(v||"").toLowerCase().includes(q));}
+function orderProductImage(item){
+ const p=products.find(x=>String(x.id)===String(item.product_id));
+ return p?.image||"";
+}
 function renderOrderFilters(){
  const host=document.getElementById("order-filters");if(!host)return;
- host.innerHTML=orderFilterDefs.map(([key,label])=>{const count=key==="all"?fabOrders.length:fabOrders.filter(o=>String(o.status||"pending").toLowerCase()===key).length;return '<button type="button" class="order-filter '+(activeOrderFilter===key?"active":"")+'" data-order-filter="'+key+'">'+label+' <span>'+count+'</span></button>';}).join("");
+ host.innerHTML=orderFilterDefs.map(([key,label])=>{
+  const count=key==="all"?fabOrders.length:fabOrders.filter(o=>String(o.status||"pending").toLowerCase()===key).length;
+  return '<button type="button" class="order-filter '+(activeOrderFilter===key?"active":"")+'" data-order-filter="'+key+'">'+label+' <span>'+count+'</span></button>';
+ }).join("");
  const pending=fabOrders.filter(o=>String(o.status||"pending").toLowerCase()==="pending").length;
  const panel=document.getElementById("orders-panel");if(panel)panel.dataset.pendingCount=String(pending);
 }
@@ -143,28 +167,36 @@ function renderOrders(){
  const visible=fabOrders.filter(o=>(activeOrderFilter==="all"||String(o.status||"pending").toLowerCase()===activeOrderFilter)&&orderSearchMatch(o,q));
  document.getElementById("order-count").textContent=String(fabOrders.length);
  document.getElementById("revenue-total").textContent=money(fabOrders.filter(o=>String(o.status||"").toLowerCase()!=="cancelled").reduce((n,o)=>n+Number(o.total??o.total_amount??0),0));
- if(!visible.length){box.innerHTML='<div class="orders-empty"><span>▤</span><strong>No orders found</strong><p>'+(fabOrders.length?"এই ফিল্টারে কোনো অর্ডার নেই।":"এখনো কোনো কাস্টমার অর্ডার নেই।")+'</p></div>';return;}
+ if(!visible.length){box.innerHTML='<div class="orders-empty"><strong>No orders found</strong><p>'+(fabOrders.length?"এই ফিল্টারে কোনো অর্ডার নেই।":"এখনো কোনো কাস্টমার অর্ডার নেই।")+'</p></div>';return;}
  box.innerHTML=visible.map(o=>{
-  const status=String(o.status||"pending").toLowerCase(),items=orderItems(o),total=Number(o.total??o.total_amount??0),delivery=orderDelivery(o),discount=Number(o.discount_amount||0),subtotal=Math.max(0,total-delivery+discount);
-  const address=[o.address,o.district].filter(Boolean).join(", "),area=orderArea(o),phone=String(o.phone||"");
-  const itemHtml=items.map(i=>{const qty=Number(i.quantity||1),price=Number(i.price||0),name=i.product_name||i.name||"Product";const variant=[i.color,i.size].filter(Boolean).join(" · ");return '<div class="order-product"><div class="order-product-thumb">F</div><div class="order-product-info"><strong>'+esc(name)+'</strong><small>'+esc(variant||"Variant not specified")+' · Qty '+qty+'</small></div><b>'+money(price*qty)+'</b></div>';}).join("");
-  const terminal=["cancelled","delivered"].includes(status);
+  const status=String(o.status||"pending").toLowerCase(),items=orderItems(o);
+  const total=Number(o.total??o.total_amount??0),delivery=orderDelivery(o),discount=Number(o.discount_amount||0);
+  const subtotal=Math.max(0,total-delivery+discount),address=[o.address,o.district].filter(Boolean).join(", ");
+  const area=orderArea(o),phone=String(o.phone||"");
+  const itemHtml=items.map(i=>{
+   const qty=Number(i.quantity||1),price=Number(i.price||0),name=i.product_name||i.name||"Product";
+   const variant=[i.color,i.size].filter(Boolean).join(", ");
+   const image=orderProductImage(i);
+   return '<div class="order-product">'+(image?'<img class="order-product-image" src="'+esc(image)+'" alt="'+esc(name)+'" loading="lazy">':'<div class="order-product-placeholder">F</div>')+
+    '<div class="order-product-info"><strong>'+esc(name)+(variant?' ('+esc(variant)+')':'')+' × '+qty+'</strong></div><b>'+money(price*qty)+'</b></div>';
+  }).join("");
   const canConfirm=status==="pending",canShip=status==="confirmed";
-  const payment=String(o.payment_method||"COD");
-  const smsBody="Your Fabzora order #"+(o.order_no||o.id)+" is confirmed. Total "+money(total)+".";
+  const payment=String(o.payment_method||"COD").toUpperCase();
   return '<article class="order-card" data-order-card="'+esc(o.id)+'">'+
-   '<div class="order-card-head"><div><strong class="order-number">#'+esc(o.order_no||("FBZ-"+o.id))+'</strong><small>'+esc(orderTime(o.created_at))+'</small></div><span class="order-status status-'+esc(status)+'">'+esc(orderStatusLabel(status))+'</span></div>'+
-   '<div class="order-customer"><div class="customer-info"><strong>'+esc(o.customer_name||"Customer name unavailable")+'</strong><a href="tel:'+esc(phone)+'">'+(phone?'☎ '+esc(phone):"Phone unavailable")+'</a></div><span class="cod-badge">'+esc(payment.toUpperCase())+'</span></div>'+
-   '<div class="order-address"><span>⌖</span><div><strong>'+esc(address||"Address unavailable")+'</strong><small>'+esc(area)+'</small></div></div>'+
-   '<div class="order-items">'+(itemHtml||'<p class="order-no-items">Product details unavailable</p>')+'</div>'+
-   '<div class="order-total-lines"><span>Product subtotal</span><b>'+money(subtotal)+'</b><span>Delivery charge</span><b>'+money(delivery)+'</b>'+(discount?'<span>Discount</span><b>−'+money(discount)+'</b>':'')+'<span class="grand-label">Total · Cash on Delivery</span><strong class="grand-total">'+money(total)+'</strong></div>'+
-   (o.tracking_id?'<p class="tracking-preview">Tracking ID: <strong>'+esc(o.tracking_id)+'</strong></p>':'')+
+   '<div class="order-card-head"><div class="order-heading-left"><strong class="order-number">#'+esc(o.order_no||("FBZ-"+o.id))+'</strong><span class="order-status status-'+esc(status)+'">'+(status==="pending"?'● ':'')+esc(orderStatusLabel(status))+'</span></div><time class="order-time">'+esc(orderTime(o.created_at))+'</time></div>'+
+   '<div class="order-customer"><strong>'+esc(o.customer_name||"Customer name unavailable")+'</strong></div>'+
+   '<a class="order-phone" href="tel:'+esc(phone)+'">♧ '+esc(phone||"Phone unavailable")+'</a>'+
+   '<div class="order-address"><span class="order-pin">♧</span><span>'+esc(address||"Address unavailable")+' ('+esc(area)+')</span></div>'+
+   '<div class="order-items">'+itemHtml+'</div>'+
+   '<div class="order-costs"><div><span>Delivery Charge ('+esc(area)+')</span><span>'+money(delivery)+'</span></div>'+(discount?'<div><span>Discount</span><span>−'+money(discount)+'</span></div>':'')+'</div>'+
+   '<div class="order-grand-total">Total: '+money(total)+' <span>('+esc(payment==="COD"?"Cash on Delivery":payment)+')</span></div>'+
    '<div class="order-actions">'+
-    '<button type="button" class="order-action confirm" data-order-action="confirm" data-id="'+esc(o.id)+'" '+(!canConfirm?'disabled':'')+'>✓ Confirm</button>'+
-    '<button type="button" class="order-action ship" data-order-action="ship" data-id="'+esc(o.id)+'" '+(!canShip?'disabled':'')+'>Mark Shipped</button>'+
+    '<button type="button" class="order-action confirm" data-order-action="confirm" data-id="'+esc(o.id)+'" '+(!canConfirm?'disabled':'')+'>Confirm</button>'+
+    (canShip?'<button type="button" class="order-action ship" data-order-action="ship" data-id="'+esc(o.id)+'">Mark Shipped</button>':'')+
     '<button type="button" class="order-action copy" data-order-action="copy" data-id="'+esc(o.id)+'">▢ Copy Address</button>'+
-    '<button type="button" class="order-action details" data-order-action="details" data-id="'+esc(o.id)+'">Details</button>'+
-   '</div><div class="order-secondary-actions"><a href="sms:'+esc(phone)+'?body='+encodeURIComponent(smsBody)+'">Send SMS</a><button type="button" data-order-action="print" data-id="'+esc(o.id)+'">Print invoice</button></div>'+
+    '<button type="button" class="order-action print" data-order-action="print" data-id="'+esc(o.id)+'">Print Invoice</button>'+
+    '<button type="button" class="order-action more" data-order-action="details" data-id="'+esc(o.id)+'" aria-label="More options">•••</button>'+
+   '</div>'+
   '</article>';
  }).join("");
 }
@@ -209,7 +241,14 @@ document.getElementById("orders-list")?.addEventListener("click",async e=>{
  const action=b.dataset.orderAction;
  if(action==="copy"){await copyOrderAddress(order,b);return;}
  if(action==="details"){openOrderDetails(order);return;}
- if(action==="print"){window.print();return;}
+ if(action==="print"){
+ const itemRows=orderItems(order).map(i=>'<tr><td>'+esc(i.product_name||i.name||"Product")+' '+esc([i.color,i.size].filter(Boolean).join(" / "))+'</td><td>'+Number(i.quantity||1)+'</td><td>'+money(i.price)+'</td><td>'+money(Number(i.price||0)*Number(i.quantity||1))+'</td></tr>').join("");
+ const total=Number(order.total??order.total_amount??0);
+ const win=window.open("","_blank","width=760,height=850");
+ if(!win){alert("Invoice খুলতে popup permission দিন।");return;}
+ win.document.write('<!doctype html><html><head><title>FabZora Invoice</title><style>body{font:15px Arial;padding:35px;color:#20252a}h1{margin:0;color:#174e5a}small{color:#777}.row{display:flex;justify-content:space-between;margin:18px 0}table{width:100%;border-collapse:collapse;margin-top:25px}td,th{text-align:left;padding:12px;border-bottom:1px solid #ddd}.total{text-align:right;font-size:22px;font-weight:bold;margin-top:24px}</style></head><body><h1>FabZora</h1><small>Order Invoice</small><div class="row"><b>#'+esc(order.order_no||order.id)+'</b><span>'+esc(orderTime(order.created_at))+'</span></div><p><b>'+esc(order.customer_name||"")+'</b><br>'+esc(order.phone||"")+'<br>'+esc([order.address,order.district].filter(Boolean).join(", "))+'</p><table><thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead><tbody>'+itemRows+'</tbody></table><div class="total">Total: '+money(total)+'</div><p>Payment: '+esc(order.payment_method||"COD")+'</p><script>window.onload=()=>window.print()<\\/script></body></html>');
+ win.document.close();return;
+ }
  const next=action==="confirm"?"confirmed":action==="ship"?"shipped":null;if(!next)return;
  if(!confirm("Order status "+next+" করবেন?"))return;
  b.disabled=true;
