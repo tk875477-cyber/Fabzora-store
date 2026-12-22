@@ -6,16 +6,17 @@
 <link rel="stylesheet" href="./admin.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="./supabase-config.js" defer></script>
-<script src="./admin.js?v=orders-reference-v2-20261222orders-mobile-20261222" defer></script>
+<script src="./admin.js?v=dashboard-orders-menu-20261222" defer></script>
 <script src="./demo-products.js" defer></script>
 </head>
 <body>
 <header class="top"><a class="brand" href="./">fabzora<span>.</span></a><span>STORE MANAGER</span><a href="./">View store ↗</a></header>
 <main class="wrap">
-<section class="welcome"><p class="eyebrow">FABZORA CONTROL CENTER</p><h1>Manage your store.</h1><p>Products, inventory and orders — all in one place.</p></section>
+<section class="welcome" id="dashboard-overview"><p class="eyebrow">FABZORA CONTROL CENTER</p><h1>Manage your store.</h1><p>Products, inventory and orders — all in one place.</p></section>
 <section id="admin-login" class="panel login-panel" hidden><h2>Admin sign in</h2><p>Sign in with your Supabase admin account.</p><form id="admin-login-form"><label>Email address<input name="email" type="email" required autocomplete="username" placeholder="Admin email"></label><label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="Password"></label><button class="primary" type="submit">Sign in</button><button id="forgot-password-open" class="secondary" type="button">Forgot password?</button><p id="login-message" role="status"></p></form><form id="admin-recovery-form" hidden><h3>পাসওয়ার্ড রিসেট</h3><p>Admin অ্যাকাউন্টের ইমেইলে OTP পাঠানো হবে।</p><label>Admin email<input id="recovery-email" type="email" required autocomplete="email" placeholder="Admin email"></label><button id="send-recovery-otp" class="primary" type="button">Send email OTP</button><label>৬ সংখ্যার OTP<input id="recovery-otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></label><button id="verify-recovery-otp" class="secondary" type="button">Verify OTP</button><div id="recovery-new-password-box" hidden><label>নতুন পাসওয়ার্ড<input id="recovery-new-password" type="password" minlength="8" autocomplete="new-password" placeholder="কমপক্ষে ৮ অক্ষর"></label><button id="save-recovery-password" class="primary" type="button">নতুন পাসওয়ার্ড সংরক্ষণ</button></div><button id="recovery-back" class="secondary" type="button">Back to sign in</button><p id="recovery-message" role="status"></p></form></section>
 <div id="admin-content" hidden>
 <div class="admin-toolbar"><span>Signed in as administrator</span><button id="admin-logout" class="secondary">Sign out</button></div>
+<nav class="admin-menu" aria-label="Admin menu"><details><summary>☰ Menu</summary><div class="admin-menu-items"><a href="#dashboard-overview">Dashboard</a><a class="admin-menu-child" href="#orders-panel">↳ Orders</a></div></details></nav>
 
 
 <section class="panel banner-manager" id="banner-manager">
