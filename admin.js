@@ -7,7 +7,33 @@ let products=[];let currentImages=[];let currentColorImages={};let orderRows=[];
 function showMessage(el,msg){el.textContent=msg;}
 function resetForm(){form.reset();form.elements.id.value="";form.hidden=true;currentImages=[];currentColorImages={};document.getElementById("photo-preview").innerHTML="";document.getElementById("color-image-fields").innerHTML="";showMessage(document.getElementById("form-message"),"");}
 function rowToProduct(p){return{id:p.id,name:p.name,category:p.cat||"Men",price:p.price,sale_price:p.old_price||"",description:p.descr||"",sizes:Array.isArray(p.sizes)?p.sizes:[],colors:Array.isArray(p.colors)?p.colors:[],stock_quantity:Number(p.stock_quantity||0),is_active:p.is_active===true,image:p.img||"",images:Array.isArray(p.images)&&p.images.length?p.images:(p.img?[p.img]:[]),colorImages:p.color_images&&typeof p.color_images==="object"?p.color_images:{}};}
-async function checkAdmin(session){if(!session){loginPanel.hidden=false;adminContent.hidden=true;return;}const{data,error}=await db.from("profiles").select("id,role").eq("id",session.user.id).maybeSingle();if(error){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"Profile check failed: "+error.message);return;}if(!data){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"No profile row found for logged-in UID: "+session.user.id);return;}if(data.role!=="admin"){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"Profile found, but role is: "+String(data.role)+". Expected admin.");return;}loginPanel.hidden=true;adminContent.hidden=false;await loadOrders();await loadProducts();await loadCategories();await loadWebsiteSettings();await loadCustomers();await loadBanners();await loadCoupons();await loadReports();await loadDomainHosting();await loadVisitorAnalytics();await loadAbandonedCartAnalytics();}
+let adminCheckInProgress=false;let activeAdminUid=null;
+async function checkAdmin(session){
+ if(!session){activeAdminUid=null;loginPanel.hidden=false;adminContent.hidden=true;return;}
+ const uid=session.user.id;
+ if(adminCheckInProgress||activeAdminUid===uid)return;
+ adminCheckInProgress=true;
+ try{
+  const profileRequest=db.from("profiles").select("id,role").eq("id",uid).maybeSingle();
+  const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error("Admin profile check timed out. Please refresh and try again.")),12000));
+  const {data,error}=await Promise.race([profileRequest,timeout]);
+  if(error)throw error;
+  if(!data){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"No profile row found for this account.");return;}
+  if(data.role!=="admin"){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"This account does not have admin access.");return;}
+  activeAdminUid=uid;loginPanel.hidden=true;adminContent.hidden=false;
+ }catch(error){
+  loginPanel.hidden=false;adminContent.hidden=true;
+  showMessage(loginMessage,"Admin verification failed: "+(error?.message||String(error)));
+  return;
+ }finally{adminCheckInProgress=false;}
+ // Load the two essential dashboard datasets first. Optional modules must never
+ // hold the whole admin panel in a loading state.
+ const core=await Promise.allSettled([loadOrders(),loadProducts()]);
+ if(core.some(x=>x.status==="rejected"))console.error("Fabzora core data load issue:",core);
+ try{loadReports();}catch(e){console.error("Reports load failed:",e);}
+ const background=[loadCategories,loadWebsiteSettings,loadCustomers,loadBanners,loadCoupons,loadDomainHosting,loadVisitorAnalytics,loadAbandonedCartAnalytics];
+ background.forEach(loader=>{try{Promise.resolve(loader()).catch(error=>console.error("Admin module load failed:",loader.name,error));}catch(error){console.error("Admin module load failed:",loader.name,error);}});
+}
 
 function analyticsEsc(v){return String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 function analyticsTime(v){return v?new Date(v).toLocaleTimeString("bn-BD",{hour:"2-digit",minute:"2-digit"}):"";}
@@ -102,7 +128,7 @@ document.getElementById('order-detail')?.addEventListener('change',async e=>{con
 async function updateOrderStatus(id,status){const{error}=await db.from('orders').update({status}).eq('id',id);if(error){alert('স্ট্যাটাস পরিবর্তন হয়নি: '+error.message);return;}await loadOrders();renderOrderDetail(id);}
 
 loginForm.addEventListener("submit",async e=>{e.preventDefault();const button=loginForm.querySelector("button[type=submit]");button.disabled=true;showMessage(loginMessage,"Signing in…");const fd=new FormData(loginForm);const{data,error}=await db.auth.signInWithPassword({email:String(fd.get("email")).trim(),password:String(fd.get("password"))});button.disabled=false;if(error){showMessage(loginMessage,"Login failed. Check your email and password.");return;}await checkAdmin(data.session);});
-document.getElementById("admin-logout").addEventListener("click",async()=>{await db.auth.signOut();loginPanel.hidden=false;adminContent.hidden=true;});
+document.getElementById("admin-logout").addEventListener("click",async()=>{await db.auth.signOut();activeAdminUid=null;loginPanel.hidden=false;adminContent.hidden=true;});
 document.getElementById("add-toggle").addEventListener("click",()=>{form.hidden=!form.hidden;form.reset();form.elements.id.value="";currentColorImages={};renderColorImageFields();});
 document.getElementById("cancel-edit").addEventListener("click",resetForm);
 function renderColorImageFields(){const box=document.getElementById("color-image-fields");if(!box)return;const colors=String(form.elements.colors.value||"").split(",").map(x=>x.trim()).filter(Boolean);box.innerHTML="";if(!colors.length){const hint=document.createElement("p");hint.className="upload-hint";hint.textContent="উপরে Available colours ঘরে কালারের নাম লিখুন।";box.appendChild(hint);return;}colors.forEach(color=>{const row=document.createElement("div");row.className="color-image-row";const title=document.createElement("strong");title.textContent=color;const input=document.createElement("input");input.type="file";input.accept="image/*";input.dataset.colorImage=color;input.hidden=true;const choose=document.createElement("button");choose.type="button";choose.className="secondary";choose.textContent=currentColorImages[color]?"ছবি পরিবর্তন করুন":"ছবি আপলোড করুন";const preview=document.createElement("img");preview.alt=color+" image preview";preview.hidden=!currentColorImages[color];if(currentColorImages[color])preview.src=currentColorImages[color];choose.addEventListener("click",()=>input.click());input.addEventListener("change",()=>{const file=input.files&&input.files[0];if(file){preview.src=URL.createObjectURL(file);preview.hidden=false;choose.textContent="ছবি পরিবর্তন করুন";}});row.append(title,choose,input,preview);box.appendChild(row);});}
@@ -112,7 +138,7 @@ document.getElementById("choose-photos").addEventListener("click",()=>{form.elem
 form.elements.photos.addEventListener("change",()=>{const files=Array.from(form.elements.photos.files||[]),preview=document.getElementById("photo-preview");preview.innerHTML="";document.getElementById("photo-count").textContent=files.length?files.length+" photo(s) selected":"No photos selected";if(files.length>5){showMessage(document.getElementById("form-message"),"Select no more than 5 photos.");form.elements.photos.value="";return;}showMessage(document.getElementById("form-message"),"");files.forEach(file=>{const img=document.createElement("img");img.alt="Selected product photo";img.src=URL.createObjectURL(file);preview.appendChild(img);});});
 list.addEventListener("click",async e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(edit){const p=products.find(x=>x.id===Number(edit.dataset.edit));if(!p)return;for(const[k,v]of Object.entries({id:p.id,name:p.name,category:p.category,price:p.price,is_active:String(p.is_active),sale_price:p.sale_price,description:p.description,sizes:p.sizes.join(", "),colors:p.colors.join(", "),stock_quantity:p.stock_quantity,image:p.image}))if(form.elements[k])form.elements[k].value=v??"";currentImages=p.images.slice();currentColorImages={...p.colorImages};renderColorImageFields();form.elements.photos.value="";document.getElementById("photo-preview").innerHTML=currentImages.map(src=>'<img src="'+src+'" alt="Current product photo">').join("");form.hidden=false;form.scrollIntoView({behavior:"smooth",block:"start"});}if(del&&confirm("Delete this product?")){const{error}=await db.from("products").delete().eq("id",Number(del.dataset.delete));if(error){alert("Delete failed: "+error.message);return;}await loadProducts();}});
 
-(async()=>{if(!db){showMessage(loginMessage,"Database client failed to load. Refresh this page.");return;}const{data}=await db.auth.getSession();await checkAdmin(data.session);db.auth.onAuthStateChange((_event,session)=>{checkAdmin(session);});window.setInterval(()=>{if(!adminContent.hidden)loadVisitorAnalytics();},15000);})();
+(async()=>{if(!db){showMessage(loginMessage,"Database client failed to load. Refresh this page.");return;}try{const{data,error}=await db.auth.getSession();if(error)throw error;await checkAdmin(data.session);}catch(error){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"Session check failed: "+(error?.message||String(error)));}db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){activeAdminUid=null;loginPanel.hidden=false;adminContent.hidden=true;return;}if(event==="SIGNED_IN"||event==="INITIAL_SESSION"||event==="TOKEN_REFRESHED")checkAdmin(session);});window.setInterval(()=>{if(!adminContent.hidden)loadVisitorAnalytics();},15000);})();
 
 // Sidebar navigation: every admin module opens on its own page.
 function showAdminPage(page){
