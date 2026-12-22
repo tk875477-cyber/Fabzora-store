@@ -138,6 +138,15 @@ function orderDelivery(o){
  const m=text.match(/(?:delivery charge|ডেলিভারি চার্জ)\\s*[:：-]?\\s*৳?\\s*(\\d+)/i);
  return m?Number(m[1]):0;
 }
+function orderAddressDisplay(o){
+ const raw=String(o.address||"");
+ const labeled=raw.match(/ঠিকানা\s*[:：]\s*([^;]+)/i);
+ const thana=raw.match(/উপজেলা\s*\/\s*থানা\s*[:：]\s*([^;]+)/i);
+ const place=(labeled?.[1]||"").trim();
+ const area=(thana?.[1]||"").trim();
+ const parts=[place||area,o.district].filter(Boolean);
+ return [...new Set(parts)].join(", ");
+}
 function orderArea(o){
  const t=[o.address,o.district].filter(Boolean).join(" ").toLowerCase();
  if(/inside dhaka|ঢাকার ভিতরে|ঢাকার ভেতরে/.test(t))return "Inside Dhaka";
@@ -172,7 +181,7 @@ function renderOrders(){
   const status=String(o.status||"pending").toLowerCase(),items=orderItems(o);
   const total=Number(o.total??o.total_amount??0),delivery=orderDelivery(o),discount=Number(o.discount_amount||0);
   const subtotal=Math.max(0,total-delivery+discount),address=[o.address,o.district].filter(Boolean).join(", ");
-  const area=orderArea(o),phone=String(o.phone||"");
+  const area=orderArea(o),phone=String(o.phone||""),displayAddress=orderAddressDisplay(o);
   const itemHtml=items.map(i=>{
    const qty=Number(i.quantity||1),price=Number(i.price||0),name=i.product_name||i.name||"Product";
    const variant=[i.color,i.size].filter(Boolean).join(", ");
@@ -186,7 +195,7 @@ function renderOrders(){
    '<div class="order-card-head"><div class="order-heading-left"><strong class="order-number">#'+esc(o.order_no||("FBZ-"+o.id))+'</strong><span class="order-status status-'+esc(status)+'">'+(status==="pending"?'● ':'')+esc(orderStatusLabel(status))+'</span></div><time class="order-time">'+esc(orderTime(o.created_at))+'</time></div>'+
    '<div class="order-customer"><strong>'+esc(o.customer_name||"Customer name unavailable")+'</strong></div>'+
    '<a class="order-phone" href="tel:'+esc(phone)+'">♧ '+esc(phone||"Phone unavailable")+'</a>'+
-   '<div class="order-address"><span class="order-pin">♧</span><span>'+esc(address||"Address unavailable")+' ('+esc(area)+')</span></div>'+
+   '<div class="order-address"><span class="order-pin">♧</span><span>'+esc(displayAddress||address||"Address unavailable")+' ('+esc(area)+')</span></div>'+
    '<div class="order-items">'+itemHtml+'</div>'+
    '<div class="order-costs"><div><span>Delivery Charge ('+esc(area)+')</span><span>'+money(delivery)+'</span></div>'+(discount?'<div><span>Discount</span><span>−'+money(discount)+'</span></div>':'')+'</div>'+
    '<div class="order-grand-total">Total: '+money(total)+' <span>('+esc(payment==="COD"?"Cash on Delivery":payment)+')</span></div>'+
