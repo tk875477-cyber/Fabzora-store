@@ -51,7 +51,25 @@ async function loadVisitorAnalytics(){
  const updated=document.getElementById("analytics-updated");if(updated)updated.textContent="সর্বশেষ আপডেট: "+now.toLocaleTimeString("bn-BD");
 }
 document.getElementById("refresh-analytics")?.addEventListener("click",loadVisitorAnalytics);
-async function loadProducts(){const{data,error}=await db.from("products").select("id,name,cat,price,old_price,descr,img,images,sizes,colors,color_images,is_active,stock_quantity").order("created_at",{ascending:false});if(error){showMessage(document.getElementById("form-message"),"Could not load products: "+error.message);return;}products=(data||[]).map(rowToProduct);document.getElementById("product-count").textContent=products.length;document.getElementById("stock-count").textContent=products.reduce((n,p)=>n+p.stock_quantity,0).toLocaleString("en-BD");renderInventory();list.innerHTML=products.length?products.map(p=>'<div class="product-row"><img src="'+p.image+'" alt=""><div><strong>'+p.name+'</strong><small>'+p.category+' · '+money(p.price)+(p.sale_price?' · Old price '+money(p.sale_price):'')+' · Stock '+p.stock_quantity+'</small></div><div class="row-actions"><button data-edit="'+p.id+'">Edit</button><button data-delete="'+p.id+'">Delete</button></div></div>').join(""):'<p class="empty">No products yet.</p>';refreshFabzoraDashboard();}
+async function loadProducts(){
+ const count=document.getElementById("product-count"),stock=document.getElementById("stock-count");
+ const task=db.from("products").select("id,name,cat,price,old_price,descr,img,images,sizes,colors,color_images,is_active,stock_quantity").order("created_at",{ascending:false});
+ const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error("Products request timed out after 15 seconds. Supabase network/RLS পরীক্ষা করুন।")),15000));
+ try{
+  const{data,error}=await Promise.race([task,timeout]);if(error)throw error;
+  products=(data||[]).map(rowToProduct);
+  if(count)count.textContent=products.length;
+  if(stock)stock.textContent=products.reduce((n,p)=>n+p.stock_quantity,0).toLocaleString("en-BD");
+  renderInventory();
+  if(list)list.innerHTML=products.length?products.map(p=>'<div class="product-row"><img src="'+p.image+'" alt=""><div><strong>'+escapeHtml(p.name)+'</strong><small>'+escapeHtml(p.category)+' · '+money(p.price)+(p.sale_price?' · Old price '+money(p.sale_price):'')+' · Stock '+p.stock_quantity+'</small></div><div class="row-actions"><button data-edit="'+p.id+'">Edit</button><button data-delete="'+p.id+'">Delete</button></div></div>').join(""):'<p class="empty">No products yet.</p>';
+  refreshFabzoraDashboard();
+ }catch(error){
+  console.error("Fabzora loadProducts failed:",error);
+  if(list)list.innerHTML='<p class="empty">প্রোডাক্ট লোড হয়নি: '+escapeHtml(error?.message||String(error))+'</p>';
+  if(count)count.textContent="—";if(stock)stock.textContent="—";
+  throw error;
+ }
+}
 async function loadOrders(){
  const box=document.getElementById("orders-list"),recent=document.getElementById("dash-recent-orders"),activity=document.getElementById("dash-activity-feed");
  try{
