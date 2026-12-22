@@ -62,7 +62,7 @@ async function loadProducts(){
   if(stock)stock.textContent=products.reduce((n,p)=>n+p.stock_quantity,0).toLocaleString("en-BD");
   renderInventory();
   if(list)list.innerHTML=products.length?products.map(p=>'<div class="product-row"><img src="'+p.image+'" alt=""><div><strong>'+escapeHtml(p.name)+'</strong><small>'+escapeHtml(p.category)+' · '+money(p.price)+(p.sale_price?' · Old price '+money(p.sale_price):'')+' · Stock '+p.stock_quantity+'</small></div><div class="row-actions"><button data-edit="'+p.id+'">Edit</button><button data-delete="'+p.id+'">Delete</button></div></div>').join(""):'<p class="empty">No products yet.</p>';
-  refreshFabzoraDashboard();
+  if(typeof refreshFabzoraDashboard==="function")refreshFabzoraDashboard();
  }catch(error){
   console.error("Fabzora loadProducts failed:",error);
   if(list)list.innerHTML='<p class="empty">প্রোডাক্ট লোড হয়নি: '+escapeHtml(error?.message||String(error))+'</p>';
