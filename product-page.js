@@ -43,7 +43,8 @@ function render(){
   </section>
  </div>
  <section class="product-detail-description"><h2>Product Details</h2><p>${esc(p.description||"For more information about this product, please contact Fabzora.")}</p></section>
- <section class="product-related-section" id="related-products" hidden><div class="product-related-heading"><h2>You may also like</h2><a href="./index.html#shop">View all</a></div><div class="product-related-grid" id="related-grid"></div></section>`;
+ <section class="product-related-section" id="related-products" hidden><div class="product-related-heading"><h2>You may also like</h2><a href="./index.html#shop">View all</a></div><div class="product-related-grid" id="related-grid"></div></section>
+ <section class="product-related-section" id="recently-viewed-products" hidden><div class="product-related-heading"><h2>Recently Viewed Products</h2><a href="./index.html#shop">View all</a></div><div class="product-related-grid" id="recently-viewed-products-grid"></div></section>`;
  root.addEventListener("click",e=>{
   const mainImage=e.target.closest("#product-page-main");
   if(mainImage){
@@ -155,8 +156,27 @@ function render(){
   window.open("https://wa.me/8801733804871?text="+encodeURIComponent(message),"_blank","noopener");
  });
  loadRelated();
+ loadRecentlyViewed();
 }
 function fromRow(d){const sale=Number(d.sale_price||0),base=Number(d.price||0),image=d.img||d.image_url||fallback;return{id:d.id,name:d.name,price:sale>0?sale:base,oldPrice:sale>0?base:Number(d.old_price||0),description:d.descr||d.description||"",stockQuantity:Number(d.stock_quantity??0),image,images:Array.isArray(d.images)&&d.images.length?d.images:[image],sizes:Array.isArray(d.sizes)?d.sizes:[],colors:Array.isArray(d.colors)?d.colors:[],colorImages:d.color_images&&typeof d.color_images==="object"?d.color_images:{}};}
+async function loadRecentlyViewed(){
+ try{
+  const section=document.getElementById("recently-viewed-products");
+  const grid=document.getElementById("recently-viewed-products-grid");
+  if(!section||!grid||!db)return;
+  let ids=[];
+  try{ids=JSON.parse(localStorage.getItem("fabzora-recently-viewed")||"[]");}catch{}
+  ids=ids.filter(value=>String(value)!==String(id)).slice(0,8);
+  if(!ids.length)return;
+  const{data,error}=await db.from("products").select("*").eq("is_active",true).in("id",ids);
+  if(error)throw error;
+  const byId=new Map((data||[]).map(row=>[String(row.id),fromRow(row)]));
+  const recent=ids.map(value=>byId.get(String(value))).filter(Boolean);
+  if(!recent.length)return;
+  grid.innerHTML=recent.map(p=>`<a class="product-related-card" href="./product.html?id=${encodeURIComponent(p.id)}"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"><strong>${esc(p.name)}</strong><span>${money(p.price)}</span></a>`).join("");
+  section.hidden=false;
+ }catch(e){console.warn("Recently viewed products could not be loaded:",e);}
+}
 async function loadRelated(){try{const{data}=await db.from("products").select("*").eq("active",true).neq("id",id).order("created_at",{ascending:false}).limit(4);if(!data?.length)return;const section=document.getElementById("related-products"),grid=document.getElementById("related-grid");grid.innerHTML=data.map(d=>{const p=fromRow(d);return `<a class="product-related-card" href="./product.html?id=${encodeURIComponent(p.id)}"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"><strong>${esc(p.name)}</strong><span>${money(p.price)}</span></a>`;}).join("");section.hidden=false;}catch(e){console.warn(e);}}
 async function load(){if(!id||!db){root.innerHTML="<p class='product-load-error'>Product could not be found.</p>";return;}const{data,error}=await db.from("products").select("*").eq("id",id).eq("active",true).maybeSingle();if(error||!data){root.innerHTML="<p class='product-load-error'>This product is unavailable.</p>";return;}product=fromRow(data);window.fabzoraTrack?.("product_view",{product_id:String(product.id),product_name:product.name});try{const key="fabzora-recently-viewed",items=JSON.parse(localStorage.getItem(key)||"[]").filter(x=>String(x)!==String(product.id));items.unshift(product.id);localStorage.setItem(key,JSON.stringify(items.slice(0,8)));}catch(e){console.warn("Recently viewed storage unavailable",e);}render();}
 load();
