@@ -183,3 +183,9 @@
 .order-secondary-actions{display:none!important}
 .orders-empty{background:#fff;border:1px dashed #d9dadd;border-radius:14px;padding:35px 15px;text-align:center}
 @media(max-width:390px){.order-card{padding:15px 13px!important}.order-number{font-size:18px!important}.order-status{font-size:11px!important;padding:6px 9px!important}.order-time{font-size:11px!important}.order-actions{gap:5px!important}.order-action{font-size:11px!important;padding:9px 7px!important;min-height:44px!important}.order-action.confirm{min-width:76px!important}.order-product-image,.order-product-placeholder{flex-basis:58px!important;width:58px!important;height:64px!important}}
+
+@media(max-width:600px){
+ .order-actions{display:grid!important;grid-template-columns:minmax(66px,.9fr) minmax(104px,1.35fr) minmax(90px,1.15fr) 30px!important;gap:6px!important}
+ .order-action{min-width:0!important;width:100%!important;padding:9px 5px!important;font-size:11px!important}
+ .order-action.more{margin:0!important;min-width:30px!important}
+}
