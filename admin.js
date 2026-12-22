@@ -85,6 +85,7 @@ function renderOrderDetail(id){
  '<div class="confirmation-message"><strong>কনফার্মেশন SMS</strong><p>'+escapeHtml(smsText)+'</p><button type="button" data-copy-confirmation="'+o.id+'">লেখাটি কপি করুন</button></div>'+
  '<div class="detail-actions"><button type="button" class="confirm-order-btn" data-confirm-order="'+o.id+'">অর্ডার কনফার্ম</button><button type="button" data-cancel-order="'+o.id+'">অর্ডার বাতিল</button></div>';
  const statusSelect=box.querySelector('#detail-status');if(statusSelect)statusSelect.value=String(o.status||'pending').toLowerCase();
+ box.scrollIntoView({behavior:'smooth',block:'start'});
 }
 document.querySelector('.order-filters')?.addEventListener('click',async e=>{const refresh=e.target.closest('#refresh-orders');if(refresh){refresh.disabled=true;refresh.textContent='রিফ্রেশ হচ্ছে…';await loadOrders();refresh.disabled=false;refresh.textContent='↻ রিফ্রেশ';return;}const b=e.target.closest('[data-order-filter]');if(!b)return;orderFilter=b.dataset.orderFilter;document.querySelectorAll('[data-order-filter]').forEach(x=>x.classList.toggle('active',x===b));renderOrders();});
 document.getElementById('orders-list')?.addEventListener('click',e=>{const b=e.target.closest('[data-open-order]');if(b)renderOrderDetail(Number(b.dataset.openOrder));});
