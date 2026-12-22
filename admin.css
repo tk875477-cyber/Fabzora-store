@@ -426,3 +426,9 @@ body.fabzora-dark .menu-item.active{font-weight:800}
 .order-search-wrap input{width:100%;max-width:440px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 body.fabzora-dark .order-search-wrap input{background:#081d15;color:#e7f5ee;border-color:#286448}
 @media(max-width:560px){.order-search-wrap input{max-width:100%;font-size:14px}}
+
+
+/* Dashboard > Orders nested menu; preserve existing admin layout */
+.dashboard-menu-group{display:flex;flex-direction:column;gap:3px;margin:0 0 5px}
+.sidebar .dashboard-submenu-item{margin-left:17px;width:calc(100% - 17px);padding-left:18px!important;min-height:38px;border-left:2px solid #d9dce3;border-radius:0 8px 8px 0;color:#5b6470;font-size:13px}
+.sidebar .dashboard-submenu-item.active{background:#eeedf8;color:#29215f;border-left-color:#29215f;font-weight:750}
