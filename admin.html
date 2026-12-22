@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="./admin.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="./supabase-config.js" defer></script>
-<script src="./admin.js?v=4c8c243b" defer></script>
+<script src="./admin.js?v=orders-mobile-20261222" defer></script>
 <script src="./demo-products.js" defer></script>
 </head>
 <body>
@@ -54,7 +54,27 @@
 <div class="photo-picker"><span class="field-label">Product photos (up to 5)</span><input name="photos" id="product-photos" type="file" accept="image/*" multiple><button type="button" id="choose-photos" class="secondary">Choose photos from phone</button><span id="photo-count" class="upload-hint">No photos selected</span></div><p class="upload-hint">Select up to 5 photos from your phone Gallery at once. Selecting new photos while editing replaces the existing gallery.</p><label>Or paste main image URL<input name="image" type="url" placeholder="https://..."></label><div id="photo-preview" class="photo-preview-grid"></div>
 <div class="form-actions"><button type="button" id="cancel-edit" class="secondary">Cancel</button><button class="primary" type="submit">Save product</button></div><p id="form-message" role="status"></p></form>
 <div id="products-list" class="products-list"><p class="empty">Loading products…</p></div></section>
-<section class="panel"><h2>Customer orders</h2><div id="orders-list"><p class="empty">Loading orders…</p></div></section><section class="panel courier-history-panel" id="courier-history">
+<section class="panel orders-panel" id="orders-panel">
+<div class="panel-head"><div><p class="eyebrow">STORE MANAGEMENT</p><h2>Customer Orders</h2><p class="orders-subtitle">অর্ডার দেখুন, কনফার্ম করুন এবং ডেলিভারি পরিচালনা করুন।</p></div><button id="refresh-orders" class="secondary" type="button">↻ Refresh</button></div>
+<div class="orders-search"><span>⌕</span><input id="order-search" type="search" placeholder="Search order ID, name, phone..." autocomplete="off"></div>
+<div id="order-filters" class="order-filters" aria-label="Order status filters"></div>
+<div id="orders-list"><p class="empty">Loading orders…</p></div>
+</section>
+<div id="order-modal" class="order-modal" hidden>
+ <div class="order-modal-backdrop" data-close-order-modal></div>
+ <section class="order-modal-content" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+  <div class="order-modal-head"><div><p class="eyebrow">ORDER MANAGEMENT</p><h2 id="order-modal-title">Order Details</h2></div><button id="close-order-modal" class="modal-close" type="button" aria-label="Close">✕</button></div>
+  <div id="order-modal-body"></div>
+  <div class="order-modal-fields">
+   <label>Courier / Delivery partner<input id="order-courier" type="text" placeholder="Pathao, Carrybee..."></label>
+   <label>Tracking ID<input id="tracking-id" type="text" placeholder="Enter tracking ID"></label>
+   <label>Tracking URL (optional)<input id="tracking-url" type="url" placeholder="https://..."></label>
+   <label>Update status<select id="order-new-status"><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="shipped">Shipped</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select></label>
+  </div>
+  <button id="save-order-update" class="primary modal-save" type="button">Save Changes</button>
+  <p id="order-modal-message" role="status"></p>
+ </section>
+</div><section class="panel courier-history-panel" id="courier-history">
 <div class="panel-head"><div><p class="eyebrow">CUSTOMER CHECK</p><h2>Courier Fraud Check</h2></div></div>
 <p class="courier-history-note">কাস্টমারের ফোন নম্বর কপি করে নিচের কুরিয়ার Merchant Panel-এ খুলুন। সেখানে নম্বরটি পেস্ট করে Fraud Check করুন।</p>
 <div class="courier-phone-tool"><label for="courier-history-phone">কাস্টমারের ফোন নম্বর</label><div class="courier-search-row"><input id="courier-history-phone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="off"><button id="copy-courier-phone" class="primary" type="button">নম্বর কপি</button></div><p id="courier-history-message" class="courier-history-note" role="status">প্রথমে ফোন নম্বর লিখে কপি করুন, তারপর কুরিয়ার নির্বাচন করুন।</p></div>
