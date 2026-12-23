@@ -1,0 +1,82 @@
+/* FABZORA Voyage-inspired storefront theme — visual layer only; no commerce logic changed */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Libre+Baskerville:wght@400;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --fz-ivory:#fbf8ed;
+  --fz-paper:#fffdf6;
+  --fz-ink:#171713;
+  --fz-muted:#777267;
+  --fz-line:#e9e2d3;
+  --fz-accent:#a86c62;
+}
+html,body{background:var(--fz-ivory)!important;color:var(--fz-ink)}
+body{font-family:'Libre Baskerville','Noto Sans Bengali',serif!important}
+h1,h2,h3,.section-heading h2,.reference-heading,.brand,.brand-lockup span{
+  font-family:'DM Serif Display','Noto Sans Bengali',serif!important;
+  letter-spacing:0!important;
+}
+p,small,button,input,select,textarea,.product-meta,.product-category,.desktop-nav,.fz-header-account{
+  font-family:'Noto Sans Bengali','Libre Baskerville',serif!important;
+}
+.site-header.reference-header,.checkout-brandbar{
+  background:var(--fz-ivory)!important;
+  border-bottom:1px solid var(--fz-line)!important;
+  box-shadow:none!important;
+}
+.brand-lockup{color:var(--fz-ink)!important}
+.brand-lockup .fabzora-mark{fill:var(--fz-ink)!important}
+.fz-header-account,.checkout-header-actions .fz-header-account{
+  background:transparent!important;border:1px solid var(--fz-ink)!important;
+  border-radius:2px!important;color:var(--fz-ink)!important;
+  font-size:11px!important;letter-spacing:.4px;padding:8px 13px!important;
+}
+.reference-category-nav{background:var(--fz-ivory)!important;border-color:var(--fz-line)!important}
+.reference-category-link{font-family:'Libre Baskerville','Noto Sans Bengali',serif!important;letter-spacing:.3px}
+.section-wrap,.reference-section{background:var(--fz-ivory)!important}
+.section-heading h2,.reference-heading{font-weight:400!important}
+.product-grid{gap:24px 12px!important}
+.product-card{background:transparent!important}
+.product-image{background:#eee5d8!important;border-radius:7px!important;overflow:hidden}
+.product-image img{transition:transform .45s ease}
+.product-meta{font-size:12px!important;line-height:1.55!important;color:var(--fz-ink)!important}
+.product-meta strong,.product-price{font-family:'Libre Baskerville','Noto Sans Bengali',serif!important;font-weight:700}
+.product-category{color:var(--fz-muted)!important}
+.product-tag{background:var(--fz-paper)!important;border-radius:2px!important}
+.quick-add,.primary-button,.checkout-submit{
+  background:var(--fz-ink)!important;color:#fff!important;border-radius:2px!important;
+  letter-spacing:.3px!important;
+}
+.filter{border-color:var(--fz-line)!important;border-radius:2px!important;background:transparent!important}
+.filter.active{background:var(--fz-ink)!important;color:#fff!important}
+.cart-drawer,.checkout-dialog,.product-dialog{background:var(--fz-paper)!important}
+.fabzora-bottom-nav{
+  background:rgba(251,248,237,.97)!important;border-top:1px solid var(--fz-line)!important;
+  box-shadow:0 -5px 18px rgba(48,38,22,.04)!important;
+  backdrop-filter:blur(12px);
+}
+.fabzora-bottom-item{color:var(--fz-ink)!important}
+.fabzora-bottom-item span{font-family:'Libre Baskerville','Noto Sans Bengali',serif!important}
+.fabzora-checkout{background:var(--fz-ivory)!important}
+.fabzora-checkout .checkout-panel,.fabzora-checkout .order-summary{
+  background:var(--fz-paper)!important;border:1px solid var(--fz-line)!important;
+  border-radius:7px!important;box-shadow:none!important;
+}
+.fabzora-checkout .checkout-intro h1{font-family:'DM Serif Display','Noto Sans Bengali',serif!important;font-weight:400!important}
+.fabzora-checkout .checkout-section-title h2,.fabzora-checkout .summary-heading h2{
+  font-family:'Libre Baskerville','Noto Sans Bengali',serif!important;font-weight:700!important;
+}
+.fabzora-checkout input,.fabzora-checkout textarea,.fabzora-checkout select{
+  background:#fffefa!important;border-color:var(--fz-line)!important;border-radius:3px!important;
+}
+.fz-account-page{background:var(--fz-ivory)!important}
+.fz-account-card{background:var(--fz-paper)!important;border:1px solid var(--fz-line)!important;box-shadow:none!important;border-radius:7px!important}
+.fz-account-intro,.fz-account-brand{font-family:'DM Serif Display','Noto Sans Bengali',serif!important}
+footer,.checkout-footer{background:var(--fz-ivory)!important;border-color:var(--fz-line)!important}
+@media(max-width:760px){
+ .site-header.reference-header{background:var(--fz-ivory)!important}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px 10px!important}
+ .product-image{aspect-ratio:4/5!important}
+ .product-meta{font-size:11px!important}
+ .section-wrap{padding-left:4%!important;padding-right:4%!important}
+ .fabzora-bottom-nav{padding-bottom:env(safe-area-inset-bottom,0)!important}
+}
