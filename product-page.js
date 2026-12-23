@@ -16,7 +16,7 @@ optionStyle.textContent=`
 .fabzora-product .product-page-size-select{display:block;font-size:13px;font-weight:700;margin:0 0 12px}
 .fabzora-product .product-page-size-select select{display:block;width:100%;height:46px;margin-top:9px;padding:0 12px;border:1px solid #dedbd5;background:#fff;color:#333;font:inherit}
 .fabzora-product .product-page-thumbs button{overflow:hidden;transition:border-color .2s,opacity .2s}
-.product-page-thumbs button img{filter:blur(.35px);opacity:.94;transform:scale(1.005);transition:filter .2s,opacity .2s,transform .2s}
+.product-page-thumbs button img{filter:none!important;opacity:1!important;transform:none!important;transition:opacity .2s}
 .product-page-thumbs button.selected img{filter:blur(0);opacity:1;transform:scale(1)}
 .product-page-thumbs button:focus-visible img{filter:blur(0);opacity:1}
 
