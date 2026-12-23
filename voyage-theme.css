@@ -142,3 +142,16 @@ footer,.checkout-footer{background:var(--fz-ivory)!important;border-color:var(--
  .site-header.reference-header>.brand-lockup span{font-size:15px!important;letter-spacing:.18em!important}
  .site-header.reference-header>.brand-lockup .fabzora-mark{width:27px!important;height:23px!important;flex-basis:27px!important}
 }
+
+
+/* FABZORA information footer inspired by the reference layout */
+.fz-voyage-footer{padding:34px 5% 18px!important;margin-top:42px!important;background:#f7f6f2!important;color:#24231f!important;border-top:1px solid #dedbd2!important}
+.fz-footer-columns{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:24px!important;max-width:1200px!important;margin:0 auto 28px!important;text-align:left!important}
+.fz-footer-section h3{font:600 13px/1.4 Arial,Helvetica,sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase!important;margin:0 0 12px!important;color:#171713!important}
+.fz-footer-section p,.fz-footer-section a{font:12px/1.8 Arial,'Noto Sans Bengali',sans-serif!important;color:#55534d!important;margin:0 0 7px!important}
+.fz-footer-section a{text-decoration:underline!important;text-underline-offset:3px!important}
+.fz-footer-section strong{letter-spacing:.16em!important;color:#171713!important}
+.fz-footer-bottom{max-width:1200px!important;margin:0 auto!important;padding-top:15px!important;border-top:1px solid #dedbd2!important;display:flex!important;justify-content:space-between!important;align-items:center!important;gap:12px!important;flex-wrap:wrap!important}
+.fz-footer-bottom small,.fz-footer-bottom .developer-credit{font:11px/1.6 Arial,'Noto Sans Bengali',sans-serif!important;color:#77736b!important;margin:0!important}
+.fz-footer-bottom .developer-credit a{color:inherit!important}
+@media(max-width:760px){.fz-voyage-footer{padding:26px 5% 16px!important;margin-top:30px!important}.fz-footer-columns{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px 14px!important;margin-bottom:22px!important}.fz-footer-section h3{font-size:11px!important;margin-bottom:8px!important}.fz-footer-section p,.fz-footer-section a{font-size:11px!important;line-height:1.7!important}.fz-footer-bottom{align-items:flex-start!important;flex-direction:column!important;gap:5px!important}}
