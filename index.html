@@ -27,8 +27,22 @@
   <script src="./customer-ai-chat.js?v=6" defer></script>
   <link rel="stylesheet" href="./voyage-theme.css?v=1">
   <style id="fabzora-category-full-image-fix">
-    #shop-by-category .category-card{height:auto!important;min-height:0!important;aspect-ratio:4/3!important;overflow:hidden!important;background:#f5f5f5!important;}
-    #shop-by-category .category-card img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center center!important;background:#f5f5f5!important;transform:none!important;}
+    /* Let every category card follow its own image's natural aspect ratio. */
+    #shop-by-category .category-card{
+      position:relative!important;display:block!important;width:100%!important;
+      height:auto!important;min-height:0!important;aspect-ratio:auto!important;
+      padding:0!important;overflow:hidden!important;background:#f5f5f5!important;
+      align-self:start!important;
+    }
+    #shop-by-category .category-card img{
+      position:static!important;display:block!important;inset:auto!important;
+      width:100%!important;height:auto!important;max-width:100%!important;
+      object-fit:initial!important;object-position:center!important;
+      transform:none!important;background:transparent!important;
+    }
+    #shop-by-category .category-card strong{position:absolute!important;left:0;bottom:0;z-index:2;}
+    #shop-by-category .category-card span{z-index:2;}
+    #shop-by-category .category-card-grid{align-items:start!important;}
   </style>
 </head>
 <body>
