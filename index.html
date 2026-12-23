@@ -26,6 +26,35 @@
   <link rel="stylesheet" href="./customer-ai-chat.css?v=5">
   <script src="./customer-ai-chat.js?v=6" defer></script>
   <link rel="stylesheet" href="./voyage-theme.css?v=1">
+  <style id="fabzora-collection-page-style">
+    body.collection-view #shop-by-category,body.collection-view #fabzora-cover,
+    body.collection-view #reference-category-nav{display:none!important;}
+    body.collection-view main.section-wrap{padding-top:22px!important;}
+    body.collection-view #new-arrivals{margin-top:0!important;}
+    body.collection-view #new-arrivals .section-heading{margin:0 0 18px!important;padding:0 0 12px!important;border-bottom:1px solid #e8e8e8!important;}
+    body.collection-view #new-arrivals .section-heading h2{font-size:23px!important;font-weight:700!important;letter-spacing:0!important;text-transform:none!important;}
+    body.collection-view #new-arrivals .filter-row{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;margin:0 0 16px!important;padding:0!important;}
+    body.collection-view #new-arrivals .filters{display:none!important;}
+    body.collection-view #new-arrivals .sort-label{font-size:11px!important;color:#555!important;}
+    body.collection-view #new-arrivals .sort-label select{border:1px solid #ddd!important;background:#fff!important;padding:8px 28px 8px 10px!important;font-size:12px!important;}
+    body.collection-view #product-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:22px 14px!important;}
+    body.collection-view #product-grid .product-card{padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;}
+    body.collection-view #product-grid .product-image{aspect-ratio:3/4!important;max-height:none!important;background:#f6f6f6!important;overflow:hidden!important;}
+    body.collection-view #product-grid .product-image img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;}
+    body.collection-view #product-grid .product-meta{margin:9px 0 0!important;text-align:left!important;}
+    body.collection-view #product-grid .product-meta strong{font-size:13px!important;font-weight:500!important;line-height:1.4!important;}
+    body.collection-view #product-grid .product-meta>span{font-size:14px!important;font-weight:700!important;margin-top:5px!important;}
+    @media(max-width:760px){
+      body.collection-view main.section-wrap{padding:18px 12px 35px!important;}
+      body.collection-view #new-arrivals .section-heading{margin:0 0 14px!important;}
+      body.collection-view #new-arrivals .section-heading h2{font-size:20px!important;}
+      body.collection-view #new-arrivals .filter-row{margin:0 0 12px!important;}
+      body.collection-view #product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px 10px!important;}
+      body.collection-view #product-grid .product-image{aspect-ratio:3/4!important;max-height:none!important;}
+      body.collection-view #product-grid .product-meta strong{font-size:12px!important;}
+      body.collection-view #product-grid .product-meta>span{font-size:13px!important;}
+    }
+  </style>
   <style id="fabzora-category-full-image-fix">
     /* VOYAGE-inspired category tiles: image-led cards with compact labels. */
     #shop-by-category .category-card-grid{
