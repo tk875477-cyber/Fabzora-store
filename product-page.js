@@ -21,7 +21,7 @@ document.head.appendChild(optionStyle);
 
 let product=null,qty=1;
 function render(){
- const p=product,photos=p.images.length?p.images:[p.image],outOfStock=Boolean(p.soldOut),discount=p.oldPrice>p.price?Math.round((p.oldPrice-p.price)/p.oldPrice*100):0;
+ const p=product,photos=p.images.length?p.images:[p.image],outOfStock=!p.inStock,discount=p.oldPrice>p.price?Math.round((p.oldPrice-p.price)/p.oldPrice*100):0;
  if(typeof window.fbq==="function")window.fbq("track","ViewContent",{content_ids:[String(p.id)],content_type:"product",content_name:p.name,value:Number(p.price||0),currency:"BDT"});
  root.innerHTML=`
  <nav class="product-breadcrumb"><a href="./">Home</a><span>/</span><a href="./index.html#shop">Shop</a><span>/</span><span>${esc(p.name)}</span></nav>
@@ -158,7 +158,7 @@ function render(){
  loadRelated();
  loadRecentlyViewed();
 }
-function fromRow(d){const sale=Number(d.sale_price||0),base=Number(d.price||0),image=d.img||d.image_url||fallback;return{id:d.id,name:d.name,price:sale>0?sale:base,oldPrice:sale>0?base:Number(d.old_price||0),description:d.descr||d.description||"",soldOut:Array.isArray(d.sold_out)&&d.sold_out.length>0,image,images:Array.isArray(d.images)&&d.images.length?d.images:[image],sizes:Array.isArray(d.sizes)?d.sizes:[],colors:Array.isArray(d.colors)?d.colors:[],colorImages:d.color_images&&typeof d.color_images==="object"?d.color_images:{}};}
+function fromRow(d){const sale=Number(d.sale_price||0),base=Number(d.price||0),image=d.img||d.image_url||fallback;return{id:d.id,name:d.name,price:sale>0?sale:base,oldPrice:sale>0?base:Number(d.old_price||0),description:d.descr||d.description||"",inStock:d.in_stock===true,image,images:Array.isArray(d.images)&&d.images.length?d.images:[image],sizes:Array.isArray(d.sizes)?d.sizes:[],colors:Array.isArray(d.colors)?d.colors:[],colorImages:d.color_images&&typeof d.color_images==="object"?d.color_images:{}};}
 async function loadRecentlyViewed(){
  try{
   const section=document.getElementById("recently-viewed-products");
@@ -168,7 +168,7 @@ async function loadRecentlyViewed(){
   try{ids=JSON.parse(localStorage.getItem("fabzora-recently-viewed")||"[]");}catch{}
   ids=ids.filter(value=>String(value)!==String(id)).slice(0,8);
   if(!ids.length)return;
-  const{data,error}=await db.from("products").select("id,name,cat,price,old_price,descr,img,images,sizes,colors,color_images,sold_out").eq("is_active",true).in("id",ids);
+  const{data,error}=await db.from("products_public").select("id,name,cat,price,old_price,descr,img,images,sizes,colors,color_images,in_stock").eq("is_active",true).in("id",ids);
   if(error)throw error;
   const byId=new Map((data||[]).map(row=>[String(row.id),fromRow(row)]));
   const recent=ids.map(value=>byId.get(String(value))).filter(Boolean);
