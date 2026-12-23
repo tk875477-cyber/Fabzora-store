@@ -191,3 +191,7 @@ footer,.checkout-footer{background:var(--fz-ivory)!important;border-color:var(--
 .fz-policy-form input,.fz-policy-form textarea{width:100%;box-sizing:border-box;border:1px solid #d8d0c2;border-radius:5px;padding:11px;font:14px Arial,sans-serif;background:#fff}
 .fz-policy-form button{border:0;border-radius:4px;background:#171713;color:white;padding:12px 18px;font:600 12px Arial,sans-serif;cursor:pointer}
 @media(max-width:600px){.fz-policy-page{width:calc(100% - 24px);margin:22px auto 40px;padding:23px 17px}.fz-policy-page h1{font-size:24px}.fz-policy-page p,.fz-policy-page li{font-size:13px!important}.fz-footer-columns{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* Smaller Our Policies footer link text */
+.fz-footer-section:first-child a{font-size:10px!important;line-height:1.55!important;margin-bottom:4px!important;text-underline-offset:2px!important}
+@media(max-width:760px){.fz-footer-section:first-child a{font-size:9px!important;line-height:1.5!important;margin-bottom:3px!important}}
