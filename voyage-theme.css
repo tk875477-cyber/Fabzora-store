@@ -177,3 +177,17 @@ footer,.checkout-footer{background:var(--fz-ivory)!important;border-color:var(--
 .fz-footer-modal-content h3{font-size:10px!important;line-height:1.3!important;margin:7px 0 2px!important}
 .fz-footer-modal-content p{font-size:9.5px!important;line-height:1.4!important;margin:0 0 5px!important}
 @media(max-width:600px){.fz-footer-modal-panel{padding:14px 13px 12px!important;max-height:80vh!important}.fz-footer-modal-panel h2{font-size:13px!important}.fz-footer-modal-content h3{font-size:9.5px!important}.fz-footer-modal-content p{font-size:9px!important;line-height:1.35!important}}
+
+/* FABZORA standalone policy and contact pages */
+.fz-policy-page{width:min(900px,calc(100% - 36px));margin:42px auto 64px;padding:34px 30px;background:#fffdf6;border:1px solid var(--fz-line);border-radius:10px;color:var(--fz-ink)}
+.fz-policy-page h1{font-size:30px;line-height:1.25;margin:0 0 22px}
+.fz-policy-page h2{font:600 16px/1.4 Arial,sans-serif!important;margin:24px 0 8px}
+.fz-policy-page p,.fz-policy-page li{font:14px/1.8 Arial,sans-serif!important;color:#514d45}
+.fz-policy-page ul{padding-left:20px}
+.fz-policy-page a{color:#8b554d;text-decoration:underline}
+.fz-policy-page .fz-policy-back{display:inline-block;margin-top:24px;font:12px/1.5 Arial,sans-serif}
+.fz-policy-form{display:grid;gap:12px;max-width:560px;margin-top:20px}
+.fz-policy-form label{display:grid;gap:5px;font:12px Arial,sans-serif;color:#49453e}
+.fz-policy-form input,.fz-policy-form textarea{width:100%;box-sizing:border-box;border:1px solid #d8d0c2;border-radius:5px;padding:11px;font:14px Arial,sans-serif;background:#fff}
+.fz-policy-form button{border:0;border-radius:4px;background:#171713;color:white;padding:12px 18px;font:600 12px Arial,sans-serif;cursor:pointer}
+@media(max-width:600px){.fz-policy-page{width:calc(100% - 24px);margin:22px auto 40px;padding:23px 17px}.fz-policy-page h1{font-size:24px}.fz-policy-page p,.fz-policy-page li{font-size:13px!important}.fz-footer-columns{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
