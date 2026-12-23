@@ -21,7 +21,7 @@ document.head.appendChild(optionStyle);
 
 let product=null,qty=1;
 function render(){
- const p=product,photos=p.images.length?p.images:[p.image],outOfStock=Number(p.stockQuantity??0)<=0,discount=p.oldPrice>p.price?Math.round((p.oldPrice-p.price)/p.oldPrice*100):0;
+ const p=product,photos=p.images.length?p.images:[p.image],outOfStock=Boolean(p.soldOut),discount=p.oldPrice>p.price?Math.round((p.oldPrice-p.price)/p.oldPrice*100):0;
  if(typeof window.fbq==="function")window.fbq("track","ViewContent",{content_ids:[String(p.id)],content_type:"product",content_name:p.name,value:Number(p.price||0),currency:"BDT"});
  root.innerHTML=`
  <nav class="product-breadcrumb"><a href="./">Home</a><span>/</span><a href="./index.html#shop">Shop</a><span>/</span><span>${esc(p.name)}</span></nav>
@@ -29,7 +29,7 @@ function render(){
   <section class="product-page-gallery"><div class="product-page-image-frame"><img id="product-page-main" class="product-page-main" src="${esc(photos[0]||fallback)}" alt="${esc(p.name)}"><span class="product-zoom-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"></path></svg>Click to zoom</span></div>
   ${photos.length>1?`<div class="product-page-thumbs">${photos.map((src,i)=>`<button type="button" data-photo="${i}" class="${i===0?"selected":""}" aria-label="View image ${i+1}"><img src="${esc(src)}" alt=""></button>`).join("")}</div>`:""}</section>
   <section class="product-page-info">
-   <p class="product-page-stock"><span class="stock-dot"></span> ${outOfStock?"Out of Stock":"In stock · "+p.stockQuantity+" available"}</p>
+   <p class="product-page-stock"><span class="stock-dot"></span> ${outOfStock?"Out of Stock":"In stock "}</p>
    <h1>${esc(p.name)}</h1>
    <div class="product-page-price-row"><strong class="product-page-price">${money(p.price)}</strong>${p.oldPrice>p.price?`<del>${money(p.oldPrice)}</del><span class="product-page-discount">${discount}% OFF</span>`:""}</div>
    ${p.colors.length?`<fieldset class="product-page-color-options"><legend>Color <span id="selected-color-label">— Select color</span></legend><div class="product-page-color-list">${p.colors.map(v=>`<label><input type="radio" name="page-color" value="${esc(v)}"><span>${esc(v)}</span></label>`).join("")}</div></fieldset>`:""}
@@ -91,7 +91,7 @@ function render(){
  const thumb=e.target.closest("[data-photo]");
   if(thumb){document.getElementById("product-page-main").src=photos[Number(thumb.dataset.photo)];root.querySelectorAll("[data-photo]").forEach(x=>x.classList.toggle("selected",x===thumb));}
   if(e.target.closest("#qty-minus")){qty=Math.max(1,qty-1);document.getElementById("page-qty").textContent=qty;}
-  if(e.target.closest("#qty-plus")){qty=Math.min(Math.max(1,Number(product.stockQuantity||0)),qty+1);document.getElementById("page-qty").textContent=qty;}
+  if(e.target.closest("#qty-plus")){qty=Math.min(Math.max(1,999),qty+1);document.getElementById("page-qty").textContent=qty;}
  });
  const getColorImage=color=>{
   const images=p.colorImages||{};
@@ -158,7 +158,7 @@ function render(){
  loadRelated();
  loadRecentlyViewed();
 }
-function fromRow(d){const sale=Number(d.sale_price||0),base=Number(d.price||0),image=d.img||d.image_url||fallback;return{id:d.id,name:d.name,price:sale>0?sale:base,oldPrice:sale>0?base:Number(d.old_price||0),description:d.descr||d.description||"",stockQuantity:Number(d.stock_quantity??0),image,images:Array.isArray(d.images)&&d.images.length?d.images:[image],sizes:Array.isArray(d.sizes)?d.sizes:[],colors:Array.isArray(d.colors)?d.colors:[],colorImages:d.color_images&&typeof d.color_images==="object"?d.color_images:{}};}
+function fromRow(d){const sale=Number(d.sale_price||0),base=Number(d.price||0),image=d.img||d.image_url||fallback;return{id:d.id,name:d.name,price:sale>0?sale:base,oldPrice:sale>0?base:Number(d.old_price||0),description:d.descr||d.description||"",soldOut:Array.isArray(d.sold_out)&&d.sold_out.length>0,image,images:Array.isArray(d.images)&&d.images.length?d.images:[image],sizes:Array.isArray(d.sizes)?d.sizes:[],colors:Array.isArray(d.colors)?d.colors:[],colorImages:d.color_images&&typeof d.color_images==="object"?d.color_images:{}};}
 async function loadRecentlyViewed(){
  try{
   const section=document.getElementById("recently-viewed-products");
@@ -168,7 +168,7 @@ async function loadRecentlyViewed(){
   try{ids=JSON.parse(localStorage.getItem("fabzora-recently-viewed")||"[]");}catch{}
   ids=ids.filter(value=>String(value)!==String(id)).slice(0,8);
   if(!ids.length)return;
-  const{data,error}=await db.from("products").select("*").eq("is_active",true).in("id",ids);
+  const{data,error}=await db.from("products").select("id,name,cat,price,old_price,descr,img,images,sizes,colors,color_images,sold_out").eq("is_active",true).in("id",ids);
   if(error)throw error;
   const byId=new Map((data||[]).map(row=>[String(row.id),fromRow(row)]));
   const recent=ids.map(value=>byId.get(String(value))).filter(Boolean);
@@ -177,7 +177,7 @@ async function loadRecentlyViewed(){
   section.hidden=false;
  }catch(e){console.warn("Recently viewed products could not be loaded:",e);}
 }
-async function loadRelated(){try{const{data}=await db.from("products").select("*").eq("active",true).neq("id",id).order("created_at",{ascending:false}).limit(4);if(!data?.length)return;const section=document.getElementById("related-products"),grid=document.getElementById("related-grid");grid.innerHTML=data.map(d=>{const p=fromRow(d);return `<a class="product-related-card" href="./product.html?id=${encodeURIComponent(p.id)}"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"><strong>${esc(p.name)}</strong><span>${money(p.price)}</span></a>`;}).join("");section.hidden=false;}catch(e){console.warn(e);}}
-async function load(){if(!id||!db){root.innerHTML="<p class='product-load-error'>Product could not be found.</p>";return;}const{data,error}=await db.from("products").select("*").eq("id",id).eq("active",true).maybeSingle();if(error||!data){root.innerHTML="<p class='product-load-error'>This product is unavailable.</p>";return;}product=fromRow(data);window.fabzoraTrack?.("product_view",{product_id:String(product.id),product_name:product.name});try{const key="fabzora-recently-viewed",items=JSON.parse(localStorage.getItem(key)||"[]").filter(x=>String(x)!==String(product.id));items.unshift(product.id);localStorage.setItem(key,JSON.stringify(items.slice(0,8)));}catch(e){console.warn("Recently viewed storage unavailable",e);}render();}
+async function loadRelated(){try{const{data}=await db.from("products").select("id,name,cat,price,old_price,descr,img,images,sizes,colors,color_images,sold_out").eq("active",true).neq("id",id).order("created_at",{ascending:false}).limit(4);if(!data?.length)return;const section=document.getElementById("related-products"),grid=document.getElementById("related-grid");grid.innerHTML=data.map(d=>{const p=fromRow(d);return `<a class="product-related-card" href="./product.html?id=${encodeURIComponent(p.id)}"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"><strong>${esc(p.name)}</strong><span>${money(p.price)}</span></a>`;}).join("");section.hidden=false;}catch(e){console.warn(e);}}
+async function load(){if(!id||!db){root.innerHTML="<p class='product-load-error'>Product could not be found.</p>";return;}const{data,error}=await db.from("products").select("id,name,cat,price,old_price,descr,img,images,sizes,colors,color_images,sold_out").eq("id",id).eq("active",true).maybeSingle();if(error||!data){root.innerHTML="<p class='product-load-error'>This product is unavailable.</p>";return;}product=fromRow(data);window.fabzoraTrack?.("product_view",{product_id:String(product.id),product_name:product.name});try{const key="fabzora-recently-viewed",items=JSON.parse(localStorage.getItem(key)||"[]").filter(x=>String(x)!==String(product.id));items.unshift(product.id);localStorage.setItem(key,JSON.stringify(items.slice(0,8)));}catch(e){console.warn("Recently viewed storage unavailable",e);}render();}
 load();
 })();
