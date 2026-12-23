@@ -195,3 +195,13 @@ footer,.checkout-footer{background:var(--fz-ivory)!important;border-color:var(--
 /* Smaller Our Policies footer link text */
 .fz-footer-section:first-child a{font-size:10px!important;line-height:1.55!important;margin-bottom:4px!important;text-underline-offset:2px!important}
 @media(max-width:760px){.fz-footer-section:first-child a{font-size:9px!important;line-height:1.5!important;margin-bottom:3px!important}}
+
+
+/* Center and contain the Our Policies links */
+.fz-footer-columns{min-width:0!important}
+.fz-footer-section:first-child{min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important}
+.fz-footer-section:first-child h3{width:100%!important;text-align:center!important}
+.fz-footer-section:first-child a{display:block!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;font-size:8.5px!important;line-height:1.4!important;margin:0 0 3px!important;padding:0 2px!important}
+@media(max-width:760px){
+  .fz-footer-section:first-child a{font-size:8px!important;line-height:1.35!important;margin-bottom:2px!important}
+}
