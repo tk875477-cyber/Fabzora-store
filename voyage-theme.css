@@ -227,3 +227,24 @@ footer,.checkout-footer{background:var(--fz-ivory)!important;border-color:var(--
   .fz-policy-page a,.fz-policy-page .fz-policy-back{font-size:9px!important}
   .fz-policy-form label{font-size:9px!important}
 }
+
+
+/* Keep policy-page inner text safely inside both side edges */
+.fz-policy-page,
+.fz-policy-page *{box-sizing:border-box!important;max-width:100%!important}
+.fz-policy-page{width: min(760px, calc(100% - 48px))!important;padding-left:clamp(18px,5vw,34px)!important;padding-right:clamp(18px,5vw,34px)!important;overflow:hidden!important}
+.fz-policy-page h1,
+.fz-policy-page h2,
+.fz-policy-page p,
+.fz-policy-page li,
+.fz-policy-page a{width:100%!important;overflow-wrap:anywhere!important;word-wrap:break-word!important;white-space:normal!important;text-align:center!important}
+.fz-policy-page ul,
+.fz-policy-page ol{width:100%!important;padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important}
+.fz-policy-form{width:100%!important;min-width:0!important}
+.fz-policy-form label{min-width:0!important}
+.fz-policy-form input,
+.fz-policy-form textarea{min-width:0!important;width:100%!important;overflow-wrap:anywhere!important}
+@media(max-width:600px){
+ .fz-policy-page{width:calc(100% - 36px)!important;padding-left:16px!important;padding-right:16px!important;margin-left:auto!important;margin-right:auto!important}
+ .fz-policy-page p,.fz-policy-page li{font-size:9px!important;line-height:1.4!important}
+}
