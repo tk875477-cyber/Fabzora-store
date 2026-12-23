@@ -168,3 +168,12 @@ footer,.checkout-footer{background:var(--fz-ivory)!important;border-color:var(--
 .fz-footer-modal-content h3{font-size:11px!important;line-height:1.35!important;margin:10px 0 3px!important}
 .fz-footer-modal-content p{font-size:10.5px!important;line-height:1.5!important;margin:0 0 6px!important}
 @media(max-width:600px){.fz-footer-modal-panel{max-height:78vh!important;padding:17px 15px 14px!important}.fz-footer-modal-panel h2{font-size:14px!important}.fz-footer-modal-content h3{font-size:10.5px!important}.fz-footer-modal-content p{font-size:10px!important;line-height:1.45!important}}
+
+
+/* Final fix: keep popup text compact and anchored at the top */
+.fz-footer-modal-panel{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;gap:0!important;height:auto!important;min-height:0!important;overflow-y:auto!important;padding:16px 16px 14px!important}
+.fz-footer-modal-panel h2{flex:0 0 auto!important;margin:0 30px 7px 0!important;font-size:14px!important;line-height:1.25!important}
+.fz-footer-modal-content{display:block!important;flex:0 0 auto!important;align-self:stretch!important;width:100%!important;margin:0!important;padding:0!important}
+.fz-footer-modal-content h3{font-size:10px!important;line-height:1.3!important;margin:7px 0 2px!important}
+.fz-footer-modal-content p{font-size:9.5px!important;line-height:1.4!important;margin:0 0 5px!important}
+@media(max-width:600px){.fz-footer-modal-panel{padding:14px 13px 12px!important;max-height:80vh!important}.fz-footer-modal-panel h2{font-size:13px!important}.fz-footer-modal-content h3{font-size:9.5px!important}.fz-footer-modal-content p{font-size:9px!important;line-height:1.35!important}}
