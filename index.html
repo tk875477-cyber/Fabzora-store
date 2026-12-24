@@ -100,6 +100,22 @@
     #shop-by-category .category-card-grid{min-height:clamp(180px,31vw,380px);}
     @media(max-width:760px){#shop-by-category .category-card-grid{min-height:calc(133.333vw - 40.333px);}}
 </style>
+
+<style id="fabzora-fixed-header-final">
+/* Keep homepage header pinned during scroll; reserve its original layout height. */
+html body:not(.fabzora-checkout) .site-header.reference-header{
+ position:fixed!important;top:0!important;left:0!important;right:0!important;
+ width:100%!important;height:76px!important;min-height:76px!important;
+ margin:0!important;z-index:10050!important;transform:none!important;
+}
+html body:not(.fabzora-checkout){padding-top:76px!important}
+@media(max-width:760px){
+ html body:not(.fabzora-checkout) .site-header.reference-header{
+  height:64px!important;min-height:64px!important;top:0!important;
+ }
+ html body:not(.fabzora-checkout){padding-top:64px!important}
+}
+</style>
 </head>
 <body>
 <header class="site-header reference-header">
