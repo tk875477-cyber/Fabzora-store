@@ -1,14 +1,19 @@
 /* Public storefront settings */
 window.fabzoraSettingsPromise=(async()=>{
  const db=window.fabzoraSupabase;if(!db)return {};
+ // Start homepage banner loading alongside the settings request to avoid a serial network waterfall.
+ const isHomePage=location.pathname === "/" || /\/index\.html$/i.test(location.pathname);
+ const homepageBannersPromise=isHomePage
+  ? db.from("banners").select("id,title,image_url,link_url").eq("is_active",true).order("created_at",{ascending:false})
+  : Promise.resolve({data:null,error:null});
  const {data,error}=await db.from("settings").select("data").eq("id",1).maybeSingle();
  if(error){console.warn("Store settings unavailable",error);return {};}
  const s=data?.data||{};window.fabzoraSettings=s;
  // Homepage banners must never render on product, checkout, account, or other pages.
- if (location.pathname === "/" || /\/index\.html$/i.test(location.pathname)) {
-  // Load active homepage banners managed from the Admin Panel.
+ if (isHomePage) {
+  // Use the request started above; banners and settings are fetched in parallel.
   try {
-   const {data:banners,error:bannerError}=await db.from("banners").select("id,title,image_url,link_url").eq("is_active",true).order("created_at",{ascending:false});
+   const {data:banners,error:bannerError}=await homepageBannersPromise;
    if(bannerError) throw bannerError;
    if(Array.isArray(banners)&&banners.length){
     const host=document.getElementById("fabzora-home-banners")||document.createElement("section");
