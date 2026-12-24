@@ -11,22 +11,22 @@ window.fabzoraSettingsPromise=(async()=>{
    const {data:banners,error:bannerError}=await db.from("banners").select("id,title,image_url,link_url").eq("is_active",true).order("created_at",{ascending:false});
    if(bannerError) throw bannerError;
    if(Array.isArray(banners)&&banners.length){
-    const host=document.createElement("section");
+    const host=document.getElementById("fabzora-home-banners")||document.createElement("section");
     host.id="fabzora-home-banners";
     host.setAttribute("aria-label","Homepage banners");
-    host.style.cssText="width:min(1240px,calc(100% - 44px));margin:20px auto 0;display:grid;grid-template-columns:1fr;gap:12px";
     banners.forEach(b=>{
      if(!b.image_url)return;
      let imageUrl="";try{const u=new URL(b.image_url);if(["https:","http:"].includes(u.protocol))imageUrl=u.href;}catch{}
      if(!imageUrl)return;
-     const img=document.createElement("img");img.src=imageUrl;img.alt=b.title||"Fabzora banner";img.loading="eager";img.fetchPriority="high";img.decoding="async";img.style.cssText="display:block;width:100%;height:auto;max-height:460px;object-fit:cover;border-radius:14px";
+     const img=document.createElement("img");img.src=imageUrl;img.alt=b.title||"Fabzora banner";img.width=1200;img.height=460;img.loading="eager";img.fetchPriority="high";img.decoding="async";
      let item=img;
-     if(b.link_url){try{const u=new URL(b.link_url,location.href);if(["https:","http:"].includes(u.protocol)){const a=document.createElement("a");a.href=u.href;a.style.cssText="display:block";a.append(img);item=a;}}catch{}}
+     if(b.link_url){try{const u=new URL(b.link_url,location.href);if(["https:","http:"].includes(u.protocol)){const a=document.createElement("a");a.href=u.href;a.style.cssText="display:block;width:100%;height:100%";a.append(img);item=a;}}catch{}}
      host.append(item);
     });
-    const cover=document.getElementById("fabzora-cover");
-    if(cover)cover.before(host);else document.querySelector("main")?.before(host);
-    if(!document.getElementById("fabzora-banner-responsive-style")){const st=document.createElement("style");st.id="fabzora-banner-responsive-style";st.textContent="@media(max-width:640px){#fabzora-home-banners{width:calc(100% - 28px)!important;margin-top:12px!important;gap:8px!important}#fabzora-home-banners img{max-height:240px;border-radius:10px!important}}";document.head.append(st);}
+    if(host.children.length){
+     host.hidden=false;
+     if(!host.isConnected){const cover=document.getElementById("fabzora-cover");if(cover)cover.before(host);else document.querySelector("main")?.before(host);}
+    }
    }
   } catch(e){console.warn("Homepage banners unavailable",e);}
  
