@@ -19,7 +19,8 @@ window.fabzoraSettingsPromise=(async()=>{
     const host=document.getElementById("fabzora-home-banners")||document.createElement("section");
     host.id="fabzora-home-banners";
     host.setAttribute("aria-label","Homepage banners");
-    banners.forEach(b=>{
+    // Show only the newest active homepage banner; keep category links directly below it.
+    banners.slice(0,1).forEach(b=>{
      if(!b.image_url)return;
      let imageUrl="";try{const u=new URL(b.image_url);if(["https:","http:"].includes(u.protocol))imageUrl=u.href;}catch{}
      if(!imageUrl)return;
