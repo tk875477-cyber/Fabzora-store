@@ -46,51 +46,7 @@ window.fabzoraSettingsPromise=(async()=>{
  const phone=String(s.phone||"").replace(/[^+0-9]/g,"");
  const wa=String(s.whatsapp||"").replace(/\D/g,"").replace(/^00/,"").replace(/^0/,"880");
  if(wa)document.querySelectorAll(".fabzora-whatsapp, #checkout-whatsapp-order").forEach(a=>a.href="https://wa.me/"+wa);
- /* Delivery & Payment Partners footer strip */
- const partnerFooterStyle=document.createElement("style");
- partnerFooterStyle.textContent=`
- .fz-partners{width:100%;padding:24px 18px 22px;margin:0 auto;border-top:1px solid #ececec;text-align:center;background:#fff}
- .fz-partners h3{margin:0 0 16px;font:700 13px/1.4 Arial,sans-serif;letter-spacing:1.1px;text-transform:uppercase;color:#252525}
- .fz-partners-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:center;max-width:760px;margin:0 auto}
- .fz-partner{min-width:0;min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:5px;background:#fff}
- .fz-partner img{display:block;width:100%;max-width:142px;height:48px;object-fit:contain}
- .fz-partner-carrybee img{max-width:100px;height:48px}
- .fz-partner-bkash img{max-width:142px;height:48px}
- .fz-partner span{display:block;font:600 10px/1.2 Arial,sans-serif;color:#555;white-space:nowrap}
- @media(max-width:480px){.fz-partners{padding:20px 10px 17px}.fz-partners-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}.fz-partner{min-height:66px}.fz-partner img{max-width:130px;height:44px}.fz-partner-carrybee img{max-width:90px}.fz-partner span{font-size:9px}}
- `;
- document.head.append(partnerFooterStyle);
- document.querySelectorAll(".checkout-footer, footer").forEach(f=>{
-  if(f.querySelector(".fz-partners"))return;
-  const partners=document.createElement("section");partners.className="fz-partners";partners.setAttribute("aria-label","Delivery and payment partners");
-  const heading=document.createElement("h3");heading.textContent="Delivery & Payment Partners";partners.append(heading);
-  const grid=document.createElement("div");grid.className="fz-partners-grid";
-  const logoData=[
-   ["pathao","Pathao","https://pathao.com/wp-content/uploads/2023/10/Pathao-Logo_Horizontal_with_TagLine.png"],
-   ["steadfast","Steadfast","https://steadfast.com.bd/v2/art/hero-kite.svg"],
-   ["carrybee","CarryBee","https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/15/ec/80/15ec8032-8b27-cff1-fdb4-cdf267e1fe1b/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/1200x630wa.png"],
-   ["bkash","bKash","https://gczbd-s3.sgp1.digitaloceanspaces.com/gczbd/public/upload/2023-03-02T08-17-23.008Z-Untitled%20design%20%287%29.png"]
-  ];
-  logoData.forEach(([key,name,src])=>{
-   const item=document.createElement("div");item.className="fz-partner fz-partner-"+key;
-   const img=document.createElement("img");img.src=src;img.alt=name+" logo";img.loading="lazy";img.decoding="async";
-   img.onerror=()=>{img.remove();};
-   const label=document.createElement("span");label.textContent=name;
-   item.append(img,label);grid.append(item);
-  });
-  partners.append(grid);const copyright=f.querySelector(".fz-footer-bottom, .footer-bottom, [class*="footer-bottom"]");if(copyright)f.insertBefore(partners,copyright);else f.append(partners);
- });
- document.querySelectorAll(".checkout-footer, footer").forEach(f=>{
-  if(f.querySelector(".fz-partners"))return;
-  const partners=document.createElement("section");partners.className="fz-partners";partners.setAttribute("aria-label","Delivery and payment partners");
-  const heading=document.createElement("h3");heading.textContent="Delivery & Payment Partners";partners.append(heading);
-  const grid=document.createElement("div");grid.className="fz-partners-grid";
-  [["pathao","Pathao"],["steadfast","steadfast"],["carrybee","Carrybee"],["bkash","bKash"]].forEach(([key,name])=>{
-   const item=document.createElement("div");item.className="fz-partner fz-partner-"+key;
-   const wordmark=document.createElement("span");wordmark.textContent=name;item.append(wordmark);grid.append(item);
-  });
-  partners.append(grid);const copyright=f.querySelector(".fz-footer-bottom, .footer-bottom, [class*=\"footer-bottom\"]");if(copyright)f.insertBefore(partners,copyright);else f.append(partners);
- });
+ /* Partner logos are rendered in the page footer HTML; do not inject duplicates. */
  document.querySelectorAll(".checkout-footer, footer").forEach(f=>{
   if(!s.footerText&&!s.showroom&&!s.about&&!s.email&&!phone)return;
   const section=document.createElement("div");section.className="store-contact-info";
