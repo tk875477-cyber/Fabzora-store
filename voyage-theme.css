@@ -435,3 +435,68 @@ canvas {
  .fz-partners .fz-partners-grid .fz-partner{height:26px!important;min-height:26px!important;max-height:26px!important}
  .fz-partners .fz-partners-grid .fz-partner img{height:20px!important;max-height:20px!important}
 }
+
+
+/* MOBILE REFERENCE LAYOUT: preserve FABZORA branding/content while matching the supplied Voyage mobile proportions. */
+@media (max-width:760px){
+  html,body{width:100%!important;max-width:100%!important;overflow-x:clip!important}
+  body:not(.fabzora-checkout){padding-left:0!important;padding-right:0!important}
+  .site-header.reference-header{
+    width:100%!important;height:64px!important;min-height:64px!important;
+    padding:0 18px!important;box-sizing:border-box!important;
+  }
+  .site-header.reference-header>.brand-lockup{
+    left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
+    max-width:calc(100% - 110px)!important;
+  }
+  #fabzora-home-banners{
+    display:block!important;width:100%!important;max-width:100%!important;
+    aspect-ratio:1200/460!important;height:auto!important;overflow:hidden!important;
+  }
+  #fabzora-home-banners img{
+    display:block!important;width:100%!important;height:auto!important;
+    aspect-ratio:1200/460!important;object-fit:cover!important;
+  }
+  #reference-category-nav{
+    display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;
+    width:100%!important;max-width:100%!important;overflow-x:auto!important;
+    overflow-y:hidden!important;white-space:nowrap!important;
+    padding:10px 16px!important;gap:8px!important;scrollbar-width:none!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+  #reference-category-nav::-webkit-scrollbar{display:none!important}
+  #reference-category-nav .reference-category-link{
+    flex:0 0 auto!important;min-height:44px!important;padding:10px 17px!important;
+    border:1px solid #b98a80!important;border-radius:9px!important;
+    background:transparent!important;font-size:13px!important;white-space:nowrap!important;
+  }
+  #shop-by-category .category-card-grid{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:9px!important;width:100%!important;
+  }
+  #shop-by-category .category-card{
+    width:100%!important;min-width:0!important;aspect-ratio:3/4!important;
+    border-radius:8px!important;overflow:hidden!important;
+  }
+  main.section-wrap,.section-wrap{
+    width:100%!important;max-width:100%!important;padding-left:16px!important;
+    padding-right:16px!important;box-sizing:border-box!important;
+  }
+  #product-grid,.product-grid{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:18px 10px!important;width:100%!important;max-width:100%!important;
+  }
+  #product-grid>.product-card{min-width:0!important;width:100%!important}
+  #product-grid .product-image{width:100%!important;aspect-ratio:4/5!important}
+  .fabzora-bottom-nav{
+    position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+    width:100%!important;max-width:100%!important;z-index:10060!important;
+    display:flex!important;justify-content:space-around!important;
+    padding:8px 5px calc(8px + env(safe-area-inset-bottom,0px))!important;
+    box-sizing:border-box!important;
+  }
+  .fabzora-bottom-item{flex:1 1 20%!important;min-width:0!important}
+  body:not(.fabzora-checkout){padding-bottom:82px!important}
+  .fz-partners-grid .fz-partner{height:28px!important;max-height:28px!important}
+  .fz-partners-grid .fz-partner img{width:auto!important;height:auto!important;max-width:100%!important;max-height:20px!important;object-fit:contain!important}
+}
