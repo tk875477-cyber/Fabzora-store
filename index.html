@@ -120,6 +120,43 @@ html body:not(.fabzora-checkout){padding-top:76px!important}
 }
 </style>
 
+
+<style id="fabzora-footer-partner-size-fix">
+/* Footer partner logos: hard cap image dimensions so global img rules cannot enlarge SVGs. */
+footer .fz-partners,
+.fz-partners{
+  display:block!important;width:100%!important;max-width:100%!important;
+  min-width:0!important;overflow:hidden!important;box-sizing:border-box!important;
+}
+footer .fz-partners-grid,
+.fz-partners-grid{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:4px!important;align-items:center!important;justify-items:center!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  box-sizing:border-box!important;
+}
+footer .fz-partner,
+.fz-partners-grid .fz-partner{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:32px!important;max-height:32px!important;
+  min-width:0!important;overflow:hidden!important;padding:2px 4px!important;
+  box-sizing:border-box!important;
+}
+footer .fz-partner img,
+.fz-partners-grid .fz-partner img{
+  display:block!important;position:static!important;float:none!important;
+  width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;
+  max-width:100%!important;max-height:24px!important;
+  object-fit:contain!important;object-position:center!important;
+  transform:none!important;margin:0 auto!important;
+}
+@media(max-width:640px){
+  footer .fz-partners,.fz-partners{padding:7px 8px!important}
+  footer .fz-partners-grid,.fz-partners-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px!important}
+  footer .fz-partner,.fz-partners-grid .fz-partner{height:28px!important;max-height:28px!important;padding:1px 3px!important}
+  footer .fz-partner img,.fz-partners-grid .fz-partner img{max-height:20px!important}
+}
+</style>
 </head>
 <body>
 <header class="site-header reference-header">
