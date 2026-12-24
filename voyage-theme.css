@@ -505,3 +505,8 @@ canvas {
 /* Increase FABZORA copyright line size for clear footer visibility. */
 .fz-footer-bottom>small{font-size:14px!important;font-weight:600!important;line-height:1.6!important;color:#55534d!important}
 @media(max-width:760px){.fz-footer-bottom>small{font-size:13px!important;line-height:1.6!important}}
+
+
+/* Reduce the footer developer credit name size. */
+.fz-footer-bottom .developer-credit,.fz-footer-bottom .developer-credit a{font-size:9px!important;line-height:1.5!important}
+@media(max-width:760px){.fz-footer-bottom .developer-credit,.fz-footer-bottom .developer-credit a{font-size:8px!important;line-height:1.4!important}}
