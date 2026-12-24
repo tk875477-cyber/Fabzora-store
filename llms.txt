@@ -4,7 +4,6 @@
 
 ## Store
 - Website: https://fabzora.shop/
-- Product details: https://fabzora.shop/product.html
 - Contact: https://fabzora.shop/contact
 - Privacy policy: https://fabzora.shop/privacy
 - Return policy: https://fabzora.shop/return
