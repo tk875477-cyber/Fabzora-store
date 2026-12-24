@@ -418,3 +418,20 @@ canvas {
   .fz-partners-grid .fz-partner{height:30px!important;max-height:30px!important;padding:2px 3px!important}
   .fz-partners-grid .fz-partner img{max-height:22px!important}
 }
+
+
+/* FINAL OVERRIDE: fixed logo boxes prevent intrinsic SVG dimensions from expanding footer. */
+.fz-partners .fz-partners-grid .fz-partner{
+  width:100%!important;height:28px!important;min-height:28px!important;max-height:28px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  overflow:hidden!important;box-sizing:border-box!important;
+}
+.fz-partners .fz-partners-grid .fz-partner img{
+  display:block!important;width:100%!important;height:22px!important;
+  max-width:100%!important;max-height:22px!important;min-width:0!important;min-height:0!important;
+  object-fit:contain!important;object-position:center!important;
+}
+@media(max-width:640px){
+ .fz-partners .fz-partners-grid .fz-partner{height:26px!important;min-height:26px!important;max-height:26px!important}
+ .fz-partners .fz-partners-grid .fz-partner img{height:20px!important;max-height:20px!important}
+}
