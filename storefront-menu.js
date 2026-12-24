@@ -30,7 +30,7 @@
     const action=e.target.closest("[data-menu-action]");
     if(action){const key=action.dataset.menuAction;close();if(key==="home")location.href="./";if(key==="products")document.getElementById("shop")?.scrollIntoView({behavior:"smooth"});if(key==="cart")document.getElementById("cart-open")?.click();return;}
     const category=e.target.closest("[data-menu-category]");
-    if(category){const filter=[...document.querySelectorAll("#filters [data-filter]")].find(b=>b.dataset.filter===category.dataset.menuCategory);close();if(filter){filter.click();document.getElementById("shop")?.scrollIntoView({behavior:"smooth"});}}
+    if(category){const name=String(category.dataset.menuCategory||"").trim();close();if(name){const slug=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");location.href="./collection.html?collection="+encodeURIComponent(slug);}}
   });
   const enhanceCards=()=>{
     grid.querySelectorAll(".product-card").forEach(card=>{
