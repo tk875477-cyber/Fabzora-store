@@ -282,3 +282,85 @@ footer,.checkout-footer{background:var(--fz-ivory)!important;border-color:var(--
   .fabzora-checkout label,.checkout-field{font-size:10px!important}
   .fabzora-checkout input,.fabzora-checkout textarea,.fabzora-checkout select{font-size:12px!important}
 }
+
+
+/* FABZORA MOBILE RESPONSIVE SAFETY FIX — keep the layout within the device viewport and prevent focus zoom. */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+img,
+picture,
+video,
+iframe,
+svg,
+canvas {
+  max-width: 100%;
+}
+
+@media (max-width: 760px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden !important;
+  }
+
+  header,
+  main,
+  section,
+  nav,
+  footer,
+  article,
+  aside,
+  form {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .section-wrap,
+  .checkout-page,
+  .product-page-wrap,
+  .fz-account-page,
+  .fz-account-wrap {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    max-width: 100%;
+  }
+
+  img,
+  picture,
+  video,
+  iframe,
+  canvas {
+    height: auto;
+  }
+
+  /* Keep intentional horizontal scrollers usable inside the page. */
+  .reference-category-nav,
+  #reference-category-nav,
+  .product-thumbnails,
+  .product-page-thumbs {
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+  }
+}
