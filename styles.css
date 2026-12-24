@@ -1622,3 +1622,23 @@ body.fabzora-header-scroll-away .site-header.reference-header{
     white-space:nowrap!important;
   }
 }
+
+
+/* FIX: keep the full storefront header pinned at the top while scrolling */
+html body .site-header.reference-header{
+  position:sticky!important;
+  position:-webkit-sticky!important;
+  top:0!important;
+  z-index:10050!important;
+  margin-top:0!important;
+  transform:none!important;
+  visibility:visible!important;
+}
+html body.fabzora-header-scroll-away .site-header.reference-header{
+  position:sticky!important;
+  top:0!important;
+  z-index:10050!important;
+}
+@media(max-width:760px){
+  html body .site-header.reference-header{position:sticky!important;top:0!important;z-index:10050!important}
+}
