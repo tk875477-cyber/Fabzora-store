@@ -46,6 +46,32 @@ window.fabzoraSettingsPromise=(async()=>{
  const phone=String(s.phone||"").replace(/[^+0-9]/g,"");
  const wa=String(s.whatsapp||"").replace(/\D/g,"").replace(/^00/,"").replace(/^0/,"880");
  if(wa)document.querySelectorAll(".fabzora-whatsapp, #checkout-whatsapp-order").forEach(a=>a.href="https://wa.me/"+wa);
+ /* Delivery & Payment Partners footer strip */
+ const partnerFooterStyle=document.createElement("style");
+ partnerFooterStyle.textContent=`
+ .fz-partners{width:100%;padding:26px 18px 22px;margin:0 auto;border-top:1px solid #ececec;text-align:center;background:#fff}
+ .fz-partners h3{margin:0 0 18px;font:700 13px/1.4 Arial,sans-serif;letter-spacing:1.1px;text-transform:uppercase;color:#252525}
+ .fz-partners-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:center;max-width:760px;margin:0 auto}
+ .fz-partner{min-width:0;min-height:48px;display:flex;align-items:center;justify-content:center;padding:8px 5px;background:#fff}
+ .fz-partner span{display:inline-block;font-family:Arial,Helvetica,sans-serif;font-weight:800;letter-spacing:-.6px;line-height:1.1;white-space:nowrap}
+ .fz-partner-pathao span{font-size:19px;color:#e83e35}
+ .fz-partner-steadfast span{font-size:15px;color:#e43b36;letter-spacing:-.8px}
+ .fz-partner-carrybee span{font-size:16px;color:#f2a900}
+ .fz-partner-bkash span{font-size:21px;color:#d12053;font-style:italic}
+ @media(max-width:480px){.fz-partners{padding:22px 12px 18px}.fz-partners-grid{gap:4px}.fz-partner{min-height:42px;padding:6px 2px}.fz-partner-pathao span{font-size:16px}.fz-partner-steadfast span{font-size:12px}.fz-partner-carrybee span{font-size:13px}.fz-partner-bkash span{font-size:18px}}
+ `;
+ document.head.append(partnerFooterStyle);
+ document.querySelectorAll(".checkout-footer, footer").forEach(f=>{
+  if(f.querySelector(".fz-partners"))return;
+  const partners=document.createElement("section");partners.className="fz-partners";partners.setAttribute("aria-label","Delivery and payment partners");
+  const heading=document.createElement("h3");heading.textContent="Delivery & Payment Partners";partners.append(heading);
+  const grid=document.createElement("div");grid.className="fz-partners-grid";
+  [["pathao","Pathao"],["steadfast","steadfast"],["carrybee","Carrybee"],["bkash","bKash"]].forEach(([key,name])=>{
+   const item=document.createElement("div");item.className="fz-partner fz-partner-"+key;
+   const wordmark=document.createElement("span");wordmark.textContent=name;item.append(wordmark);grid.append(item);
+  });
+  partners.append(grid);f.insertBefore(partners,f.firstChild);
+ });
  document.querySelectorAll(".checkout-footer, footer").forEach(f=>{
   if(!s.footerText&&!s.showroom&&!s.about&&!s.email&&!phone)return;
   const section=document.createElement("div");section.className="store-contact-info";
