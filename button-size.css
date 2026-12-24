@@ -1,4 +1,4 @@
-/* Fabzora: larger storefront purchase buttons across product cards and product details */
+/* FABZORA compact, consistent purchase controls across storefront pages. */
 #product-grid .product-card > .quick-add.shop-now,
 .product-add-cart,
 .product-shop-now,
@@ -7,13 +7,15 @@
 .detail-actions .secondary-detail,
 #checkout-button,
 .checkout-button {
-  min-height: 54px !important;
-  padding: 14px 18px !important;
-  font-size: 15px !important;
-  font-weight: 800 !important;
+  min-height: 44px !important;
+  height: auto !important;
+  padding: 11px 14px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
   line-height: 1.25 !important;
-  letter-spacing: .15px !important;
+  letter-spacing: 0 !important;
   justify-content: center !important;
+  box-sizing: border-box !important;
 }
 #product-grid .product-card > .quick-add.shop-now {
   width: calc(100% - 14px) !important;
@@ -36,24 +38,8 @@
   .detail-actions .secondary-detail,
   #checkout-button,
   .checkout-button {
-    min-height: 56px !important;
-    padding: 15px 12px !important;
-    font-size: 15px !important;
-  }
-}
-
-
-/* Homepage Shop Now: extend button horizontally to both card edges */
-#product-grid .product-card > .quick-add.shop-now{
-  width:calc(100% + 12px)!important;
-  margin-left:-6px!important;
-  margin-right:-6px!important;
-  box-sizing:border-box!important;
-}
-@media(max-width:760px){
-  #product-grid .product-card > .quick-add.shop-now{
-    width:calc(100% + 12px)!important;
-    margin-left:-6px!important;
-    margin-right:-6px!important;
+    min-height: 42px !important;
+    padding: 10px 11px !important;
+    font-size: 11px !important;
   }
 }
