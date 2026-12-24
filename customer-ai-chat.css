@@ -32,3 +32,41 @@
     border-radius:16px!important;
   }
 }
+
+
+/* FINAL CHAT WINDOW SIZE FIX */
+#fz-ai-chat .fz-chat-panel{
+ position:fixed!important;
+ display:none;
+ box-sizing:border-box!important;
+ width:360px!important;
+ min-width:0!important;
+ max-width:calc(100vw - 28px)!important;
+ height:480px!important;
+ min-height:300px!important;
+ max-height:calc(100dvh - 130px)!important;
+ right:14px!important;
+ left:auto!important;
+ top:auto!important;
+ bottom:100px!important;
+ z-index:2147483000!important;
+ flex-direction:column!important;
+ overflow:hidden!important;
+}
+#fz-ai-chat.open .fz-chat-panel{display:flex!important}
+#fz-ai-chat .fz-chat-head,
+#fz-ai-chat .fz-chat-compose,
+#fz-ai-chat .fz-chat-foot{flex:0 0 auto!important;width:100%!important}
+#fz-ai-chat .fz-chat-messages{flex:1 1 auto!important;min-height:0!important;width:100%!important}
+@media(max-width:640px){
+ #fz-ai-chat .fz-chat-panel{
+  width:calc(100vw - 28px)!important;
+  max-width:calc(100vw - 28px)!important;
+  height:460px!important;
+  max-height:calc(100dvh - 120px)!important;
+  min-height:300px!important;
+  right:14px!important;
+  left:auto!important;
+  bottom:94px!important;
+ }
+}
