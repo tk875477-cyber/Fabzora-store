@@ -70,7 +70,7 @@ window.fabzoraSettingsPromise=(async()=>{
    const item=document.createElement("div");item.className="fz-partner fz-partner-"+key;
    const wordmark=document.createElement("span");wordmark.textContent=name;item.append(wordmark);grid.append(item);
   });
-  partners.append(grid);f.insertBefore(partners,f.firstChild);
+  partners.append(grid);const copyright=f.querySelector(".fz-footer-bottom, .footer-bottom, [class*=\"footer-bottom\"]");if(copyright)f.insertBefore(partners,copyright);else f.append(partners);
  });
  document.querySelectorAll(".checkout-footer, footer").forEach(f=>{
   if(!s.footerText&&!s.showroom&&!s.about&&!s.email&&!phone)return;
