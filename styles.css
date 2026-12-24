@@ -1642,3 +1642,38 @@ html body.fabzora-header-scroll-away .site-header.reference-header{
 @media(max-width:760px){
   html body .site-header.reference-header{position:sticky!important;top:0!important;z-index:10050!important}
 }
+
+
+/* FABZORA PRODUCT IMAGE ZOOM: keep the image centered while scaling on mobile. */
+dialog.product-image-zoom[open]{
+  position:fixed!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100dvh!important;
+  max-width:none!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:48px 12px 76px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+dialog.product-image-zoom[open] > img{
+  display:block!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  height:auto!important;
+  max-width:calc(100vw - 24px)!important;
+  max-height:calc(100dvh - 140px)!important;
+  margin:0 auto!important;
+  object-fit:contain!important;
+  transform-origin:50% 50%!important;
+  will-change:transform;
+}
+dialog.product-image-zoom[open] .product-image-zoom-tools{
+  left:50%!important;
+  bottom:18px!important;
+  transform:translateX(-50%)!important;
+}
