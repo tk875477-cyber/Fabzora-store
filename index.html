@@ -94,7 +94,11 @@
       #shop-by-category .category-card{aspect-ratio:3/4!important;}
       #shop-by-category .category-card strong{font-size:11px!important;bottom:10px!important;}
     }
-  </style>
+  
+    /* Reserve the category-card area before Supabase data arrives to reduce CLS. */
+    #shop-by-category .category-card-grid{min-height:clamp(180px,31vw,380px);}
+    @media(max-width:760px){#shop-by-category .category-card-grid{min-height:calc(133.333vw - 40.333px);}}
+</style>
 </head>
 <body>
 <header class="site-header reference-header">

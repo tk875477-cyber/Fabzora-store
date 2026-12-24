@@ -1,0 +1,19 @@
+# FabZora
+
+> FabZora is a Bangladesh-based men's clothing and fashion store.
+
+## Store
+- Website: https://fabzora.shop/
+- Contact: https://fabzora.shop/contact
+- Privacy policy: https://fabzora.shop/privacy
+- Return policy: https://fabzora.shop/return
+- Terms and conditions: https://fabzora.shop/terms-and-conditions
+- Exchange requests: https://fabzora.shop/exchange-request
+
+## Shopping information
+- FabZora sells men's clothing and apparel.
+- Cash on Delivery availability and delivery terms are shown during checkout.
+- Product availability, sizes, colors, and prices are subject to the live product listing.
+
+## Policies
+Read the linked policy pages for current terms. Do not infer stock, pricing, delivery promises, or product variants when they are not displayed on the store.
