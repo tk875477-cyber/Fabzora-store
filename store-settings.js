@@ -23,17 +23,17 @@ window.fabzoraSettingsPromise=(async()=>{
      if(!b.image_url)return;
      let imageUrl="";try{const u=new URL(b.image_url);if(["https:","http:"].includes(u.protocol))imageUrl=u.href;}catch{}
      if(!imageUrl)return;
-     const img=document.createElement("img");img.src=imageUrl;img.alt=b.title||"Fabzora banner";img.width=1200;img.height=460;img.loading="eager";img.fetchPriority="high";img.decoding="async";
+     const img=document.createElement("img");img.src=imageUrl;img.alt=b.title||"Fabzora banner";img.width=1200;img.height=460;img.loading="eager";img.fetchPriority="high";img.decoding="sync";
      let item=img;
      if(b.link_url){try{const u=new URL(b.link_url,location.href);if(["https:","http:"].includes(u.protocol)){const a=document.createElement("a");a.href=u.href;a.style.cssText="display:block;width:100%;height:100%";a.append(img);item=a;}}catch{}}
      host.append(item);
     });
     if(host.children.length){
-     host.hidden=false;
+     host.hidden=false;host.style.display="grid";host.style.visibility="visible";
      if(!host.isConnected){const cover=document.getElementById("fabzora-cover");if(cover)cover.before(host);else document.querySelector("main")?.before(host);}
-    }
+    }else{host.style.display="none";}
    }
-  } catch(e){console.warn("Homepage banners unavailable",e);}
+  } catch(e){const host=document.getElementById("fabzora-home-banners");if(host)host.style.display="none";console.warn("Homepage banners unavailable",e);}
  
  }
  const safeUrl=v=>{try{const u=new URL(v);return ["https:","http:"].includes(u.protocol)?u.href:"";}catch{return "";}};
