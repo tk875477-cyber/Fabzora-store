@@ -19,7 +19,7 @@ window.fabzoraSettingsPromise=(async()=>{
      if(!b.image_url)return;
      let imageUrl="";try{const u=new URL(b.image_url);if(["https:","http:"].includes(u.protocol))imageUrl=u.href;}catch{}
      if(!imageUrl)return;
-     const img=document.createElement("img");img.src=imageUrl;img.alt=b.title||"Fabzora banner";img.loading="eager";img.decoding="async";img.style.cssText="display:block;width:100%;height:auto;max-height:460px;object-fit:cover;border-radius:14px";
+     const img=document.createElement("img");img.src=imageUrl;img.alt=b.title||"Fabzora banner";img.loading="eager";img.fetchPriority="high";img.decoding="async";img.style.cssText="display:block;width:100%;height:auto;max-height:460px;object-fit:cover;border-radius:14px";
      let item=img;
      if(b.link_url){try{const u=new URL(b.link_url,location.href);if(["https:","http:"].includes(u.protocol)){const a=document.createElement("a");a.href=u.href;a.style.cssText="display:block";a.append(img);item=a;}}catch{}}
      host.append(item);
