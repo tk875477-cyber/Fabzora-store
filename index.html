@@ -130,10 +130,25 @@ html body:not(.fabzora-checkout){padding-top:76px!important}
     #fabzora-home-banners img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:1200/460;object-fit:cover;border-radius:0!important;margin:0!important;padding:0!important}
     @media(max-width:640px){.site-header.reference-header + #fabzora-home-banners{width:100%!important;margin:0!important;padding:0!important;gap:0!important}#fabzora-home-banners img{border-radius:0!important}}
   </style>
-  <nav class="reference-category-nav" id="reference-category-nav" aria-label="Shop categories"><button type="button" class="reference-category-link active" data-category-nav="All">All</button></nav>
-
   <div id="fabzora-cover" hidden style="max-width:1240px;margin:24px auto 0;padding:0 22px"><img id="fabzora-cover-image" alt="FabZora collection cover" style="display:block;width:100%;max-height:360px;object-fit:cover;border-radius:18px"></div>
   <style>@media(max-width:640px){#fabzora-cover{margin-top:14px!important;padding:0 14px!important}#fabzora-cover img{max-height:210px;border-radius:12px!important}}</style>
+  <nav class="reference-category-nav" id="reference-category-nav" aria-label="Shop categories"><button type="button" class="reference-category-link active" data-category-nav="All">All</button></nav>
+
+
+
+  <style id="fabzora-home-layout-order">
+    /* Homepage order: fixed header > full-bleed banner > category links > Shop by Category */
+    #fabzora-home-banners{display:block!important;width:100%!important;margin:0!important;padding:0!important;min-height:0!important;line-height:0!important}
+    #fabzora-home-banners:empty{display:none!important}
+    #fabzora-home-banners img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:cover!important;aspect-ratio:1200/460!important;border-radius:0!important;margin:0!important}
+    #fabzora-cover:not([hidden]){display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;line-height:0!important}
+    #fabzora-cover img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:1200/460!important;object-fit:cover!important;border-radius:0!important;margin:0!important;padding:0!important}
+    #reference-category-nav{display:flex!important;position:relative!important;width:100%!important;min-height:44px!important;margin:0!important;padding:8px 4%!important;align-items:center!important;justify-content:center!important;gap:26px!important;overflow-x:auto!important;white-space:nowrap!important;background:#fbf8ed!important;border-bottom:1px solid #dedbd2!important}
+    #reference-category-nav .reference-category-link{flex:0 0 auto!important;border:0!important;background:transparent!important;padding:7px 4px!important;font-size:12px!important;font-weight:600!important;color:#24231f!important}
+    #reference-category-nav .reference-category-link.active{border-bottom:2px solid #24231f!important}
+    #shop-by-category{margin-top:0!important;padding-top:0!important}
+    @media(max-width:760px){#reference-category-nav{justify-content:flex-start!important;gap:22px!important;min-height:42px!important;padding:6px 4%!important}#reference-category-nav .reference-category-link{font-size:12px!important}}
+  </style>
   <main class="section-wrap" style="padding-top:28px;min-height:75vh">
     <section class="collection" id="shop">
       <section class="reference-section" id="shop-by-category">
