@@ -19,6 +19,43 @@
   <script src="./customer-ai-chat.js?v=6" defer></script>
   <link rel="stylesheet" href="./voyage-theme.css?v=2">
 
+
+<style id="fabzora-footer-partner-size-fix">
+/* Footer partner logos: hard cap image dimensions so global img rules cannot enlarge SVGs. */
+footer .fz-partners,
+.fz-partners{
+  display:block!important;width:100%!important;max-width:100%!important;
+  min-width:0!important;overflow:hidden!important;box-sizing:border-box!important;
+}
+footer .fz-partners-grid,
+.fz-partners-grid{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:4px!important;align-items:center!important;justify-items:center!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  box-sizing:border-box!important;
+}
+footer .fz-partner,
+.fz-partners-grid .fz-partner{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:32px!important;max-height:32px!important;
+  min-width:0!important;overflow:hidden!important;padding:2px 4px!important;
+  box-sizing:border-box!important;
+}
+footer .fz-partner img,
+.fz-partners-grid .fz-partner img{
+  display:block!important;position:static!important;float:none!important;
+  width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;
+  max-width:100%!important;max-height:24px!important;
+  object-fit:contain!important;object-position:center!important;
+  transform:none!important;margin:0 auto!important;
+}
+@media(max-width:640px){
+  footer .fz-partners,.fz-partners{padding:7px 8px!important}
+  footer .fz-partners-grid,.fz-partners-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px!important}
+  footer .fz-partner,.fz-partners-grid .fz-partner{height:28px!important;max-height:28px!important;padding:1px 3px!important}
+  footer .fz-partner img,.fz-partners-grid .fz-partner img{max-height:20px!important}
+}
+</style>
 </head>
 <body class="fabzora-product">
 <header class="site-header reference-header"><a class="brand brand-lockup" href="./" aria-label="FabZora home"><svg class="fabzora-mark" viewBox="0 0 512 320" aria-hidden="true"><path d="M30 292 112 125C137 75 177 50 238 47L482 35C464 78 438 96 399 98L238 108C197 111 176 130 157 169L105 270C87 298 61 305 30 292Z"/><path d="M153 294 207 190C229 149 260 135 307 133L438 126C421 160 399 177 365 179L309 182C280 184 264 197 250 225L216 290Z"/><path d="M276 289 302 255C316 237 335 230 360 229L411 226C396 265 374 284 340 287Z"/></svg><span>FabZora</span></a><a class="fz-header-account" href="./account.html" aria-label="Login or My Account">Login</a></header>
