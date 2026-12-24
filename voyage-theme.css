@@ -500,3 +500,8 @@ canvas {
   .fz-partners-grid .fz-partner{height:28px!important;max-height:28px!important}
   .fz-partners-grid .fz-partner img{width:auto!important;height:auto!important;max-width:100%!important;max-height:20px!important;object-fit:contain!important}
 }
+
+
+/* Increase FABZORA copyright line size for clear footer visibility. */
+.fz-footer-bottom>small{font-size:14px!important;font-weight:600!important;line-height:1.6!important;color:#55534d!important}
+@media(max-width:760px){.fz-footer-bottom>small{font-size:13px!important;line-height:1.6!important}}
