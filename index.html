@@ -135,6 +135,14 @@ html body:not(.fabzora-checkout){padding-top:76px!important}
 
 
 
+  <style id="fabzora-remove-homepage-gaps">
+    /* Remove unintended vertical gaps in the homepage stack. */
+    html body:not(.fabzora-checkout){margin-top:0!important}
+    html body:not(.fabzora-checkout) .site-header.reference-header{margin-bottom:0!important}
+    html body:not(.fabzora-checkout) #fabzora-home-banners{margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important}
+    html body:not(.fabzora-checkout) #reference-category-nav{margin-top:0!important;margin-bottom:0!important}
+    html body:not(.fabzora-checkout) main.section-wrap{padding-top:0!important;margin-top:0!important}
+  </style>
   <style id="fabzora-home-layout-order">
     /* Homepage order: fixed header > full-bleed banner > category links > Shop by Category */
     #fabzora-home-banners{width:100%!important;aspect-ratio:1200/460!important;margin:0!important;padding:0!important;min-height:0!important;line-height:0!important}
@@ -146,7 +154,7 @@ html body:not(.fabzora-checkout){padding-top:76px!important}
     #shop-by-category{margin-top:0!important;padding-top:0!important}
     @media(max-width:760px){#reference-category-nav{justify-content:flex-start!important;gap:22px!important;min-height:42px!important;padding:6px 4%!important}#reference-category-nav .reference-category-link{font-size:12px!important}}
   </style>
-  <main class="section-wrap" style="padding-top:28px;min-height:75vh">
+  <main class="section-wrap" style="padding-top:0!important;margin-top:0!important;min-height:75vh">
     <section class="collection" id="shop">
       <section class="reference-section" id="shop-by-category">
         <div class="reference-heading"><h2>SHOP BY CATEGORY</h2></div>
