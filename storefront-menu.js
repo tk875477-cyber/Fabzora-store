@@ -13,11 +13,11 @@
   searchInput.addEventListener("keydown",e=>{if(e.key==="Enter"&&searchInput.value.trim())location.href="./index.html?search="+encodeURIComponent(searchInput.value.trim());if(e.key==="Escape"){searchInput.classList.remove("is-open");searchInput.blur();}});
 
   const shade=document.createElement("div");shade.className="menu-shade";
-  const drawer=document.createElement("aside");drawer.className="category-drawer";drawer.setAttribute("aria-label","Store menu");drawer.setAttribute("aria-hidden","true");drawer.inert=true;
+  const drawer=document.createElement("aside");drawer.className="category-drawer";drawer.setAttribute("aria-label","Store menu");drawer.inert=true;
   drawer.innerHTML='<div class="category-drawer-head"><a class="brand" href="./">fabzora<span>.</span></a><button class="category-drawer-close" type="button" aria-label="Close menu">×</button></div><nav class="category-drawer-body"><p class="category-drawer-label">MENU</p><button class="category-drawer-link" data-menu-action="home">Home <span>›</span></button><button class="category-drawer-link" data-menu-action="products">Products <span>›</span></button><button class="category-drawer-link" data-menu-action="cart">Cart <span>›</span></button><p class="category-drawer-label">SHOP BY CATEGORY</p><div class="category-drawer-categories" id="drawer-categories"><p class="category-loading">Loading categories…</p></div><p class="category-drawer-label">INFORMATION</p><a class="category-drawer-link" href="tel:09611332822">Contact <span>›</span></a></nav>';
   document.body.append(shade,drawer);
   const close=()=>{shade.classList.remove("is-open");drawer.classList.remove("is-open");drawer.setAttribute("aria-hidden","true");drawer.inert=true;toggle.setAttribute("aria-expanded","false");toggle.focus();if(!header.querySelector(".header-name-search.is-open"))document.body.classList.remove("fabzora-header-scroll-away");};
-  const open=()=>{document.body.classList.add("fabzora-header-scroll-away");shade.classList.add("is-open");drawer.classList.add("is-open");drawer.inert=false;drawer.setAttribute("aria-hidden","false");toggle.setAttribute("aria-expanded","true");drawer.querySelector(".category-drawer-close")?.focus();};
+  const open=()=>{document.body.classList.add("fabzora-header-scroll-away");shade.classList.add("is-open");drawer.classList.add("is-open");drawer.inert=false;toggle.setAttribute("aria-expanded","true");drawer.querySelector(".category-drawer-close")?.focus();};
   toggle.addEventListener("click",open);shade.addEventListener("click",close);drawer.querySelector(".category-drawer-close").addEventListener("click",close);
   const categoryBox=drawer.querySelector("#drawer-categories");
   const paintCategories=()=>{
