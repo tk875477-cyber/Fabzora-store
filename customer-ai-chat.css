@@ -10,3 +10,25 @@
 #fz-ai-chat .fz-chat-teaser small{font-size:10px!important;line-height:1.3!important;margin-top:3px!important}
 #fz-ai-chat .fz-chat-panel{bottom:56px!important}
 @media(max-width:640px){#fz-ai-chat{right:10px!important;bottom:58px!important}#fz-ai-chat .fz-chat-toggle{width:43px!important;height:43px!important}#fz-ai-chat .fz-chat-toggle svg{width:25px!important;height:25px!important}#fz-ai-chat .fz-chat-teaser{bottom:51px!important;width:190px!important}#fz-ai-chat .fz-chat-panel{bottom:53px!important}}
+
+
+/* FIX: anchor the open chat panel to the viewport, not the zero-height launcher wrapper. */
+#fz-ai-chat .fz-chat-panel{
+  position:fixed!important;
+  right:12px!important;
+  bottom:116px!important;
+  width:min(390px,calc(100vw - 24px))!important;
+  height:min(620px,calc(100dvh - 136px))!important;
+  max-height:calc(100dvh - 136px)!important;
+  z-index:100000!important;
+}
+@media(max-width:640px){
+  #fz-ai-chat .fz-chat-panel{
+    right:10px!important;
+    bottom:110px!important;
+    width:calc(100vw - 20px)!important;
+    height:min(620px,calc(100dvh - 125px))!important;
+    max-height:calc(100dvh - 125px)!important;
+    border-radius:16px!important;
+  }
+}
