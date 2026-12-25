@@ -217,12 +217,15 @@ function renderOrders(){
     (canShip?'<button type="button" class="order-action ship" data-order-action="ship" data-id="'+esc(o.id)+'">Mark Shipped</button>':'')+
     (canSendPathao?'<button type="button" class="order-action ship" data-order-action="send-pathao" data-id="'+esc(o.id)+'">Send to Pathao</button>':'')+
     (o.tracking_id&&String(o.courier||"").toLowerCase()==="pathao"?'<span class="order-status">Pathao ID: '+esc(o.tracking_id)+'</span>':'')+
-    '<button type="button" class="order-action copy" data-order-action="copy" data-id="'+esc(o.id)+'">▢ Copy Address</button>'+
-    '<button type="button" class="order-action print" data-order-action="print" data-id="'+esc(o.id)+'">Print Invoice</button>'+
+    '<a class="order-action call" href="tel:'+esc(phone)+'">Call</a>'+
+    '<a class="order-action sms" href="sms:'+esc(phone)+'">SMS</a>'+
+    '<button type="button" class="order-action copy" data-order-action="copy" data-id="'+esc(o.id)+'">Copy Address</button>'+
+    '<button type="button" class="order-action print" data-order-action="print" data-id="'+esc(o.id)+'">Invoice</button>'+
+    (status!=="cancelled"&&status!=="delivered"?'<button type="button" class="order-action cancel" data-order-action="cancel" data-id="'+esc(o.id)+'">Cancel</button>':'')+
 
    '</div></article>';
  }).join("");
- box.innerHTML='<div class="orders-desktop-table"><div class="orders-table-scroll"><table class="orders-table"><thead><tr><th>Order & Time</th><th>Customer & Phone</th><th>Area</th><th>Items</th><th>Total & Pay</th><th>Status</th><th>Actions</th></tr></thead><tbody>'+desktopRows+'</tbody></table></div></div><div class="orders-mobile-cards">'+mobileCards+'</div>';
+ box.innerHTML='<div class="orders-mobile-cards orders-expanded-cards">'+mobileCards+'</div>';
 }
 async function loadOrders(){
  const box=document.getElementById("orders-list");if(!box)return;
@@ -295,8 +298,8 @@ document.getElementById("orders-list")?.addEventListener("click",async e=>{
  win.document.write('<!doctype html><html><head><title>FabZora Invoice</title><style>body{font:15px Arial;padding:35px;color:#20252a}h1{margin:0;color:#174e5a}small{color:#777}.row{display:flex;justify-content:space-between;margin:18px 0}table{width:100%;border-collapse:collapse;margin-top:25px}td,th{text-align:left;padding:12px;border-bottom:1px solid #ddd}.total{text-align:right;font-size:22px;font-weight:bold;margin-top:24px}</style></head><body><h1>FabZora</h1><small>Order Invoice</small><div class="row"><b>#'+esc(order.order_no||order.id)+'</b><span>'+esc(orderTime(order.created_at))+'</span></div><p><b>'+esc(order.customer_name||"")+'</b><br>'+esc(order.phone||"")+'<br>'+esc([order.address,order.district].filter(Boolean).join(", "))+'</p><table><thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead><tbody>'+itemRows+'</tbody></table><div class="total">Total: '+money(total)+'</div><p>Payment: '+esc(order.payment_method||"COD")+'</p><script>window.onload=()=>window.print()<\\/script></body></html>');
  win.document.close();return;
  }
- const next=action==="confirm"?"confirmed":action==="ship"?"shipped":null;if(!next)return;
- if(!confirm("Order status "+next+" করবেন?"))return;
+ const next=action==="confirm"?"confirmed":action==="ship"?"shipped":action==="cancel"?"cancelled":null;if(!next)return;
+ if(!confirm(action==="cancel"?"এই অর্ডারটি Cancel করবেন?":"Order status "+next+" করবেন?"))return;
  b.disabled=true;
  const{error}=await db.from("orders").update({status:next}).eq("id",order.id);
  if(error){alert("স্ট্যাটাস পরিবর্তন হয়নি: "+error.message);b.disabled=false;return;}
