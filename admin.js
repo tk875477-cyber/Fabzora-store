@@ -157,6 +157,7 @@ form.elements.photos.addEventListener("change",()=>{const files=Array.from(form.
 list.addEventListener("click",async e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(edit){const p=products.find(x=>x.id===Number(edit.dataset.edit));if(!p)return;for(const[k,v]of Object.entries({id:p.id,name:p.name,category:p.category,price:p.price,is_active:String(p.is_active),sale_price:p.sale_price,description:p.description,sizes:p.sizes.join(", "),colors:p.colors.join(", "),stock_quantity:p.stock_quantity,image:p.image}))if(form.elements[k])form.elements[k].value=v??"";currentImages=p.images.slice();currentColorImages={...p.colorImages};renderColorImageFields();form.elements.photos.value="";document.getElementById("photo-preview").innerHTML=currentImages.map(src=>'<img src="'+src+'" alt="Current product photo">').join("");form.hidden=false;form.scrollIntoView({behavior:"smooth",block:"start"});}if(del&&confirm("Delete this product?")){const{error}=await db.from("products").delete().eq("id",Number(del.dataset.delete));if(error){alert("Delete failed: "+error.message);return;}await loadProducts();}});
 
 (async()=>{if(!db){showMessage(loginMessage,"Database client failed to load. Refresh this page.");return;}try{const{data,error}=await db.auth.getSession();if(error)throw error;await checkAdmin(data.session);}catch(error){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"Session check failed: "+(error?.message||String(error)));}db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){activeAdminUid=null;loginPanel.hidden=false;adminContent.hidden=true;return;}if(event==="SIGNED_IN"||event==="INITIAL_SESSION"||event==="TOKEN_REFRESHED")checkAdmin(session);});window.setInterval(()=>{if(!adminContent.hidden)loadVisitorAnalytics();},15000);})();
+
 // Pathao Developer API credentials: stored server-side only.
 const pathaoForm=document.getElementById("pathao-api-form");
 async function pathaoApiRequest(payload={}){
@@ -468,3 +469,47 @@ document.getElementById("dashboard-search")?.addEventListener("input",refreshFab
 document.getElementById("dashboard-pending-alert")?.addEventListener("click",()=>{showAdminPage("orders");document.querySelector('[data-order-filter="pending"]')?.click();});
 document.getElementById("admin-theme-toggle")?.addEventListener("click",()=>{document.body.classList.toggle("fabzora-dark");try{localStorage.setItem("fabzora-admin-theme",document.body.classList.contains("fabzora-dark")?"dark":"light");}catch(e){}refreshFabzoraDashboard();});
 try{if(localStorage.getItem("fabzora-admin-theme")==="dark")document.body.classList.add("fabzora-dark");}catch(e){}
+
+})();
+
+
+/* Persistent desktop sidebar + mobile slide-out menu. Keeps all existing page modules intact. */
+(function(){
+ const root=document.getElementById("admin-content");
+ const dashboard=root?.querySelector(':scope > [data-view="dashboard"]');
+ const oldLayout=dashboard?.querySelector(".admin-layout");
+ const sidebar=oldLayout?.querySelector(".sidebar");
+ const dashboardMain=oldLayout?.querySelector(".admin-main");
+ if(!root||!dashboard||!oldLayout||!sidebar||!dashboardMain)return;
+ oldLayout.replaceWith(dashboardMain);
+ const pages=Array.from(root.querySelectorAll(':scope > .admin-page'));
+ const shell=document.createElement("div");
+ shell.className="admin-shell";
+ const pageArea=document.createElement("div");
+ pageArea.className="admin-pages";
+ pages.forEach(page=>pageArea.appendChild(page));
+ shell.append(sidebar,pageArea);
+ root.appendChild(shell);
+ const toggle=document.getElementById("mobile-menu-toggle");
+ const backdrop=document.createElement("button");
+ backdrop.type="button";
+ backdrop.id="admin-mobile-menu-backdrop";
+ backdrop.className="admin-mobile-menu-backdrop";
+ backdrop.setAttribute("aria-label","Close menu");
+ root.appendChild(backdrop);
+ const close=()=>{
+  document.body.classList.remove("admin-menu-open");
+  toggle?.setAttribute("aria-expanded","false");
+ };
+ const open=()=>{
+  document.body.classList.add("admin-menu-open");
+  toggle?.setAttribute("aria-expanded","true");
+ };
+ toggle?.addEventListener("click",()=>document.body.classList.contains("admin-menu-open")?close():open());
+ backdrop.addEventListener("click",close);
+ sidebar.addEventListener("click",e=>{
+  if(e.target.closest("[data-page]"))close();
+ });
+ document.querySelector("[data-admin-home]")?.addEventListener("click",close);
+ window.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+})();
