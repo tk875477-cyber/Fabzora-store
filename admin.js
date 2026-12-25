@@ -177,15 +177,28 @@ function renderOrders(){
  document.getElementById("order-count").textContent=String(fabOrders.length);
  document.getElementById("revenue-total").textContent=money(fabOrders.filter(o=>String(o.status||"").toLowerCase()!=="cancelled").reduce((n,o)=>n+Number(o.total??o.total_amount??0),0));
  if(!visible.length){box.innerHTML='<div class="orders-empty"><strong>No orders found</strong><p>'+(fabOrders.length?"এই ফিল্টারে কোনো অর্ডার নেই।":"এখনো কোনো কাস্টমার অর্ডার নেই।")+'</p></div>';return;}
- box.innerHTML=visible.map(o=>{
+ const statusOptions=orderFilterDefs.filter(x=>x[0]!=="all");
+ const desktopRows=visible.map(o=>{
+  const status=String(o.status||"pending").toLowerCase(),items=orderItems(o);
+  const total=Number(o.total??o.total_amount??0),phone=String(o.phone||""),area=orderArea(o);
+  const itemText=items.map(i=>(i.product_name||i.name||"Product")+" × "+Number(i.quantity||1)+([i.color,i.size].filter(Boolean).length?" ("+[i.color,i.size].filter(Boolean).join(", ")+")":"")).join(" · ");
+  const options=statusOptions.map(x=>'<option value="'+x[0]+'" '+(status===x[0]?"selected":"")+'>'+x[1]+'</option>').join("");
+  const action=status==="pending"?'<button type="button" class="order-action confirm" data-order-action="confirm" data-id="'+esc(o.id)+'">Confirm</button>':status==="confirmed"&&!o.tracking_id?'<button type="button" class="order-action ship" data-order-action="send-pathao" data-id="'+esc(o.id)+'">Send to Pathao</button>':'';
+  return '<tr><td><strong>#'+esc(o.order_no||("FBZ-"+o.id))+'</strong><small>'+esc(orderTime(o.created_at))+'</small></td>'+
+   '<td><strong>'+esc(o.customer_name||"Customer")+'</strong><a href="tel:'+esc(phone)+'">'+esc(phone||"—")+'</a></td>'+
+   '<td>'+esc(area)+'<small>'+esc(orderAddressDisplay(o)||o.district||"—")+'</small></td>'+
+   '<td class="orders-table-items">'+esc(itemText||"—")+'</td>'+
+   '<td><strong>'+money(total)+'</strong><small>'+esc(String(o.payment_method||"COD").toUpperCase())+' · '+esc(o.payment_status||"Unpaid")+'</small></td>'+
+   '<td><select class="orders-table-status status-'+esc(status)+'" data-order-status="'+esc(o.id)+'" aria-label="Update order status">'+options+'</select></td>'+
+   '<td class="orders-table-actions">'+action+'<a class="orders-call" href="tel:'+esc(phone)+'">Call</a><button type="button" class="order-action details" data-order-action="details" data-id="'+esc(o.id)+'">Details</button></td></tr>';
+ }).join("");
+ const mobileCards=visible.map(o=>{
   const status=String(o.status||"pending").toLowerCase(),items=orderItems(o);
   const total=Number(o.total??o.total_amount??0),delivery=orderDelivery(o),discount=Number(o.discount_amount||0);
-  const subtotal=Math.max(0,total-delivery+discount),address=[o.address,o.district].filter(Boolean).join(", ");
-  const area=orderArea(o),phone=String(o.phone||""),displayAddress=orderAddressDisplay(o);
+  const phone=String(o.phone||""),area=orderArea(o),displayAddress=orderAddressDisplay(o);
   const itemHtml=items.map(i=>{
    const qty=Number(i.quantity||1),price=Number(i.price||0),name=i.product_name||i.name||"Product";
-   const variant=[i.color,i.size].filter(Boolean).join(", ");
-   const image=orderProductImage(i);
+   const variant=[i.color,i.size].filter(Boolean).join(", "),image=orderProductImage(i);
    return '<div class="order-product">'+(image?'<img class="order-product-image" src="'+esc(image)+'" alt="'+esc(name)+'" loading="lazy">':'<div class="order-product-placeholder">F</div>')+
     '<div class="order-product-info"><strong>'+esc(name)+(variant?' ('+esc(variant)+')':'')+' × '+qty+'</strong></div><b>'+money(price*qty)+'</b></div>';
   }).join("");
@@ -195,7 +208,7 @@ function renderOrders(){
    '<div class="order-card-head"><div class="order-heading-left"><strong class="order-number">#'+esc(o.order_no||("FBZ-"+o.id))+'</strong><span class="order-status status-'+esc(status)+'">'+(status==="pending"?'● ':'')+esc(orderStatusLabel(status))+'</span></div><time class="order-time">'+esc(orderTime(o.created_at))+'</time></div>'+
    '<div class="order-customer"><strong>'+esc(o.customer_name||"Customer name unavailable")+'</strong></div>'+
    '<a class="order-phone" href="tel:'+esc(phone)+'">♧ '+esc(phone||"Phone unavailable")+'</a>'+
-   '<div class="order-address"><span class="order-pin">♧</span><span>'+esc(displayAddress||address||"Address unavailable")+' ('+esc(area)+')</span></div>'+
+   '<div class="order-address"><span class="order-pin">♧</span><span>'+esc(displayAddress||[o.address,o.district].filter(Boolean).join(", ")||"Address unavailable")+' ('+esc(area)+')</span></div>'+
    '<div class="order-items">'+itemHtml+'</div>'+
    '<div class="order-costs"><div><span>Delivery Charge ('+esc(area)+')</span><span>'+money(delivery)+'</span></div>'+(discount?'<div><span>Discount</span><span>−'+money(discount)+'</span></div>':'')+'</div>'+
    '<div class="order-grand-total">Total: '+money(total)+' <span>('+esc(payment==="COD"?"Cash on Delivery":payment)+')</span></div>'+
@@ -207,9 +220,9 @@ function renderOrders(){
     '<button type="button" class="order-action copy" data-order-action="copy" data-id="'+esc(o.id)+'">▢ Copy Address</button>'+
     '<button type="button" class="order-action print" data-order-action="print" data-id="'+esc(o.id)+'">Print Invoice</button>'+
     '<button type="button" class="order-action more" data-order-action="details" data-id="'+esc(o.id)+'" aria-label="More options">•••</button>'+
-   '</div>'+
-  '</article>';
+   '</div></article>';
  }).join("");
+ box.innerHTML='<div class="orders-desktop-table"><div class="orders-table-scroll"><table class="orders-table"><thead><tr><th>Order & Time</th><th>Customer & Phone</th><th>Area</th><th>Items</th><th>Total & Pay</th><th>Status</th><th>Actions</th></tr></thead><tbody>'+desktopRows+'</tbody></table></div></div><div class="orders-mobile-cards">'+mobileCards+'</div>';
 }
 async function loadOrders(){
  const box=document.getElementById("orders-list");if(!box)return;
