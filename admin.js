@@ -196,36 +196,39 @@ function renderOrders(){
   const status=String(o.status||"pending").toLowerCase(),items=orderItems(o);
   const total=Number(o.total??o.total_amount??0),delivery=orderDelivery(o),discount=Number(o.discount_amount||0);
   const phone=String(o.phone||""),area=orderArea(o),displayAddress=orderAddressDisplay(o);
+  const subtotal=items.reduce((sum,i)=>sum+Number(i.price||0)*Number(i.quantity||1),0);
+  const dateText=o.created_at?new Date(o.created_at).toLocaleString("bn-BD",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"";
   const itemHtml=items.map(i=>{
    const qty=Number(i.quantity||1),price=Number(i.price||0),name=i.product_name||i.name||"Product";
-   const variant=[i.color,i.size].filter(Boolean).join(", "),image=orderProductImage(i);
-   return '<div class="order-product">'+(image?'<img class="order-product-image" src="'+esc(image)+'" alt="'+esc(name)+'" loading="lazy">':'<div class="order-product-placeholder">F</div>')+
-    '<div class="order-product-info"><strong>'+esc(name)+(variant?' ('+esc(variant)+')':'')+' × '+qty+'</strong></div><b>'+money(price*qty)+'</b></div>';
+   const variant=[i.color,i.size].filter(Boolean).join(" · "),image=orderProductImage(i);
+   return '<div class="product-row">'+(image?'<img class="product-thumb" src="'+esc(image)+'" alt="'+esc(name)+'" loading="lazy">':'<div class="product-thumb product-thumb-empty">F</div>')+
+    '<div><div class="product-name">'+esc(name)+'</div><div class="product-meta">'+(variant?esc(variant)+' · ':'')+'Qty: '+qty+'</div><div class="product-meta">'+money(price)+' × '+qty+'</div></div></div>';
   }).join("");
   const canConfirm=status==="pending",canShip=status==="confirmed",canSendPathao=status==="confirmed"&&!o.tracking_id;
   const payment=String(o.payment_method||"COD").toUpperCase();
+  const customerEmail=o.email||o.customer_email||o.email_address||"";
   return '<article class="order-card" data-order-card="'+esc(o.id)+'">'+
-   '<div class="order-card-head"><div class="order-heading-left"><strong class="order-number">#'+esc(o.order_no||("FBZ-"+o.id))+'</strong><span class="order-status status-'+esc(status)+'">'+(status==="pending"?'● ':'')+esc(orderStatusLabel(status))+'</span></div><time class="order-time">'+esc(orderTime(o.created_at))+'</time></div>'+
-   '<div class="order-customer"><strong>'+esc(o.customer_name||"Customer name unavailable")+'</strong></div>'+
-   '<a class="order-phone" href="tel:'+esc(phone)+'">♧ '+esc(phone||"Phone unavailable")+'</a>'+
-   '<div class="order-address"><span class="order-pin">♧</span><span>'+esc(displayAddress||[o.address,o.district].filter(Boolean).join(", ")||"Address unavailable")+' ('+esc(area)+')</span></div>'+
-   '<div class="order-items">'+itemHtml+'</div>'+
-   '<div class="order-costs"><div><span>Delivery Charge ('+esc(area)+')</span><span>'+money(delivery)+'</span></div>'+(discount?'<div><span>Discount</span><span>−'+money(discount)+'</span></div>':'')+'</div>'+
-   '<div class="order-grand-total">Total: '+money(total)+' <span>('+esc(payment==="COD"?"Cash on Delivery":payment)+')</span></div>'+
+   '<div class="order-head"><div><div class="order-id">#'+esc(o.order_no||("FBZ-"+o.id))+' <span class="order-source">· Website Order</span></div><div class="order-date">'+esc(dateText)+'</div></div><span class="status '+(status==="confirmed"||status==="shipped"||status==="delivered"?"confirmed":status==="cancelled"?"cancelled":"")+'">'+esc(orderStatusLabel(status).toUpperCase())+'</span></div>'+
+   '<div class="order-grid">'+
+    '<div><div class="info-label">CUSTOMER DETAILS</div><div class="info-value">'+esc(o.customer_name||"Customer name unavailable")+'</div><div class="info-value">☎ <a href="tel:'+esc(phone)+'">'+esc(phone||"Phone unavailable")+'</a></div>'+(customerEmail?'<div class="info-value">✉ '+esc(customerEmail)+'</div>':'')+'</div>'+
+    '<div><div class="info-label">DELIVERY ADDRESS</div><div class="info-value">'+esc(displayAddress||[o.address,o.district].filter(Boolean).join(", ")||"Address unavailable")+'</div><div class="product-meta">'+esc(area)+' · '+esc(payment)+'</div></div>'+
+    '<div><div class="info-label">ORDERED PRODUCTS</div>'+(itemHtml||'<div class="product-meta">কোনো পণ্যের তথ্য পাওয়া যায়নি</div>')+'</div>'+
+    '<div><div class="info-label">PAYMENT SUMMARY</div><div class="money"><span>Subtotal</span><b>'+money(subtotal)+'</b></div><div class="money"><span>Delivery</span><b>'+money(delivery)+'</b></div><div class="money"><span>Coupon / Discount</span><b>−'+money(discount)+'</b></div><div class="money total"><span>Total COD</span><b>'+money(total)+'</b></div></div>'+
+   '</div>'+
    '<div class="order-actions">'+
-    '<button type="button" class="order-action confirm" data-order-action="confirm" data-id="'+esc(o.id)+'" '+(!canConfirm?'disabled':'')+'>Confirm</button>'+
-    (canShip?'<button type="button" class="order-action ship" data-order-action="ship" data-id="'+esc(o.id)+'">Mark Shipped</button>':'')+
-    (canSendPathao?'<button type="button" class="order-action ship" data-order-action="send-pathao" data-id="'+esc(o.id)+'">Send to Pathao</button>':'')+
-    (o.tracking_id&&String(o.courier||"").toLowerCase()==="pathao"?'<span class="order-status">Pathao ID: '+esc(o.tracking_id)+'</span>':'')+
-    '<a class="order-action call" href="tel:'+esc(phone)+'">Call</a>'+
-    '<a class="order-action sms" href="sms:'+esc(phone)+'">SMS</a>'+
-    '<button type="button" class="order-action copy" data-order-action="copy" data-id="'+esc(o.id)+'">Copy Address</button>'+
-    '<button type="button" class="order-action print" data-order-action="print" data-id="'+esc(o.id)+'">Invoice</button>'+
-    (status!=="cancelled"&&status!=="delivered"?'<button type="button" class="order-action cancel" data-order-action="cancel" data-id="'+esc(o.id)+'">Cancel</button>':'')+
-
+    '<button type="button" class="action green" data-order-action="confirm" data-id="'+esc(o.id)+'" '+(!canConfirm?'disabled':'')+'>✓ Confirm</button>'+
+    (canSendPathao?'<button type="button" class="action primary" data-order-action="send-pathao" data-id="'+esc(o.id)+'">↗ Send to Pathao</button>':'')+
+    (canShip?'<button type="button" class="action" data-order-action="ship" data-id="'+esc(o.id)+'">Mark Shipped</button>':'')+
+    '<a class="action" href="tel:'+esc(phone)+'">☎ Call</a>'+
+    '<a class="action" href="sms:'+esc(phone)+'">✉ SMS</a>'+
+    (status!=="cancelled"&&status!=="delivered"?'<button type="button" class="action red" data-order-action="cancel" data-id="'+esc(o.id)+'">✕ Cancel</button>':'')+
+    (o.tracking_id?'<span class="order-tracking">Pathao ID: '+esc(o.tracking_id)+'</span>':'')+
+    '<button type="button" class="action" data-order-action="copy" data-id="'+esc(o.id)+'">Copy Address</button>'+
+    '<button type="button" class="action" data-order-action="print" data-id="'+esc(o.id)+'">Invoice</button>'+
    '</div></article>';
  }).join("");
  box.innerHTML='<div class="orders-mobile-cards orders-expanded-cards">'+mobileCards+'</div>';
+
 }
 async function loadOrders(){
  const box=document.getElementById("orders-list");if(!box)return;
