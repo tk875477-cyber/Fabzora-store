@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="./admin.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="./supabase-config.js" defer></script>
-<script src="./admin.js?v=products-stock-menu-20261222" defer></script>
+<script src="./admin.js?v=pathao-v2-live-20261225" defer></script>
 <script src="./demo-products.js" defer></script>
 </head>
 <body>
@@ -50,17 +50,17 @@
 
 <section class="panel" id="pathao-api-panel">
  <div class="panel-head"><div><p class="eyebrow">COURIER INTEGRATION</p><h2>Pathao Developer API</h2></div><span class="infra-status">Admin only</span></div>
- <p class="upload-hint">Pathao Merchant-এর Developer API credentials এখানে নিরাপদে সংরক্ষণ করুন। Secret কখনো browser বা GitHub-এ রাখা হবে না।</p>
+ <p class="upload-hint">Pathao V2 Live API Token ও Refresh Token এখানে দিন। এগুলো শুধু নিরাপদ server-side storage-এ থাকবে; browser বা GitHub-এ রাখা হবে না।</p>
  <form id="pathao-api-form">
-  <label>Client ID<input id="pathao-client-id" autocomplete="off" required placeholder="Pathao Client ID"></label>
-  <label>Client Secret<input id="pathao-client-secret" type="password" autocomplete="new-password" placeholder="নতুন Secret দিলে আগেরটি বদলাবে"></label>
-  <label>Merchant Username / Email<input id="pathao-username" type="text" autocomplete="username" required placeholder="Merchant login email"></label>
-  <label>Merchant Password<input id="pathao-password" type="password" autocomplete="new-password" placeholder="নতুন Password দিলে আগেরটি বদলাবে"></label>
+  <label>V2 API Token<input id="pathao-api-token" type="password" autocomplete="new-password" placeholder="Pathao V2 API Token"></label>
+  <label>V2 Refresh Token<input id="pathao-refresh-token" type="password" autocomplete="new-password" placeholder="Pathao V2 Refresh Token"></label>
+  <div class="form-actions"><button class="secondary" id="pathao-load-stores-btn" type="button">Load Live Stores</button><button class="secondary" id="pathao-check-btn" type="button">Connection Status</button></div>
+  <label>Pathao Store নির্বাচন করুন<select id="pathao-store-select"><option value="">আগে Load Live Stores চাপুন</option></select></label>
   <label>Store ID<input id="pathao-store-id" inputmode="numeric" required placeholder="Pathao Store ID"></label>
-  <div class="form-actions"><button class="primary" id="pathao-save-btn" type="submit">Save API Credentials</button><button class="secondary" id="pathao-check-btn" type="button">Connection Status</button></div>
-  <p id="pathao-api-message" class="upload-hint" role="status">এখনো সংযোগ যাচাই করা হয়নি।</p>
- </form>
- <p class="infra-warning">এই ধাপে API credentials সংরক্ষণ হবে। এরপর Sandbox/Live authentication ও parcel create পরীক্ষা করে Admin-এর Confirm Order-এর সঙ্গে যুক্ত করা হবে। অটো pickup request পাঠানো হবে না।</p>
+  <div class="form-actions"><button class="primary" id="pathao-save-btn" type="submit">Save V2 Credentials</button></div>
+  <p id="pathao-api-message" class="upload-hint" role="status">V2 Live credentials এখনো যাচাই করা হয়নি।</p>
+ </form>>
+ <p class="infra-warning">Confirm করলে শুধু FABZORA-তে অর্ডার Confirm হবে। Confirmed অর্ডারে আলাদা Send to Pathao চাপলে Live booking তৈরি হবে। অটো pickup request পাঠানো হবে না।</p>
 </section>
 <section class="panel analytics-panel" id="visitor-analytics"><div class="panel-head"><div><p class="eyebrow">STORE TRAFFIC</p><h2>Live Visitors &amp; Analytics</h2></div><button id="refresh-analytics" class="secondary" type="button">Refresh</button></div><p class="analytics-note">শুধু বেনামী ভিজিটর ডেটা। কোনো নাম, ফোন নম্বর বা পূর্ণ IP সংরক্ষণ করা হয় না।</p><div class="visitor-stats"><article><span>এখন অনলাইনে</span><strong id="live-visitors-count">—</strong></article><article><span>আজকের ভিজিটর</span><strong id="today-visitors-count">—</strong></article><article><span>আজকের Page Views</span><strong id="today-pageviews-count">—</strong></article><article><span>আজ Add to Cart</span><strong id="today-cart-count">—</strong></article><article><span>আজ Checkout</span><strong id="today-checkout-count">—</strong></article></div><div class="analytics-columns"><div><h3>এখনকার ভিজিটর</h3><div id="live-visitors-list" class="analytics-list"><p class="empty">Loading…</p></div></div><div><h3>সাম্প্রতিক কার্যক্রম</h3><div id="visitor-activity-list" class="analytics-list"><p class="empty">Loading…</p></div></div></div><p id="analytics-updated" class="analytics-updated">ডেটা লোড হচ্ছে…</p></section><section class="stats"><article><span>Total products</span><strong id="product-count">0</strong></article><article><span>Stock tracking</span><strong id="stock-count">—</strong></article><article><span>Orders</span><strong id="order-count">0</strong></article><article><span>Revenue (all orders)</span><strong id="revenue-total">৳0</strong></article></section>
 <section class="panel orders-panel" id="orders-panel">
