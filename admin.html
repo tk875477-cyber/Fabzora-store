@@ -93,20 +93,7 @@
 <form id="domain-add-form"><label>নতুন Domain<input id="new-domain-name" name="domain" type="text" placeholder="example.com" autocomplete="off" required></label><button class="primary" type="submit">Add domain</button><p id="domain-message" class="muted" role="status"></p></form>
 <h3>Connected domains</h3><div id="domain-list" class="manage-list"><p class="muted">লোড হচ্ছে...</p></div>
 <p class="muted">নতুন ডোমেইন যোগ করার পর Cloudflare-এর DNS নির্দেশনা অনুযায়ী DNS সেট করতে হতে পারে। যাচাই না হওয়া পর্যন্ত বর্তমান ডোমেইন চালু থাকবে।</p></section>
-<section class="panel" id="pathao-api-panel">
- <div class="panel-head"><div><p class="eyebrow">COURIER INTEGRATION</p><h2>Pathao Developer API</h2></div><span class="infra-status">Admin only</span></div>
- <p class="upload-hint">Pathao Merchant-এর Developer API credentials এখানে নিরাপদে সংরক্ষণ করুন। Secret কখনো browser বা GitHub-এ রাখা হবে না।</p>
- <form id="pathao-api-form">
-  <label>Client ID<input id="pathao-client-id" autocomplete="off" required placeholder="Pathao Client ID"></label>
-  <label>Client Secret<input id="pathao-client-secret" type="password" autocomplete="new-password" placeholder="নতুন Secret দিলে আগেরটি বদলাবে"></label>
-  <label>Merchant Username / Email<input id="pathao-username" type="text" autocomplete="username" required placeholder="Merchant login email"></label>
-  <label>Merchant Password<input id="pathao-password" type="password" autocomplete="new-password" placeholder="নতুন Password দিলে আগেরটি বদলাবে"></label>
-  <label>Store ID<input id="pathao-store-id" inputmode="numeric" required placeholder="Pathao Store ID"></label>
-  <div class="form-actions"><button class="primary" id="pathao-save-btn" type="submit">Save API Credentials</button><button class="secondary" id="pathao-check-btn" type="button">Connection Status</button></div>
-  <p id="pathao-api-message" class="upload-hint" role="status">এখনো সংযোগ যাচাই করা হয়নি।</p>
- </form>
- <p class="infra-warning">এই ধাপে API credentials সংরক্ষণ হবে। এরপর Sandbox/Live authentication ও parcel create পরীক্ষা করে Admin-এর Confirm Order-এর সঙ্গে যুক্ত করা হবে। অটো pickup request পাঠানো হবে না।</p>
-</section>
+
 </section>
 <section class="admin-page" data-view="visitor-analytics">
 <div class="page-heading"><div><p class="eyebrow">STORE TRAFFIC</p><h2>Live Visitors &amp; Analytics</h2><p>ওয়েবসাইটে বর্তমানে কতজন আছে এবং কী করছে দেখুন।</p></div><button id="refresh-analytics" class="secondary" type="button">Refresh</button></div>
