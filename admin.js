@@ -388,7 +388,7 @@ async function loadPathaoApiStatus(){
 pathaoForm?.addEventListener("submit",async e=>{
  e.preventDefault();
  const btn=document.getElementById("pathao-save-btn"),msg=document.getElementById("pathao-api-message");
- const payload={action:"v2_save",api_token:document.getElementById("pathao-api-token").value.trim(),refresh_token:document.getElementById("pathao-refresh-token").value.trim(),store_id:document.getElementById("pathao-store-id").value.trim()};
+ const payload={action:"v2_save",api_token:document.getElementById("pathao-api-token").value.trim(),refresh_token:document.getElementById("pathao-refresh-token").value.trim(),store_id:document.getElementById("pathao-store-id").value.trim(),item_weight:document.getElementById("pathao-item-weight").value.trim()};
  btn.disabled=true;msg.textContent="V2 credentials নিরাপদে সংরক্ষণ হচ্ছে…";
  try{
   const d=await pathaoApiRequest(payload);
