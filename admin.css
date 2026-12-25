@@ -321,3 +321,49 @@
 .orders-expanded-cards .order-status.status-cancelled{background:#ffe5e5!important;color:#b42318!important}
 @media(min-width:821px){.orders-expanded-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}.orders-expanded-cards .order-card{height:100%}}
 @media(max-width:390px){.orders-expanded-cards .order-card{padding:13px!important}.orders-expanded-cards .order-time{font-size:10px!important}.orders-expanded-cards .order-actions{gap:6px!important}}
+
+
+/* Orders cards — visual layout matched to fabzora-admin-panel.html preview */
+#orders-panel{background:#f4f6fa;color:#172033;border-color:#e8ebf2;border-radius:13px;box-shadow:0 8px 28px rgba(25,38,65,.06)}
+#orders-panel .order-filters{gap:8px;padding:10px 0 14px}
+#orders-panel .order-filter{border:1px solid #e8ebf2;background:#fff;color:#172033;border-radius:9px;padding:9px 12px}
+#orders-panel .order-filter.active{background:#172033;color:#fff;border-color:#172033}
+#orders-panel .orders-expanded-cards{display:grid;grid-template-columns:1fr;gap:13px;margin-top:14px}
+#orders-panel .order-card{min-width:0;padding:17px;background:#fff;border:1px solid #e8ebf2;border-radius:13px;box-shadow:0 8px 28px rgba(25,38,65,.06);color:#172033}
+#orders-panel .order-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:13px;border-bottom:1px solid #e8ebf2}
+#orders-panel .order-id{font-weight:800;font-size:14px;color:#172033}
+#orders-panel .order-source{font-weight:400;color:#778198}
+#orders-panel .order-date{font-size:11px;color:#778198;margin-top:4px}
+#orders-panel .status{font-size:10px;font-weight:800;padding:6px 9px;border-radius:30px;background:#fff5df;color:#9a6814;white-space:nowrap}
+#orders-panel .status.confirmed{background:#e8f7ef;color:#16865b}
+#orders-panel .status.cancelled{background:#ffeded;color:#c43c46}
+#orders-panel .order-grid{display:grid;grid-template-columns:1.05fr 1.1fr 1.35fr 1fr;gap:17px;padding:15px 0}
+#orders-panel .info-label{font-size:10px;color:#778198;margin-bottom:6px}
+#orders-panel .info-value{font-size:12px;font-weight:650;line-height:1.65;overflow-wrap:anywhere;color:#172033}
+#orders-panel .info-value a{color:inherit;text-decoration:none}
+#orders-panel .product-row{display:flex;gap:10px;align-items:center;margin:7px 0}
+#orders-panel .product-thumb{width:43px;height:49px;border-radius:7px;object-fit:cover;background:#e7d5c7;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:800;flex-shrink:0}
+#orders-panel .product-thumb-empty{display:flex;align-items:center;justify-content:center}
+#orders-panel .product-name{font-size:11px;font-weight:700;color:#172033;overflow-wrap:anywhere}
+#orders-panel .product-meta{font-size:10px;color:#778198;margin-top:3px}
+#orders-panel .money{display:flex;justify-content:space-between;gap:8px;font-size:11px;margin:5px 0;color:#778198}
+#orders-panel .money b{color:#172033}
+#orders-panel .money.total{border-top:1px dashed #e8ebf2;padding-top:8px;margin-top:8px;color:#172033;font-weight:800;font-size:13px}
+#orders-panel .order-actions{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid #e8ebf2;padding-top:13px}
+#orders-panel .action{border:1px solid #e8ebf2;background:#fff;color:#172033;border-radius:7px;padding:8px 11px;font-size:10px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:34px}
+#orders-panel .action.primary{background:#172033;color:#fff;border-color:#172033}
+#orders-panel .action.green{background:#e9f7ef;color:#16734f;border-color:#ccebd9}
+#orders-panel .action.red{color:#c43c46;background:#fff5f5;border-color:#f5d8da}
+#orders-panel .action:disabled{opacity:.45;cursor:not-allowed}
+#orders-panel .order-tracking{align-self:center;font-size:10px;color:#16865b;font-weight:700}
+#orders-panel .orders-empty{padding:30px;text-align:center;color:#778198;background:#fff;border:1px solid #e8ebf2;border-radius:13px}
+@media(max-width:1050px){#orders-panel .order-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){#orders-panel .order-card{padding:13px}#orders-panel .order-grid{grid-template-columns:1fr 1fr;gap:14px 10px}#orders-panel .order-actions{gap:7px}}
+@media(max-width:390px){#orders-panel .order-grid{grid-template-columns:1fr}}
+body.dark #orders-panel{background:#0d1421;color:#edf2fa;border-color:#29364a}
+body.dark #orders-panel .order-card{background:#151f30;color:#edf2fa;border-color:#29364a;box-shadow:none}
+body.dark #orders-panel .order-id,body.dark #orders-panel .info-value,body.dark #orders-panel .product-name,body.dark #orders-panel .money b{color:#edf2fa}
+body.dark #orders-panel .order-head,body.dark #orders-panel .order-actions{border-color:#29364a}
+body.dark #orders-panel .order-date,body.dark #orders-panel .info-label,body.dark #orders-panel .product-meta,body.dark #orders-panel .money{color:#9aa8bd}
+body.dark #orders-panel .action{background:#151f30;color:#edf2fa;border-color:#29364a}
+body.dark #orders-panel .action.primary{background:#e94b56;color:#fff;border-color:#e94b56}
