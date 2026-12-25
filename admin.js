@@ -219,7 +219,7 @@ function renderOrders(){
     (o.tracking_id&&String(o.courier||"").toLowerCase()==="pathao"?'<span class="order-status">Pathao ID: '+esc(o.tracking_id)+'</span>':'')+
     '<button type="button" class="order-action copy" data-order-action="copy" data-id="'+esc(o.id)+'">▢ Copy Address</button>'+
     '<button type="button" class="order-action print" data-order-action="print" data-id="'+esc(o.id)+'">Print Invoice</button>'+
-    '<button type="button" class="order-action more" data-order-action="details" data-id="'+esc(o.id)+'" aria-label="More options">•••</button>'+
+
    '</div></article>';
  }).join("");
  box.innerHTML='<div class="orders-desktop-table"><div class="orders-table-scroll"><table class="orders-table"><thead><tr><th>Order & Time</th><th>Customer & Phone</th><th>Area</th><th>Items</th><th>Total & Pay</th><th>Status</th><th>Actions</th></tr></thead><tbody>'+desktopRows+'</tbody></table></div></div><div class="orders-mobile-cards">'+mobileCards+'</div>';
