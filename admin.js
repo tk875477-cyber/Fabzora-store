@@ -127,7 +127,8 @@ function renderOrderDetail(id){
  '<label>অর্ডার স্ট্যাটাস<select id="detail-status" data-detail-status="'+o.id+'"><option value="pending">নতুন</option><option value="confirmed">কনফার্মড</option><option value="packing">প্যাকিং</option><option value="shipped">ডেলিভারিতে</option><option value="delivered">ডেলিভারড</option><option value="cancelled">বাতিল</option></select></label>'+
  '<div class="detail-actions"><a href="tel:'+escapeHtml(phone)+'">কল করুন</a><a href="sms:'+escapeHtml(phone)+'?body='+encodeURIComponent(smsText)+'">SMS পাঠান</a><button type="button" data-copy-confirmation="'+o.id+'">কনফার্ম SMS কপি</button></div>'+
  '<div class="confirmation-message"><strong>কনফার্মেশন SMS</strong><p>'+escapeHtml(smsText)+'</p><button type="button" data-copy-confirmation="'+o.id+'">লেখাটি কপি করুন</button></div>'+
- '<div class="detail-actions"><button type="button" class="confirm-order-btn" data-confirm-order="'+o.id+'">অর্ডার কনফার্ম</button><button type="button" data-cancel-order="'+o.id+'">অর্ডার বাতিল</button></div>';
+ '<div class="detail-actions"><button type="button" class="confirm-order-btn" data-confirm-order="'+o.id+'">অর্ডার কনফার্ম</button><button type="button" data-cancel-order="'+o.id+'">অর্ডার বাতিল</button></div>'+
+ (String(o.status||"").toLowerCase()==="confirmed"&&!o.tracking_id?'<div class="detail-actions"><button type="button" class="primary" data-send-pathao="'+o.id+'">Send to Pathao</button></div>':"");
  const statusSelect=box.querySelector('#detail-status');if(statusSelect)statusSelect.value=String(o.status||'pending').toLowerCase();
  box.scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -139,6 +140,17 @@ document.getElementById('order-detail')?.addEventListener('click',async e=>{
  if(confirmBtn){if(confirm('এই অর্ডার কনফার্ম করবেন?'))await updateOrderStatus(Number(confirmBtn.dataset.confirmOrder),'confirmed');return;}
  const cancelBtn=e.target.closest('[data-cancel-order]');
  if(cancelBtn&&confirm('এই অর্ডার বাতিল করবেন?')){await updateOrderStatus(Number(cancelBtn.dataset.cancelOrder),'cancelled');return;}
+ const pathaoBtn=e.target.closest('[data-send-pathao]');
+ if(pathaoBtn){
+  const id=Number(pathaoBtn.dataset.sendPathao),o=orderRows.find(x=>Number(x.id)===id);
+  if(!o||String(o.status||"").toLowerCase()!=="confirmed"||o.tracking_id){alert("শুধু Confirmed এবং আগে Pathao-তে না পাঠানো অর্ডার পাঠানো যাবে।");return;}
+  const amount=Number(o.total_amount??o.total??0);
+  if(!confirm("Pathao Live-এ আসল বুকিং তৈরি হবে।\\nOrder: "+(o.order_no||o.id)+"\\nCustomer: "+(o.customer_name||o.name||"")+"\\nCOD/Payable: ৳"+amount.toLocaleString("en-BD")+"\\nএখন Pathao-তে পাঠাবেন?"))return;
+  pathaoBtn.disabled=true;pathaoBtn.textContent="Sending…";
+  try{const result=await pathaoApiRequest({action:"v2_create_order",order_id:o.id});alert(result.is_incomplete?"Pathao booking তৈরি হয়েছে, তবে address-এর City/Zone অসম্পূর্ণ। Pathao ID: "+result.consignment_id:"Pathao booking সফল! Consignment ID: "+result.consignment_id);await loadOrders();renderOrderDetail(id);}
+  catch(err){alert("Pathao booking হয়নি: "+err.message);pathaoBtn.disabled=false;pathaoBtn.textContent="Send to Pathao";}
+  return;
+ }
  const copyBtn=e.target.closest('[data-copy-confirmation]');
  if(copyBtn){const o=orderRows.find(x=>String(x.id)===String(copyBtn.dataset.copyConfirmation));if(!o)return;const msg=String(o.customer_name||o.name||"কাস্টমার")+" সাহেব/ম্যাডাম, আপনার Fabzora অর্ডার #"+String(o.order_no||o.id)+" কনফার্ম করা হয়েছে। অর্ডারের মোট মূল্য "+money(o.total_amount||o.total)+". ধন্যবাদ — Fabzora";try{await navigator.clipboard.writeText(msg);copyBtn.textContent="কপি হয়েছে ✓";}catch(err){const ta=document.createElement("textarea");ta.value=msg;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();copyBtn.textContent="কপি হয়েছে ✓";}return;}
 });
@@ -159,6 +171,7 @@ list.addEventListener("click",async e=>{const edit=e.target.closest("[data-edit]
 (async()=>{if(!db){showMessage(loginMessage,"Database client failed to load. Refresh this page.");return;}try{const{data,error}=await db.auth.getSession();if(error)throw error;await checkAdmin(data.session);}catch(error){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"Session check failed: "+(error?.message||String(error)));}db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){activeAdminUid=null;loginPanel.hidden=false;adminContent.hidden=true;return;}if(event==="SIGNED_IN"||event==="INITIAL_SESSION"||event==="TOKEN_REFRESHED")checkAdmin(session);});window.setInterval(()=>{if(!adminContent.hidden)loadVisitorAnalytics();},15000);})();
 
 // Pathao Developer API credentials: stored server-side only.
+// Pathao V2 Live integration. Tokens stay in Supabase Edge Function secrets.
 const pathaoForm=document.getElementById("pathao-api-form");
 async function pathaoApiRequest(payload={}){
  const {data,error}=await db.functions.invoke("pathao-integration",{body:payload});
@@ -168,19 +181,41 @@ async function pathaoApiRequest(payload={}){
 }
 async function loadPathaoApiStatus(){
  const msg=document.getElementById("pathao-api-message");if(!msg)return;
- msg.textContent="Pathao API configuration যাচাই হচ্ছে…";
- try{const d=await pathaoApiRequest({action:"status"});msg.textContent=d.configured?"Pathao API credentials নিরাপদে সংরক্ষিত আছে। Connection test পরবর্তী ধাপ।":"Pathao API credentials এখনো সংরক্ষণ করা হয়নি।";}
- catch(e){msg.textContent="Status পাওয়া যায়নি: "+e.message;}
+ msg.textContent="Pathao V2 configuration যাচাই হচ্ছে…";
+ try{
+  const d=await pathaoApiRequest({action:"v2_status"});
+  msg.textContent=d.configured?"Pathao V2 Live token ও Store ID সংরক্ষিত আছে।":"Pathao V2 Token, Refresh Token ও Store ID সংরক্ষণ করুন।";
+ }catch(e){msg.textContent="Status পাওয়া যায়নি: "+e.message;}
 }
 pathaoForm?.addEventListener("submit",async e=>{
- e.preventDefault();const btn=document.getElementById("pathao-save-btn"),msg=document.getElementById("pathao-api-message");
- const payload={action:"save",client_id:document.getElementById("pathao-client-id").value.trim(),client_secret:document.getElementById("pathao-client-secret").value,username:document.getElementById("pathao-username").value.trim(),password:document.getElementById("pathao-password").value,store_id:document.getElementById("pathao-store-id").value.trim()};
- btn.disabled=true;msg.textContent="নিরাপদে সংরক্ষণ হচ্ছে…";
- try{const d=await pathaoApiRequest(payload);msg.textContent=d.message||"Pathao credentials নিরাপদে সংরক্ষিত হয়েছে।";document.getElementById("pathao-client-secret").value="";document.getElementById("pathao-password").value="";}
- catch(err){msg.textContent="সংরক্ষণ হয়নি: "+err.message;}
+ e.preventDefault();
+ const btn=document.getElementById("pathao-save-btn"),msg=document.getElementById("pathao-api-message");
+ const payload={action:"v2_save",api_token:document.getElementById("pathao-api-token").value.trim(),refresh_token:document.getElementById("pathao-refresh-token").value.trim(),store_id:document.getElementById("pathao-store-id").value.trim(),item_weight:document.getElementById("pathao-item-weight").value.trim()};
+ btn.disabled=true;msg.textContent="V2 credentials নিরাপদে সংরক্ষণ হচ্ছে…";
+ try{
+  const d=await pathaoApiRequest(payload);
+  msg.textContent=d.message||"Pathao V2 credentials সংরক্ষিত হয়েছে।";
+  document.getElementById("pathao-api-token").value="";
+  document.getElementById("pathao-refresh-token").value="";
+ }catch(err){msg.textContent="সংরক্ষণ হয়নি: "+err.message;}
  btn.disabled=false;
 });
 document.getElementById("pathao-check-btn")?.addEventListener("click",loadPathaoApiStatus);
+document.getElementById("pathao-load-stores-btn")?.addEventListener("click",async()=>{
+ const btn=document.getElementById("pathao-load-stores-btn"),msg=document.getElementById("pathao-api-message"),select=document.getElementById("pathao-store-select");
+ btn.disabled=true;msg.textContent="Pathao Live থেকে Store List আনা হচ্ছে…";
+ try{
+  const d=await pathaoApiRequest({action:"v2_stores"});
+  const stores=Array.isArray(d.stores)?d.stores:[];
+  select.innerHTML='<option value="">Store নির্বাচন করুন</option>'+stores.map(s=>'<option value="'+esc(s.store_id)+'">'+esc(s.store_name||("Store "+s.store_id))+' · '+esc(s.store_address||"")+'</option>').join("");
+  if(stores.length===1){select.value=String(stores[0].store_id);document.getElementById("pathao-store-id").value=String(stores[0].store_id);}
+  msg.textContent=stores.length+"টি Pathao Store পাওয়া গেছে। একটি নির্বাচন করে Store ID Save করুন।";
+ }catch(err){msg.textContent="Store List পাওয়া যায়নি: "+err.message;}
+ btn.disabled=false;
+});
+document.getElementById("pathao-store-select")?.addEventListener("change",e=>{
+ document.getElementById("pathao-store-id").value=e.target.value;
+});
 
 // Sidebar navigation: every admin module opens on its own page.
 function showAdminPage(page){
