@@ -158,6 +158,30 @@ list.addEventListener("click",async e=>{const edit=e.target.closest("[data-edit]
 
 (async()=>{if(!db){showMessage(loginMessage,"Database client failed to load. Refresh this page.");return;}try{const{data,error}=await db.auth.getSession();if(error)throw error;await checkAdmin(data.session);}catch(error){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"Session check failed: "+(error?.message||String(error)));}db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){activeAdminUid=null;loginPanel.hidden=false;adminContent.hidden=true;return;}if(event==="SIGNED_IN"||event==="INITIAL_SESSION"||event==="TOKEN_REFRESHED")checkAdmin(session);});window.setInterval(()=>{if(!adminContent.hidden)loadVisitorAnalytics();},15000);})();
 
+// Pathao Developer API credentials: stored server-side only.
+const pathaoForm=document.getElementById("pathao-api-form");
+async function pathaoApiRequest(payload={}){
+ const {data,error}=await db.functions.invoke("pathao-integration",{body:payload});
+ if(error) throw new Error(error.message||"Pathao service unavailable");
+ if(data?.error) throw new Error(data.error);
+ return data;
+}
+async function loadPathaoApiStatus(){
+ const msg=document.getElementById("pathao-api-message");if(!msg)return;
+ msg.textContent="Pathao API configuration যাচাই হচ্ছে…";
+ try{const d=await pathaoApiRequest({action:"status"});msg.textContent=d.configured?"Pathao API credentials নিরাপদে সংরক্ষিত আছে। Connection test পরবর্তী ধাপ।":"Pathao API credentials এখনো সংরক্ষণ করা হয়নি।";}
+ catch(e){msg.textContent="Status পাওয়া যায়নি: "+e.message;}
+}
+pathaoForm?.addEventListener("submit",async e=>{
+ e.preventDefault();const btn=document.getElementById("pathao-save-btn"),msg=document.getElementById("pathao-api-message");
+ const payload={action:"save",client_id:document.getElementById("pathao-client-id").value.trim(),client_secret:document.getElementById("pathao-client-secret").value,username:document.getElementById("pathao-username").value.trim(),password:document.getElementById("pathao-password").value,store_id:document.getElementById("pathao-store-id").value.trim()};
+ btn.disabled=true;msg.textContent="নিরাপদে সংরক্ষণ হচ্ছে…";
+ try{const d=await pathaoApiRequest(payload);msg.textContent=d.message||"Pathao credentials নিরাপদে সংরক্ষিত হয়েছে।";document.getElementById("pathao-client-secret").value="";document.getElementById("pathao-password").value="";}
+ catch(err){msg.textContent="সংরক্ষণ হয়নি: "+err.message;}
+ btn.disabled=false;
+});
+document.getElementById("pathao-check-btn")?.addEventListener("click",loadPathaoApiStatus);
+
 // Sidebar navigation: every admin module opens on its own page.
 function showAdminPage(page){
  document.querySelectorAll(".admin-page").forEach(el=>el.classList.toggle("active",el.dataset.view===page));
