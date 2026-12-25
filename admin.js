@@ -207,7 +207,7 @@ document.getElementById("pathao-load-stores-btn")?.addEventListener("click",asyn
  try{
   const d=await pathaoApiRequest({action:"v2_stores"});
   const stores=Array.isArray(d.stores)?d.stores:[];
-  select.innerHTML='<option value="">Store নির্বাচন করুন</option>'+stores.map(s=>'<option value="'+esc(s.store_id)+'">'+esc(s.store_name||("Store "+s.store_id))+' · '+esc(s.store_address||"")+'</option>').join("");
+  select.innerHTML='<option value="">Store নির্বাচন করুন</option>'+stores.map(s=>'<option value="'+escapeHtml(s.store_id)+'">'+escapeHtml(s.store_name||("Store "+s.store_id))+' · '+escapeHtml(s.store_address||"")+'</option>').join("");
   if(stores.length===1){select.value=String(stores[0].store_id);document.getElementById("pathao-store-id").value=String(stores[0].store_id);}
   msg.textContent=stores.length+"টি Pathao Store পাওয়া গেছে। একটি নির্বাচন করে Store ID Save করুন।";
  }catch(err){msg.textContent="Store List পাওয়া যায়নি: "+err.message;}
