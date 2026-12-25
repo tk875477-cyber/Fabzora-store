@@ -259,6 +259,16 @@ function openOrderDetails(order){
 document.getElementById("order-search")?.addEventListener("input",renderOrders);
 document.getElementById("order-filters")?.addEventListener("click",e=>{const b=e.target.closest("[data-order-filter]");if(!b)return;activeOrderFilter=b.dataset.orderFilter;renderOrders();});
 document.getElementById("refresh-orders")?.addEventListener("click",async e=>{e.currentTarget.disabled=true;await loadOrders();e.currentTarget.disabled=false;});
+document.getElementById("orders-list")?.addEventListener("change",async e=>{
+ const select=e.target.closest("[data-order-status]");if(!select)return;
+ const order=fabOrders.find(o=>String(o.id)===String(select.dataset.orderStatus));if(!order)return;
+ const next=String(select.value||"").toLowerCase();
+ if(!orderFilterDefs.some(x=>x[0]===next&&next!=="all"))return;
+ select.disabled=true;
+ const{error}=await db.from("orders").update({status:next}).eq("id",order.id);
+ if(error){alert("স্ট্যাটাস আপডেট হয়নি: "+error.message);await loadOrders();return;}
+ await loadOrders();
+});
 document.getElementById("orders-list")?.addEventListener("click",async e=>{
  const b=e.target.closest("[data-order-action]");if(!b)return;
  const order=fabOrders.find(o=>String(o.id)===String(b.dataset.id));if(!order)return;
