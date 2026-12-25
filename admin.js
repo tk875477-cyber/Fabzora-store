@@ -355,3 +355,26 @@ form.elements.photos.addEventListener("change",()=>{const files=Array.from(form.
 list.addEventListener("click",async e=>{const stockIn=e.target.closest("[data-stock-in]"),stockOut=e.target.closest("[data-stock-out]");if(stockIn||stockOut){const id=Number((stockIn||stockOut).dataset.stockIn||(stockOut&&stockOut.dataset.stockOut));const p=products.find(x=>x.id===id);if(!p)return;const current=Number(p.stock_quantity??0);const label=stockIn?"Stock In — কতটি যোগ করবেন?":"Stock Out — কতটি বাদ দেবেন?";const raw=prompt(label,stockIn?"1":"1");if(raw===null)return;const amount=Number(raw);if(!Number.isSafeInteger(amount)||amount<1){alert("১ বা তার বেশি পূর্ণ সংখ্যা লিখুন।");return;}if(stockOut&&amount>current){alert("বর্তমান স্টকের চেয়ে বেশি বাদ দেওয়া যাবে না।");return;}const next=stockIn?current+amount:current-amount;const{error}=await db.from("products").update({stock_quantity:next,sold_out:next<=0?["*"]:[]}).eq("id",id);if(error){alert("Stock update failed: "+error.message);return;}await loadProducts();return;}const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(edit){const p=products.find(x=>x.id===Number(edit.dataset.edit));if(!p)return;for(const[k,v]of Object.entries({id:p.id,name:p.name,category:p.category,price:p.price,sale_price:p.sale_price,description:p.description,sizes:p.sizes.join(", "),colors:p.colors.join(", "),stock_quantity:p.stock_quantity,image:p.image}))if(form.elements[k])form.elements[k].value=v??"";currentImages=p.images.slice();currentColorImages={...p.color_images};form.elements.photos.value="";renderColorImageFields();document.getElementById("photo-preview").innerHTML=currentImages.map(src=>'<img src="'+src+'" alt="Current product photo">').join("");form.hidden=false;form.scrollIntoView({behavior:"smooth",block:"start"});}if(del&&confirm("Delete this product?")){const{error}=await db.from("products").delete().eq("id",Number(del.dataset.delete));if(error){alert("Delete failed: "+error.message);return;}await loadProducts();}});
 
 (async()=>{if(!db){showMessage(loginMessage,"Database client failed to load. Refresh this page.");return;}const{data}=await db.auth.getSession();await checkAdmin(data.session);db.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>checkAdmin(session),0);});window.setInterval(()=>{if(!adminContent.hidden)loadVisitorAnalytics();},60000);})();
+// Pathao Developer API credentials: stored server-side only.
+const pathaoForm=document.getElementById("pathao-api-form");
+async function pathaoApiRequest(payload={}){
+ const {data,error}=await db.functions.invoke("pathao-integration",{body:payload});
+ if(error) throw new Error(error.message||"Pathao service unavailable");
+ if(data?.error) throw new Error(data.error);
+ return data;
+}
+async function loadPathaoApiStatus(){
+ const msg=document.getElementById("pathao-api-message");if(!msg)return;
+ msg.textContent="Pathao API configuration যাচাই হচ্ছে…";
+ try{const d=await pathaoApiRequest({action:"status"});msg.textContent=d.configured?"Pathao API credentials নিরাপদে সংরক্ষিত আছে। Connection test পরবর্তী ধাপ।":"Pathao API credentials এখনো সংরক্ষণ করা হয়নি।";}
+ catch(e){msg.textContent="Status পাওয়া যায়নি: "+e.message;}
+}
+pathaoForm?.addEventListener("submit",async e=>{
+ e.preventDefault();const btn=document.getElementById("pathao-save-btn"),msg=document.getElementById("pathao-api-message");
+ const payload={action:"save",client_id:document.getElementById("pathao-client-id").value.trim(),client_secret:document.getElementById("pathao-client-secret").value,username:document.getElementById("pathao-username").value.trim(),password:document.getElementById("pathao-password").value,store_id:document.getElementById("pathao-store-id").value.trim()};
+ btn.disabled=true;msg.textContent="নিরাপদে সংরক্ষণ হচ্ছে…";
+ try{const d=await pathaoApiRequest(payload);msg.textContent=d.message||"Pathao credentials নিরাপদে সংরক্ষিত হয়েছে।";document.getElementById("pathao-client-secret").value="";document.getElementById("pathao-password").value="";}
+ catch(err){msg.textContent="সংরক্ষণ হয়নি: "+err.message;}
+ btn.disabled=false;
+});
+document.getElementById("pathao-check-btn")?.addEventListener("click",loadPathaoApiStatus);
