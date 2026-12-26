@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap');
 /* FABZORA full-store Liquid Glass theme. Visual-only overrides; all existing JS, IDs, forms and data flows remain intact. */
 :root{--fz-glass-bg:rgba(247,251,255,.68);--fz-glass-card:rgba(255,255,255,.62);--fz-glass-edge:rgba(255,255,255,.88);--fz-glass-ink:#192d40;--fz-glass-shadow:0 10px 32px rgba(28,48,68,.11),inset 0 1px 0 rgba(255,255,255,.92)}
 html{background:#eaf1f7!important}
@@ -49,7 +50,6 @@ body{background:radial-gradient(ellipse at 50% 0%,#dcebf7a6,transparent 42%),lin
 
 
 /* --- Liquid Glass typography: all storefront copy, labels and prices --- */
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap');
 :root{
  --fz-type-ink:#172d40;
  --fz-type-muted:#607487;
