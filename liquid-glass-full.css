@@ -45,3 +45,92 @@ body{background:radial-gradient(ellipse at 50% 0%,#dcebf7a6,transparent 42%),lin
 .fabzora-bottom-nav{left:10px!important;right:10px!important;bottom:max(8px,env(safe-area-inset-bottom))!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+
+/* --- Liquid Glass typography: all storefront copy, labels and prices --- */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap');
+:root{
+ --fz-type-ink:#172d40;
+ --fz-type-muted:#607487;
+ --fz-type-accent:#294e6b;
+}
+html,body,button,input,select,textarea{
+ font-family:'Noto Sans Bengali','Manrope',Arial,sans-serif!important;
+ -webkit-font-smoothing:antialiased;
+ text-rendering:optimizeLegibility;
+}
+body{color:var(--fz-type-ink)!important;letter-spacing:0!important}
+h1,h2,h3,h4,h5,h6,
+.section-heading,.section-heading h2,
+#new-arrivals,#new-arrivals h2,
+.reference-section h2,.section-title,.page-title,
+.checkout-title,.drawer-title,.modal-title{
+ font-family:'Manrope','Noto Sans Bengali',Arial,sans-serif!important;
+ color:#18344b!important;
+ font-weight:800!important;
+ letter-spacing:-.035em!important;
+ line-height:1.2!important;
+ text-wrap:balance;
+}
+p,.description,.product-description,.section-subtitle,.muted,
+small,.helper-text,.empty-state,.footer-text{
+ color:var(--fz-type-muted)!important;
+ line-height:1.65!important;
+}
+a,.reference-category-link,.desktop-nav a,
+.fabzora-bottom-item,.footer-links a{
+ color:#29465f!important;
+ font-weight:600!important;
+ text-decoration:none;
+}
+button,.primary-button,.quick-add,.product-shop-now,
+.product-add-cart,.checkout-submit,.checkout-button,
+.dark-button,.order-track-form button{
+ font-family:'Noto Sans Bengali','Manrope',Arial,sans-serif!important;
+ font-weight:700!important;
+ letter-spacing:0!important;
+ text-shadow:none!important;
+}
+.product-meta,.product-meta strong,.product-name,
+.product-title,.product-card h3,.product-card h4{
+ color:#1b3449!important;
+ font-family:'Noto Sans Bengali','Manrope',Arial,sans-serif!important;
+ font-weight:700!important;
+ line-height:1.45!important;
+}
+.product-meta>span,.price,.product-price,
+.current-price,.checkout-total,.cart-total{
+ color:#173b56!important;
+ font-weight:800!important;
+ font-variant-numeric:tabular-nums;
+}
+del,.old-price,.compare-price{color:#8292a0!important;font-weight:500!important}
+.discount,.discount-text,.discount-badge{color:#315c78!important;font-weight:700!important}
+label,.form-label,.checkout-label,
+input::placeholder,textarea::placeholder{
+ color:#526b80!important;
+ font-weight:500!important;
+}
+input,select,textarea{font-size:14px!important;line-height:1.5!important}
+input:focus,select:focus,textarea:focus{
+ outline:2px solid rgba(76,126,163,.24)!important;
+ border-color:rgba(83,132,168,.65)!important;
+}
+.reference-category-link,.filter,.tab,.nav-link{
+ font-size:13px!important;font-weight:700!important;
+}
+footer,footer p,footer a,.footer-main,.footer-bottom{
+ color:#52697c!important;
+}
+footer h3,footer h4,footer strong{color:#203e56!important}
+.announcement,.reference-topbar{font-size:12px!important;font-weight:600!important}
+@media(max-width:760px){
+ h1,.page-title{font-size:clamp(24px,6vw,32px)!important}
+ h2,.section-heading h2,.section-title{font-size:clamp(19px,5vw,25px)!important}
+ h3{font-size:17px!important}
+ p,.product-description{font-size:13px!important}
+ .product-meta strong,.product-name,.product-title{font-size:12px!important}
+ .product-meta>span,.price,.product-price{font-size:14px!important}
+ button,.primary-button,.quick-add,.checkout-submit{font-size:13px!important}
+}
