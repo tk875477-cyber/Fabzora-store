@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap');
+/* FABZORA full-store Liquid Glass theme. Visual-only overrides; all existing JS, IDs, forms and data flows remain intact. */
+:root{--fz-glass-bg:rgba(247,251,255,.68);--fz-glass-card:rgba(255,255,255,.62);--fz-glass-edge:rgba(255,255,255,.88);--fz-glass-ink:#192d40;--fz-glass-shadow:0 10px 32px rgba(28,48,68,.11),inset 0 1px 0 rgba(255,255,255,.92)}
+html{background:#eaf1f7!important}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(206,228,245,.56),transparent 38%),radial-gradient(ellipse at 90% 18%,rgba(226,233,249,.55),transparent 34%),linear-gradient(145deg,#f7faff,#edf3f8 55%,#f9fbfd)!important;color:var(--fz-glass-ink)!important}
+.announcement,.reference-topbar{background:rgba(232,241,249,.72)!important;color:#3b5368!important;border-color:#ffffffaa!important}
+.site-header.reference-header{background:rgba(246,250,254,.76)!important;border:1px solid var(--fz-glass-edge)!important;box-shadow:0 6px 28px #243b5318,inset 0 1px #fff!important}
+.reference-category-nav{background:rgba(245,250,255,.72)!important;border:1px solid #ffffffd9!important;box-shadow:0 5px 20px #263e5510,inset 0 1px #fff!important}
+.reference-category-link,.desktop-nav a{border-radius:999px!important;transition:background .2s,box-shadow .2s!important}
+.reference-category-link.active{background:#ffffffbd!important;box-shadow:0 3px 12px #29445c1a,inset 0 1px #fff!important}
+.reference-main,.section-wrap,.reference-section,.section-heading{background:transparent!important}
+.reference-search,.reference-services,.newsletter,.story-copy,.hero-copy,.order-track-form,.checkout-panel,.order-summary,.fz-account-card,.fz-account-page .card,.account-card{background:rgba(255,255,255,.54)!important;border:1px solid #ffffffd9!important;border-radius:24px!important;box-shadow:var(--fz-glass-shadow)!important}
+#fabzora-cover,.hero,.hero-image,.story-banner,.story-photo{border-radius:24px!important;overflow:hidden}
+.hero-image,.story-photo{box-shadow:var(--fz-glass-shadow)!important}
+#shop-by-category .category-card,.category-card{border:1px solid #ffffffdb!important;border-radius:18px!important;overflow:hidden!important;box-shadow:0 8px 22px #263e5518!important}
+#shop-by-category .category-card:after{background:linear-gradient(180deg,rgba(20,38,55,.02),rgba(20,38,55,.12) 45%,rgba(15,30,45,.62))!important}
+#shop-by-category .category-card strong{display:inline-block!important;left:8px!important;right:8px!important;bottom:9px!important;padding:9px 8px!important;border:1px solid #ffffff85!important;border-radius:999px!important;background:rgba(255,255,255,.19)!important;backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%);text-shadow:0 1px 4px #0006!important}
+.product-card,#product-grid .product-card,.reference-top-selling-grid .product-card,.product-detail-card,.product-info-card{background:linear-gradient(145deg,rgba(255,255,255,.83),rgba(238,246,252,.62))!important;border:1px solid #ffffffed!important;border-radius:20px!important;box-shadow:0 8px 25px rgba(30,52,72,.09),inset 0 1px #fff!important;overflow:hidden!important}
+.product-image,.product-gallery,.product-detail-image,.product-detail-gallery{background:rgba(225,235,243,.66)!important;border-radius:15px!important;overflow:hidden!important}
+.product-meta,.product-category,.product-description{color:#43596c!important}
+.product-tag,.product-image .product-category,.product-badge,.discount-badge,.stock-badge{background:rgba(255,255,255,.78)!important;color:#20384d!important;border:1px solid #ffffffed!important;border-radius:999px!important;box-shadow:0 4px 14px #20384d1a!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+button,.primary-button,.quick-add,.product-shop-now,.product-add-cart,.checkout-submit,.checkout-button,.dark-button,.order-track-form button{border-radius:999px!important}
+.primary-button,.quick-add.shop-now,.product-card>.quick-add.shop-now,.product-shop-now,.product-add-cart,.checkout-submit,.checkout-button,.dark-button,.order-track-form .primary-button{background:linear-gradient(135deg,rgba(29,55,77,.96),rgba(65,96,122,.93))!important;color:#fff!important;border:1px solid #ffffff73!important;box-shadow:0 5px 17px #1c344a25,inset 0 1px #ffffff55!important}
+.filter,.reference-search input,.header-name-search,input,select,textarea,.order-track-form input,.fabzora-checkout input,.fabzora-checkout select,.fabzora-checkout textarea{background:rgba(255,255,255,.73)!important;border:1px solid #ffffffed!important;border-radius:14px!important;box-shadow:inset 0 1px 3px #1b354b0d!important;color:#1c3042!important}
+.filter.active{background:rgba(35,65,90,.92)!important;color:#fff!important;border-color:#ffffff88!important}
+.cart-drawer,.category-drawer,.product-dialog,.checkout-dialog,.checkout-panel,.order-summary,.fz-account-card{background:rgba(248,251,254,.91)!important;border:1px solid #ffffffed!important;box-shadow:0 18px 55px #162b4030,inset 0 1px #fff!important}
+.drawer-head,.category-drawer-head,.checkout-section-title,.summary-heading{border-color:#b9cbd933!important}
+.menu-toggle,.icon-button,.cart-button,.category-drawer-close{border-radius:50%!important}
+.menu-toggle{background:rgba(255,255,255,.7)!important;border:1px solid #ffffffed!important;box-shadow:0 4px 13px #263e5518!important}
+.fabzora-bottom-nav{background:rgba(246,250,254,.78)!important;border:1px solid #ffffffed!important;border-radius:26px!important;box-shadow:0 10px 36px #1b344a2b,inset 0 1px #fff!important;backdrop-filter:blur(24px) saturate(170%)!important;-webkit-backdrop-filter:blur(24px) saturate(170%)!important}
+.fabzora-bottom-item{border-radius:18px!important;color:#233c52!important}
+.fabzora-bottom-item:active{background:#9dbbd333!important}
+.chat-widget,.chatbot-widget,.fabzora-chat,.ai-chat-widget,.chat-launcher,.chat-toggle,.floating-chat-button{border:1px solid #ffffffd9!important;border-radius:24px!important;box-shadow:0 8px 26px #1b344a25,inset 0 1px #fff!important;backdrop-filter:blur(18px) saturate(155%);-webkit-backdrop-filter:blur(18px) saturate(155%)}
+footer,.reference-footer,.checkout-footer{background:rgba(238,245,250,.8)!important;border-top:1px solid #ffffffed!important}
+.footer-main,.footer-bottom{border-color:#b9cbd933!important}
+a,button{ -webkit-tap-highlight-color:transparent}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+.reference-search,.reference-services,.newsletter,.story-copy,.hero-copy,.order-track-form,.reference-category-nav,.announcement,.reference-topbar,.product-card,.category-card,.cart-drawer,.category-drawer,.product-dialog,.checkout-dialog,.checkout-panel,.order-summary,.fz-account-card,.fabzora-bottom-nav,.menu-toggle,.filter,.product-tag,.product-badge,.discount-badge,.stock-badge{backdrop-filter:blur(18px) saturate(155%);-webkit-backdrop-filter:blur(18px) saturate(155%)}
+}
+@media(max-width:760px){
+body{background:radial-gradient(ellipse at 50% 0%,#dcebf7a6,transparent 42%),linear-gradient(150deg,#f6faff,#edf3f8 65%,#f9fbfd)!important}
+.reference-main,.section-wrap{background:transparent!important}
+#shop-by-category .category-card strong{font-size:10px!important;padding:8px 5px!important}
+.product-card,#product-grid .product-card{border-radius:15px!important}
+.product-image{border-radius:11px!important}
+.fabzora-bottom-nav{left:10px!important;right:10px!important;bottom:max(8px,env(safe-area-inset-bottom))!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+
+/* --- Liquid Glass typography: all storefront copy, labels and prices --- */
+:root{
+ --fz-type-ink:#172d40;
+ --fz-type-muted:#607487;
+ --fz-type-accent:#294e6b;
+}
+html,body,button,input,select,textarea{
+ font-family:'Noto Sans Bengali','Manrope',Arial,sans-serif!important;
+ -webkit-font-smoothing:antialiased;
+ text-rendering:optimizeLegibility;
+}
+body{color:var(--fz-type-ink)!important;letter-spacing:0!important}
+h1,h2,h3,h4,h5,h6,
+.section-heading,.section-heading h2,
+#new-arrivals,#new-arrivals h2,
+.reference-section h2,.section-title,.page-title,
+.checkout-title,.drawer-title,.modal-title{
+ font-family:'Manrope','Noto Sans Bengali',Arial,sans-serif!important;
+ color:#18344b!important;
+ font-weight:800!important;
+ letter-spacing:-.035em!important;
+ line-height:1.2!important;
+ text-wrap:balance;
+}
+p,.description,.product-description,.section-subtitle,.muted,
+small,.helper-text,.empty-state,.footer-text{
+ color:var(--fz-type-muted)!important;
+ line-height:1.65!important;
+}
+a,.reference-category-link,.desktop-nav a,
+.fabzora-bottom-item,.footer-links a{
+ color:#29465f!important;
+ font-weight:600!important;
+ text-decoration:none;
+}
+button,.primary-button,.quick-add,.product-shop-now,
+.product-add-cart,.checkout-submit,.checkout-button,
+.dark-button,.order-track-form button{
+ font-family:'Noto Sans Bengali','Manrope',Arial,sans-serif!important;
+ font-weight:700!important;
+ letter-spacing:0!important;
+ text-shadow:none!important;
+}
+.product-meta,.product-meta strong,.product-name,
+.product-title,.product-card h3,.product-card h4{
+ color:#1b3449!important;
+ font-family:'Noto Sans Bengali','Manrope',Arial,sans-serif!important;
+ font-weight:700!important;
+ line-height:1.45!important;
+}
+.product-meta>span,.price,.product-price,
+.current-price,.checkout-total,.cart-total{
+ color:#173b56!important;
+ font-weight:800!important;
+ font-variant-numeric:tabular-nums;
+}
+del,.old-price,.compare-price{color:#8292a0!important;font-weight:500!important}
+.discount,.discount-text,.discount-badge{color:#315c78!important;font-weight:700!important}
+label,.form-label,.checkout-label,
+input::placeholder,textarea::placeholder{
+ color:#526b80!important;
+ font-weight:500!important;
+}
+input,select,textarea{font-size:14px!important;line-height:1.5!important}
+input:focus,select:focus,textarea:focus{
+ outline:2px solid rgba(76,126,163,.24)!important;
+ border-color:rgba(83,132,168,.65)!important;
+}
+.reference-category-link,.filter,.tab,.nav-link{
+ font-size:13px!important;font-weight:700!important;
+}
+footer,footer p,footer a,.footer-main,.footer-bottom{
+ color:#52697c!important;
+}
+footer h3,footer h4,footer strong{color:#203e56!important}
+.announcement,.reference-topbar{font-size:12px!important;font-weight:600!important}
+@media(max-width:760px){
+ h1,.page-title{font-size:clamp(24px,6vw,32px)!important}
+ h2,.section-heading h2,.section-title{font-size:clamp(19px,5vw,25px)!important}
+ h3{font-size:17px!important}
+ p,.product-description{font-size:13px!important}
+ .product-meta strong,.product-name,.product-title{font-size:12px!important}
+ .product-meta>span,.price,.product-price{font-size:14px!important}
+ button,.primary-button,.quick-add,.checkout-submit{font-size:13px!important}
+}
