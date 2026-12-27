@@ -39,7 +39,7 @@ function render(){
    <div class="product-page-price-row"><strong class="product-page-price">${money(p.price)}</strong>${p.oldPrice>p.price?`<del>${money(p.oldPrice)}</del><span class="product-page-discount">${discount}% OFF</span>`:""}</div>
    ${p.colors.length?`<fieldset class="product-page-color-options"><legend>Color <span id="selected-color-label">— Select color</span></legend><div class="product-page-color-list">${p.colors.map(v=>`<label><input type="radio" name="page-color" value="${esc(v)}"><span>${esc(v)}</span></label>`).join("")}</div></fieldset>`:""}
    ${p.sizes.length?`<label class="product-page-size-select">Size<select id="page-size"><option value="">Choose a size</option>${p.sizes.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("")}</select></label>`:""}
-   ${p.sizes.length?`<button type="button" id="page-size-guide" style="background:none;border:0;text-decoration:underline;cursor:pointer;padding:4px 0 12px;color:inherit;font:inherit">📏 সাইজ গাইড</button>`:""}
+   ${p.sizeGuideImage?`<button type="button" id="page-size-guide" style="background:none;border:0;text-decoration:underline;cursor:pointer;padding:4px 0 12px;color:inherit;font:inherit">📏 সাইজ গাইড</button>`:""}
    <div class="product-page-quantity product-page-quantity-actions"><span>Quantity</span><div class="product-page-quantity-control"><button type="button" id="qty-minus" aria-label="Decrease quantity">−</button><output id="page-qty">1</output><button type="button" id="qty-plus" aria-label="Increase quantity">+</button></div><button type="button" class="product-add-cart" id="page-add-to-cart" ${outOfStock?"disabled":""}>${outOfStock?"OUT OF STOCK":"ADD TO CART"}</button></div>
    <div class="product-page-actions"><button type="button" class="product-shop-now" id="page-shop-now" ${outOfStock?"disabled":""}>${outOfStock?"OUT OF STOCK":"ORDER NOW"}</button></div>
    <a href="#" class="product-whatsapp-order" id="page-whatsapp-order" style="display:block;margin-top:10px;padding:13px 16px;text-align:center;border:1px solid #25D366;border-radius:8px;color:#128C45;background:#F3FFF6;text-decoration:none;font-size:14px;font-weight:700">WhatsApp-এ অর্ডার করুন</a>
@@ -141,11 +141,13 @@ function render(){
   let dialog=document.getElementById("fabzora-size-guide");
   if(!dialog){
    dialog=document.createElement("dialog");dialog.id="fabzora-size-guide";
-   dialog.style.cssText="max-width:min(90vw,440px);border:1px solid #ddd;border-radius:14px;padding:22px;color:#222;background:#fff";
-   dialog.innerHTML='<h2 style="margin:0 0 12px">সাইজ গাইড</h2><p>সঠিক সাইজ বেছে নিতে আপনার আরামদায়ক পোশাকটি সমতল জায়গায় রেখে মাপ নিন।</p><ul style="padding-left:20px;line-height:1.7"><li>বুক: বগল থেকে বগল পর্যন্ত মেপে দ্বিগুণ করুন।</li><li>লম্বা: কাঁধের ওপর থেকে পোশাকের নিচ পর্যন্ত মাপুন।</li><li>কাঁধ: এক কাঁধের সেলাই থেকে অন্য কাঁধ পর্যন্ত মাপুন।</li></ul><p>পণ্যভেদে সাইজ আলাদা হতে পারে। অর্ডারের আগে নির্দিষ্ট মাপ জানতে WhatsApp-এ যোগাযোগ করুন।</p><button type="button" style="padding:10px 20px;border:1px solid #aaa;border-radius:8px;background:#fff;color:#222;cursor:pointer">বন্ধ করুন</button>';
+   dialog.style.cssText="width:min(94vw,680px);max-width:94vw;max-height:90vh;overflow:auto;border:1px solid #ddd;border-radius:14px;padding:12px;color:#222;background:#fff";
+   dialog.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px"><h2 style="font-size:18px;margin:0">সাইজ গাইড</h2><button type="button" aria-label="বন্ধ করুন" style="padding:8px 13px;border:1px solid #aaa;border-radius:8px;background:#fff;color:#222;cursor:pointer">✕</button></div><img id="fabzora-size-guide-image" alt="FABZORA Size Guide" style="display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;border-radius:8px">';
    document.body.appendChild(dialog);dialog.querySelector("button").addEventListener("click",()=>dialog.close());
    dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
   }
+  dialog.querySelector("img").src=p.sizeGuideImage;
+  dialog.querySelector("img").alt=(p.sizeGuideType||"")+" Size Guide";
   dialog.showModal();
  });
  const waOrder=document.getElementById("page-whatsapp-order");
@@ -163,7 +165,7 @@ function render(){
  loadRelated();
  loadRecentlyViewed();
 }
-function fromRow(d){const sale=Number(d.sale_price||0),base=Number(d.price||0),image=d.img||d.image_url||fallback;return{id:d.id,name:d.name,price:sale>0?sale:base,oldPrice:sale>0?base:Number(d.old_price||0),description:d.descr||d.description||"",inStock:d.in_stock===true,image,images:Array.isArray(d.images)&&d.images.length?d.images:[image],sizes:Array.isArray(d.sizes)?d.sizes:[],colors:Array.isArray(d.colors)?d.colors:[],colorImages:d.color_images&&typeof d.color_images==="object"?d.color_images:{}};}
+function fromRow(d){const sale=Number(d.sale_price||0),base=Number(d.price||0),image=d.img||d.image_url||fallback;return{id:d.id,name:d.name,price:sale>0?sale:base,oldPrice:sale>0?base:Number(d.old_price||0),description:d.descr||d.description||"",inStock:d.in_stock===true,image,images:Array.isArray(d.images)&&d.images.length?d.images:[image],sizes:Array.isArray(d.sizes)?d.sizes:[],colors:Array.isArray(d.colors)?d.colors:[],colorImages:d.color_images&&typeof d.color_images==="object"?d.color_images:{},sizeGuideImage:d.size_guide_image||"",sizeGuideType:d.size_guide_type||""};}
 async function loadRecentlyViewed(){
  try{
   const section=document.getElementById("recently-viewed-products");
@@ -173,7 +175,7 @@ async function loadRecentlyViewed(){
   try{ids=JSON.parse(localStorage.getItem("fabzora-recently-viewed")||"[]");}catch{}
   ids=ids.filter(value=>String(value)!==String(id)).slice(0,8);
   if(!ids.length)return;
-  const{data,error}=await db.from("products_public").select("id,name,cat,price,old_price,descr,img,images,sizes,colors,color_images,in_stock").eq("is_active",true).in("id",ids);
+  const{data,error}=await db.from("products_public").select("id,name,cat,price,old_price,descr,img,images,sizes,colors,color_images,in_stock,size_guide_image,size_guide_type").eq("is_active",true).in("id",ids);
   if(error)throw error;
   const byId=new Map((data||[]).map(row=>[String(row.id),fromRow(row)]));
   const recent=ids.map(value=>byId.get(String(value))).filter(Boolean);
@@ -182,7 +184,7 @@ async function loadRecentlyViewed(){
   section.hidden=false;
  }catch(e){console.warn("Recently viewed products could not be loaded:",e);}
 }
-async function loadRelated(){try{const{data}=await db.from("products_public").select("id,name,cat,price,old_price,descr,img,images,sizes,colors,color_images,in_stock").eq("active",true).neq("id",id).order("created_at",{ascending:false}).limit(4);if(!data?.length)return;const section=document.getElementById("related-products"),grid=document.getElementById("related-grid");grid.innerHTML=data.map(d=>{const p=fromRow(d);return `<a class="product-related-card" href="./product.html?id=${encodeURIComponent(p.id)}"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"><strong>${esc(p.name)}</strong><span>${money(p.price)}</span></a>`;}).join("");section.hidden=false;}catch(e){console.warn(e);}}
+async function loadRelated(){try{const{data}=await db.from("products_public").select("id,name,cat,price,old_price,descr,img,images,sizes,colors,color_images,in_stock,size_guide_image,size_guide_type").eq("active",true).neq("id",id).order("created_at",{ascending:false}).limit(4);if(!data?.length)return;const section=document.getElementById("related-products"),grid=document.getElementById("related-grid");grid.innerHTML=data.map(d=>{const p=fromRow(d);return `<a class="product-related-card" href="./product.html?id=${encodeURIComponent(p.id)}"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"><strong>${esc(p.name)}</strong><span>${money(p.price)}</span></a>`;}).join("");section.hidden=false;}catch(e){console.warn(e);}}
 async function load(){if(!id||!db){root.innerHTML="<p class='product-load-error'>Product could not be found.</p>";return;}const{data,error}=await db.from("products_public").select("id,name,cat,price,old_price,descr,img,images,sizes,colors,color_images,in_stock").eq("id",id).eq("active",true).maybeSingle();if(error||!data){root.innerHTML="<p class='product-load-error'>This product is unavailable.</p>";return;}product=fromRow(data);window.fabzoraTrack?.("product_view",{product_id:String(product.id),product_name:product.name});try{const key="fabzora-recently-viewed",items=JSON.parse(localStorage.getItem(key)||"[]").filter(x=>String(x)!==String(product.id));items.unshift(product.id);localStorage.setItem(key,JSON.stringify(items.slice(0,8)));}catch(e){console.warn("Recently viewed storage unavailable",e);}render();}
 load();
 })();
