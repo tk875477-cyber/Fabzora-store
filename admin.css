@@ -367,3 +367,26 @@ body.dark #orders-panel .order-head,body.dark #orders-panel .order-actions{borde
 body.dark #orders-panel .order-date,body.dark #orders-panel .info-label,body.dark #orders-panel .product-meta,body.dark #orders-panel .money{color:#9aa8bd}
 body.dark #orders-panel .action{background:#151f30;color:#edf2fa;border-color:#29364a}
 body.dark #orders-panel .action.primary{background:#e94b56;color:#fff;border-color:#e94b56}
+
+/* Per-order BDCourier fraud report */
+#orders-panel .fraud-order-card{margin:0 0 13px;padding:13px;border:1px solid #dce5ef;border-radius:12px;background:#f8fbff;color:#172033}
+#orders-panel .fraud-order-top,#orders-panel .fraud-order-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#orders-panel .fraud-order-top strong{font-size:13px;font-weight:850}
+#orders-panel .fraud-order-phone{margin-top:5px;font-size:11px;color:#64748b}
+#orders-panel .fraud-order-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:11px 0}
+#orders-panel .fraud-order-stats>div{min-width:0;padding:9px 7px;border-radius:8px;background:#fff;border:1px solid #e6edf5}
+#orders-panel .fraud-order-stats small{display:block;font-size:9px;line-height:1.35;color:#64748b}
+#orders-panel .fraud-order-stats b{display:block;margin-top:4px;font-size:14px;overflow-wrap:anywhere}
+#orders-panel .fraud-status,#orders-panel .fraud-risk{display:inline-flex;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:800;background:#e8edf4;color:#475569}
+#orders-panel .fraud-status.fraud-completed,#orders-panel .risk-safe,#orders-panel .risk-low{background:#dcf8e8;color:#167044}
+#orders-panel .fraud-status.fraud-failed,#orders-panel .fraud-status.fraud-not_configured{background:#ffe8e8;color:#b42318}
+#orders-panel .risk-medium{background:#fff2d6;color:#925500}
+#orders-panel .risk-high,#orders-panel .risk-danger{background:#ffe5e5;color:#b42318}
+#orders-panel .fraud-check-button{min-height:34px;padding:7px 12px;border:1px solid #cbd8e8;background:#fff;color:#173b73;border-radius:8px;font-size:11px;font-weight:800}
+#orders-panel .fraud-check-button:disabled{opacity:.5}
+#orders-panel .fraud-error{display:block;margin-top:8px;color:#b42318;font-size:10px;overflow-wrap:anywhere}
+#orders-panel .fraud-checked-at{display:block;margin-top:8px;color:#64748b;font-size:10px}
+body.dark #orders-panel .fraud-order-card{background:#111d2e;border-color:#29364a;color:#edf2fa}
+body.dark #orders-panel .fraud-order-stats>div{background:#172438;border-color:#29364a}
+body.dark #orders-panel .fraud-order-stats small,body.dark #orders-panel .fraud-order-phone{color:#9aa8bd}
+@media(max-width:420px){#orders-panel .fraud-order-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
