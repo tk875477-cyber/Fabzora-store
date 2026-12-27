@@ -112,7 +112,7 @@ function renderOrders(){
  const date=o.created_at?new Date(o.created_at).toLocaleString("bn-BD"):"";
  const itemHtml=items.map(i=>'<div class="os-item">'+escapeHtml(i.product_name||i.name||i.title||"Product")+' '+escapeHtml([i.color,i.size].filter(Boolean).join(" / "))+' × '+Number(i.quantity||i.qty||1)+'</div>').join("");
  return '<article class="os-card"><div class="os-line"><div><b>#'+escapeHtml(o.order_no||o.id)+'</b> <small>'+escapeHtml(date)+'</small></div><strong class="os-price">'+money(total(o))+'</strong></div><div class="os-line"><div><div class="os-name">'+escapeHtml(name)+'</div><small>'+escapeHtml(area||o.address||"")+' · '+escapeHtml(o.payment_method||"COD")+' ('+escapeHtml(o.payment_status||"Unpaid") +')</small></div><select aria-label="Order status" data-card-status="'+escapeHtml(o.id)+'" class="os-status '+st+'">'+statuses.map(([v,l])=>'<option value="'+v+'" '+(v===st?'selected':'')+'>'+l+'</option>').join("")+'</select></div><div class="os-itembox">'+(itemHtml||'পণ্যের তথ্য নেই')+'</div><div class="os-line"><a class="os-phone" href="tel:'+escapeHtml(phone)+'">☎ '+escapeHtml(phone||"—")+'</a><button class="os-view" data-open-order="'+escapeHtml(o.id)+'">View</button></div>'+
- '<section class="os-fraud-check"><div class="os-fraud-head"><b>🛡 BDCourier Fraud Checker</b><small>ম্যানুয়ালি নম্বর সার্চ করুন</small></div><div class="os-fraud-controls"><input type="tel" inputmode="tel" value="'+escapeHtml(phone)+'" placeholder="01XXXXXXXXX" aria-label="Fraud check phone number" data-fraud-phone="'+escapeHtml(o.id)+'"><button type="button" data-fraud-search="'+escapeHtml(o.id)+'">Search Number</button></div><div class="os-fraud-result" data-fraud-result="'+escapeHtml(o.id)+'" aria-live="polite"></div></section></article>'
+ '<button type="button" class="os-view os-fraud-open" data-fraud-open="'+escapeHtml(o.id)+'">🛡 Fraud Check</button></div></article>'
  }).join(""):'<p class="empty">কোনো অর্ডার পাওয়া যায়নি।</p>';
 }
 document.getElementById("orders-list")?.addEventListener("change",async e=>{const s=e.target.closest("[data-card-status]");if(!s)return;const o=orderRows.find(x=>String(x.id)===s.dataset.cardStatus);if(!o)return;if(!confirm("অর্ডারের স্ট্যাটাস পরিবর্তন করবেন?")){renderOrders();return;}s.disabled=true;await updateOrderStatus(o.id,s.value);});
@@ -434,16 +434,34 @@ document.getElementById("save-bdcourier-key")?.addEventListener("click",async()=
  if(error){status.textContent="Save হয়নি: "+error.message;return;}
  input.value="";status.textContent=data?.message||"API Key সংরক্ষণ হয়েছে।";
 });
-document.getElementById("orders-list")?.addEventListener("click",async e=>{
- const button=e.target.closest("[data-fraud-search]");if(!button)return;
- const card=button.closest(".os-card"),input=card?.querySelector("[data-fraud-phone]"),result=card?.querySelector("[data-fraud-result]");
- const phone=(input?.value||"").trim();
- if(!phone){if(result)result.textContent="আগে ফোন নম্বর লিখুন।";input?.focus();return;}
- button.disabled=true;button.textContent="Searching…";if(result)result.textContent="BDCourier থেকে রিপোর্ট আনা হচ্ছে…";
- const {data,error}=await db.functions.invoke("courier-check",{body:{action:"search",phone}});
- button.disabled=false;button.textContent="Search Number";
- if(error){let detail=error.message||"Search failed";try{if(error.context?.json){const b=await error.context.json();detail=b.error||detail;}}catch(_){}if(result)result.textContent="সার্চ হয়নি: "+detail;return;}
- if(result)courierRenderResult(data,result);
+function openFraudCheck(orderId){
+ const order=orderRows.find(x=>String(x.id)===String(orderId));if(!order)return;
+ let modal=document.getElementById("fraud-check-modal");
+ if(!modal){modal=document.createElement("div");modal.id="fraud-check-modal";modal.className="os-modal";document.body.appendChild(modal);}
+ const phone=String(order.phone||order.customer_phone||"").trim();
+ modal.hidden=false;modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");
+ modal.innerHTML='<div class="detail-head"><div><h3>🛡 BDCourier Fraud Checker</h3><small>Order #'+escapeHtml(order.order_no||order.id)+'</small></div><button type="button" data-close-fraud>বন্ধ</button></div>'+
+ '<label class="fraud-modal-label">মোবাইল নম্বর</label><div class="os-fraud-controls"><input id="fraud-modal-phone" type="tel" inputmode="tel" value="'+escapeHtml(phone)+'" placeholder="01XXXXXXXXX"><button type="button" data-fraud-run>Search Number</button></div>'+
+ '<div id="fraud-modal-result" class="os-fraud-result" aria-live="polite"></div>';
+ document.body.classList.add("os-modal-open");modal.querySelector("#fraud-modal-phone")?.focus();
+}
+document.getElementById("orders-list")?.addEventListener("click",e=>{
+ const button=e.target.closest("[data-fraud-open]");if(button)openFraudCheck(button.dataset.fraudOpen);
+});
+document.getElementById("fraud-check-modal")?.addEventListener("click",async e=>{
+ const modal=e.currentTarget;
+ if(e.target.closest("[data-close-fraud]")){modal.hidden=true;document.body.classList.remove("os-modal-open");return;}
+ const button=e.target.closest("[data-fraud-run]");if(!button)return;
+ const phone=(modal.querySelector("#fraud-modal-phone")?.value||"").trim(),result=modal.querySelector("#fraud-modal-result");
+ if(!phone){result.textContent="আগে ফোন নম্বর লিখুন।";modal.querySelector("#fraud-modal-phone")?.focus();return;}
+ button.disabled=true;button.textContent="Searching…";result.textContent="BDCourier থেকে রিপোর্ট আনা হচ্ছে…";
+ try{
+  const {data,error}=await db.functions.invoke("courier-check",{body:{action:"search",phone}});
+  if(error)throw error;
+  if(data?.error)throw new Error(data.error);
+  courierRenderResult(data,result);
+ }catch(err){result.textContent="সার্চ হয়নি: "+(err.message||"Search failed");}
+ finally{button.disabled=false;button.textContent="Search Number";}
 });
 document.getElementById("search-courier-history")?.addEventListener("click",async()=>{
  const input=document.getElementById("courier-history-phone"),message=document.getElementById("courier-history-message"),button=document.getElementById("search-courier-history"),box=document.getElementById("bdcourier-results");
