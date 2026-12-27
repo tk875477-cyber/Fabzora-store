@@ -111,7 +111,8 @@ function renderOrders(){
  const address=[o.address,area].filter(Boolean).join(", ");
  const date=o.created_at?new Date(o.created_at).toLocaleString("bn-BD"):"";
  const itemHtml=items.map(i=>'<div class="os-item">'+escapeHtml(i.product_name||i.name||i.title||"Product")+' '+escapeHtml([i.color,i.size].filter(Boolean).join(" / "))+' × '+Number(i.quantity||i.qty||1)+'</div>').join("");
- return '<article class="os-card"><div class="os-line"><div><b>#'+escapeHtml(o.order_no||o.id)+'</b> <small>'+escapeHtml(date)+'</small></div><strong class="os-price">'+money(total(o))+'</strong></div><div class="os-line"><div><div class="os-name">'+escapeHtml(name)+'</div><small>'+escapeHtml(area||o.address||"")+' · '+escapeHtml(o.payment_method||"COD")+' ('+escapeHtml(o.payment_status||"Unpaid") +')</small></div><select aria-label="Order status" data-card-status="'+escapeHtml(o.id)+'" class="os-status '+st+'">'+statuses.map(([v,l])=>'<option value="'+v+'" '+(v===st?'selected':'')+'>'+l+'</option>').join("")+'</select></div><div class="os-itembox">'+(itemHtml||'পণ্যের তথ্য নেই')+'</div><div class="os-line"><a class="os-phone" href="tel:'+escapeHtml(phone)+'">☎ '+escapeHtml(phone||"—")+'</a><button class="os-view" data-open-order="'+escapeHtml(o.id)+'">View</button></div></article>';
+ return '<article class="os-card"><div class="os-line"><div><b>#'+escapeHtml(o.order_no||o.id)+'</b> <small>'+escapeHtml(date)+'</small></div><strong class="os-price">'+money(total(o))+'</strong></div><div class="os-line"><div><div class="os-name">'+escapeHtml(name)+'</div><small>'+escapeHtml(area||o.address||"")+' · '+escapeHtml(o.payment_method||"COD")+' ('+escapeHtml(o.payment_status||"Unpaid") +')</small></div><select aria-label="Order status" data-card-status="'+escapeHtml(o.id)+'" class="os-status '+st+'">'+statuses.map(([v,l])=>'<option value="'+v+'" '+(v===st?'selected':'')+'>'+l+'</option>').join("")+'</select></div><div class="os-itembox">'+(itemHtml||'পণ্যের তথ্য নেই')+'</div><div class="os-line"><a class="os-phone" href="tel:'+escapeHtml(phone)+'">☎ '+escapeHtml(phone||"—")+'</a><button class="os-view" data-open-order="'+escapeHtml(o.id)+'">View</button></div>'+
+ '<section class="os-fraud-check"><div class="os-fraud-head"><b>🛡 BDCourier Fraud Checker</b><small>ম্যানুয়ালি নম্বর সার্চ করুন</small></div><div class="os-fraud-controls"><input type="tel" inputmode="tel" value="'+escapeHtml(phone)+'" placeholder="01XXXXXXXXX" aria-label="Fraud check phone number" data-fraud-phone="'+escapeHtml(o.id)+'"><button type="button" data-fraud-search="'+escapeHtml(o.id)+'">Search Number</button></div><div class="os-fraud-result" data-fraud-result="'+escapeHtml(o.id)+'" aria-live="polite"></div></section></article>'
  }).join(""):'<p class="empty">কোনো অর্ডার পাওয়া যায়নি।</p>';
 }
 document.getElementById("orders-list")?.addEventListener("change",async e=>{const s=e.target.closest("[data-card-status]");if(!s)return;const o=orderRows.find(x=>String(x.id)===s.dataset.cardStatus);if(!o)return;if(!confirm("অর্ডারের স্ট্যাটাস পরিবর্তন করবেন?")){renderOrders();return;}s.disabled=true;await updateOrderStatus(o.id,s.value);});
@@ -399,8 +400,8 @@ document.getElementById("refresh-abandoned-carts")?.addEventListener("click",loa
 // BDCourier integration: API key is stored server-side, never in browser storage.
 function courierEscape(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function courierNumber(v){const n=Number(v);return Number.isFinite(n)?n.toLocaleString("bn-BD"):"—";}
-function courierRenderResult(payload){
- const box=document.getElementById("bdcourier-results");if(!box)return;
+function courierRenderResult(payload,targetBox){
+ const box=targetBox||document.getElementById("bdcourier-results");if(!box)return;
  // Supabase Edge Function may return the API body directly or inside a data/result envelope.
  let response=payload?.result??payload;
  if(response?.data?.data&&response?.data?.status)response=response.data;
@@ -432,6 +433,17 @@ document.getElementById("save-bdcourier-key")?.addEventListener("click",async()=
  button.disabled=false;
  if(error){status.textContent="Save হয়নি: "+error.message;return;}
  input.value="";status.textContent=data?.message||"API Key সংরক্ষণ হয়েছে।";
+});
+document.getElementById("orders-list")?.addEventListener("click",async e=>{
+ const button=e.target.closest("[data-fraud-search]");if(!button)return;
+ const card=button.closest(".os-card"),input=card?.querySelector("[data-fraud-phone]"),result=card?.querySelector("[data-fraud-result]");
+ const phone=(input?.value||"").trim();
+ if(!phone){if(result)result.textContent="আগে ফোন নম্বর লিখুন।";input?.focus();return;}
+ button.disabled=true;button.textContent="Searching…";if(result)result.textContent="BDCourier থেকে রিপোর্ট আনা হচ্ছে…";
+ const {data,error}=await db.functions.invoke("courier-check",{body:{action:"search",phone}});
+ button.disabled=false;button.textContent="Search Number";
+ if(error){let detail=error.message||"Search failed";try{if(error.context?.json){const b=await error.context.json();detail=b.error||detail;}}catch(_){}if(result)result.textContent="সার্চ হয়নি: "+detail;return;}
+ if(result)courierRenderResult(data,result);
 });
 document.getElementById("search-courier-history")?.addEventListener("click",async()=>{
  const input=document.getElementById("courier-history-phone"),message=document.getElementById("courier-history-message"),button=document.getElementById("search-courier-history"),box=document.getElementById("bdcourier-results");
