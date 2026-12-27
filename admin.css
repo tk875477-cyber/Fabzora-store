@@ -433,3 +433,10 @@ body.fabzora-dark .order-search-wrap input{background:#081d15;color:#e7f5ee;bord
 .dashboard-menu-group{display:flex;flex-direction:column;gap:3px;margin:0 0 5px}
 .sidebar .dashboard-submenu-item{margin-left:17px;width:calc(100% - 17px);padding-left:18px!important;min-height:38px;border-left:2px solid #d9dce3;border-radius:0 8px 8px 0;color:#5b6470;font-size:13px}
 .sidebar .dashboard-submenu-item.active{background:#eeedf8;color:#29215f;border-left-color:#29215f;font-weight:750}
+
+/* Orders: approved compact mobile cards */
+.orders-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+.os-stat,.os-card{background:var(--panel-bg,#fff);color:#152033;border:1px solid #dce2e9;border-radius:14px;box-shadow:0 1px 3px #1520330d}
+.os-stat{padding:12px;display:flex;flex-direction:column;gap:3px}.os-stat small,.os-stat span,.os-card small{color:#56667b;font-size:12px}.os-stat strong{font-size:24px;line-height:1.3}.os-stat.pending strong{color:#b74c00}.os-stat.progress strong{color:#1758ed}.os-stat.value strong{color:#008442}
+#orders-list{display:grid;gap:12px;margin-top:14px}.os-card{padding:14px;display:grid;gap:12px;min-width:0}.os-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.os-line>div{min-width:0}.os-name{font-weight:700;font-size:17px}.os-price{color:#1758ed;font-size:17px}.os-itembox{padding:10px;background:#f2f5f9;border-radius:9px;color:#26364a;overflow-wrap:anywhere}.os-item+.os-item{margin-top:6px}.os-phone{color:#1758ed;font-weight:600;text-decoration:none}.os-view,.os-status{border:1px solid #dce2e9;border-radius:9px;padding:8px 12px;font:inherit;font-weight:600;background:#fff;color:#152033}.os-view{background:#1758ed;color:white;border:0;cursor:pointer}.os-status.pending{background:#fff1dc;color:#9b4600}.os-status.confirmed,.os-status.packing{background:#e7efff;color:#174fb8}.os-status.delivered{background:#e1f5e8;color:#08733c}.os-status.cancelled{background:#ffe6e6;color:#a51e1e}
+@media(min-width:850px){.orders-summary{grid-template-columns:repeat(4,minmax(0,1fr))}}
