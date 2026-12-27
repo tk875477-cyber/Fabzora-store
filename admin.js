@@ -236,11 +236,17 @@ document.getElementById("pathao-store-select")?.addEventListener("change",e=>{
  document.getElementById("pathao-store-id").value=e.target.value;
 });
 
-// Sidebar navigation: every admin module opens on its own page.
-function showAdminPage(page){
+// Sidebar navigation: keep the selected Admin page in the URL so refresh restores it.
+function showAdminPage(page,updateUrl=true){
+ const exists=[...document.querySelectorAll(".admin-page")].some(el=>el.dataset.view===page);
+ if(!exists)page="dashboard";
  document.querySelectorAll(".admin-page").forEach(el=>el.classList.toggle("active",el.dataset.view===page));
  document.querySelectorAll(".menu-item").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
+ if(updateUrl && location.hash!=="#"+page) history.replaceState(null,"",location.pathname+location.search+"#"+page);
 }
+const initialAdminPage=decodeURIComponent(location.hash.slice(1));
+showAdminPage(initialAdminPage||"dashboard",false);
+window.addEventListener("hashchange",()=>showAdminPage(decodeURIComponent(location.hash.slice(1))||"dashboard",false));
 document.querySelector(".sidebar")?.addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b)showAdminPage(b.dataset.page);});
 document.querySelector('[data-view="dashboard"]')?.addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b){showAdminPage(b.dataset.page);if(b.dataset.page==="products")document.getElementById("add-toggle")?.click();}});
 document.querySelector("[data-admin-home]")?.addEventListener("click",e=>{e.preventDefault();showAdminPage("dashboard");window.scrollTo({top:0,behavior:"smooth"});});
