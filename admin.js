@@ -103,7 +103,7 @@ function renderOrders(){
  const rows=orderRows.filter(o=>(orderFilter==="all"||norm(o.status)===orderFilter)&&(!q||[o.order_no,o.id,o.customer_name,o.name,o.phone,o.customer_phone,o.address,o.district,o.area,o.upazila,o.thana].some(v=>String(v||"").toLowerCase().includes(q))));
  document.querySelectorAll('[data-order-filter]').forEach(x=>{x.classList.toggle('active',x.dataset.orderFilter===orderFilter);const k=x.dataset.orderFilter;const label=k==='all'?'All':(statuses.find(s=>s[0]===k)||[])[1]||k;x.textContent=label+' ('+(k==='all'?orderRows.length:count(k))+')';});
  let stats=document.getElementById("orders-summary");
- if(!stats){stats=document.createElement("div");stats.id="orders-summary";stats.className="orders-summary";document.getElementById("orders-search").parentElement.before(stats);}
+ if(!stats){stats=document.createElement("div");stats.id="orders-summary";stats.className="orders-summary";document.querySelector(".order-filters").before(stats);}
  stats.innerHTML=[["Total Orders",orderRows.length,"All orders",""],["Pending (New)",count("pending"),"Need confirmation call","pending"],["In Progress",count("confirmed")+count("packing"),"Confirmed & packed","progress"],["Order Value",money(orderRows.filter(o=>norm(o.status)!=="cancelled").reduce((s,o)=>s+total(o),0)),count("delivered")+" delivered","value"]].map(a=>'<div class="os-stat '+a[3]+'"><small>'+escapeHtml(a[0])+'</small><strong>'+escapeHtml(a[1])+'</strong><span>'+escapeHtml(a[2])+'</span></div>').join("");
  box.innerHTML=rows.length?rows.map(o=>{
  const st=norm(o.status),phone=String(o.phone||o.customer_phone||""),name=o.customer_name||o.name||"Customer",items=Array.isArray(o.items)?o.items:[];
