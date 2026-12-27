@@ -94,12 +94,27 @@ async function loadOrders(){
 }
 function statusLabel(s){const v=String(s||'pending').toLowerCase();return ({pending:'নতুন',confirmed:'কনফার্মড',packing:'প্যাকিং',shipped:'ডেলিভারিতে',delivered:'ডেলিভারড',cancelled:'বাতিল',canceled:'বাতিল'})[v]||s;}
 function renderOrders(){
- document.querySelectorAll('[data-order-filter]').forEach(x=>x.classList.toggle('active',x.dataset.orderFilter===orderFilter));
- const box=document.getElementById("orders-list");
+ const box=document.getElementById("orders-list");if(!box)return;
+ const norm=s=>String(s||"pending").toLowerCase().replace("packed","packing").replace("canceled","cancelled");
+ const statuses=[["pending","Pending"],["confirmed","Confirmed"],["packing","Packed"],["shipped","Shipped"],["delivered","Delivered"],["cancelled","Cancelled"]];
+ const count=s=>orderRows.filter(o=>norm(o.status)===s).length;
+ const total=o=>Number(o.total_amount??o.total??0)||0;
  const q=(document.getElementById("orders-search")?.value||"").trim().toLowerCase();
- const rows=orderRows.filter(o=>(orderFilter==='all'||String(o.status||'').toLowerCase()===orderFilter)&&(!q||[o.order_no,o.id,o.customer_name,o.name,o.phone,o.customer_phone,o.address].some(v=>String(v||"").toLowerCase().includes(q))));
- box.innerHTML=rows.length?rows.map(o=>'<article class="order-row"><button class="order-open" data-open-order="'+o.id+'"><strong>#'+escapeHtml(o.order_no)+' · '+escapeHtml(o.customer_name||'Customer')+'</strong><span>'+statusLabel(o.status)+'</span><small>'+money(o.total_amount||o.total)+' · '+(Array.isArray(o.items)?o.items.length:0)+' পণ্য · '+new Date(o.created_at).toLocaleDateString('bn-BD')+'</small></button></article>').join(''):'<p class="empty">এই স্ট্যাটাসে কোনো অর্ডার নেই।</p>';
+ const rows=orderRows.filter(o=>(orderFilter==="all"||norm(o.status)===orderFilter)&&(!q||[o.order_no,o.id,o.customer_name,o.name,o.phone,o.customer_phone,o.address,o.district,o.area,o.upazila,o.thana].some(v=>String(v||"").toLowerCase().includes(q))));
+ document.querySelectorAll('[data-order-filter]').forEach(x=>{x.classList.toggle('active',x.dataset.orderFilter===orderFilter);const k=x.dataset.orderFilter;const label=k==='all'?'All':(statuses.find(s=>s[0]===k)||[])[1]||k;x.textContent=label+' ('+(k==='all'?orderRows.length:count(k))+')';});
+ let stats=document.getElementById("orders-summary");
+ if(!stats){stats=document.createElement("div");stats.id="orders-summary";stats.className="orders-summary";document.getElementById("orders-search").parentElement.before(stats);}
+ stats.innerHTML=[["Total Orders",orderRows.length,"All orders",""],["Pending (New)",count("pending"),"Need confirmation call","pending"],["In Progress",count("confirmed")+count("packing"),"Confirmed & packed","progress"],["Order Value",money(orderRows.filter(o=>norm(o.status)!=="cancelled").reduce((s,o)=>s+total(o),0)),count("delivered")+" delivered","value"]].map(a=>'<div class="os-stat '+a[3]+'"><small>'+escapeHtml(a[0])+'</small><strong>'+escapeHtml(a[1])+'</strong><span>'+escapeHtml(a[2])+'</span></div>').join("");
+ box.innerHTML=rows.length?rows.map(o=>{
+ const st=norm(o.status),phone=String(o.phone||o.customer_phone||""),name=o.customer_name||o.name||"Customer",items=Array.isArray(o.items)?o.items:[];
+ const area=[o.area,o.upazila,o.thana,o.district].filter(Boolean).join(", ");
+ const address=[o.address,area].filter(Boolean).join(", ");
+ const date=o.created_at?new Date(o.created_at).toLocaleString("bn-BD"):"";
+ const itemHtml=items.map(i=>'<div class="os-item">'+escapeHtml(i.product_name||i.name||i.title||"Product")+' '+escapeHtml([i.color,i.size].filter(Boolean).join(" / "))+' × '+Number(i.quantity||i.qty||1)+'</div>').join("");
+ return '<article class="os-card"><div class="os-line"><div><b>#'+escapeHtml(o.order_no||o.id)+'</b> <small>'+escapeHtml(date)+'</small></div><strong class="os-price">'+money(total(o))+'</strong></div><div class="os-line"><div><div class="os-name">'+escapeHtml(name)+'</div><small>'+escapeHtml(area||o.address||"")+' · '+escapeHtml(o.payment_method||"COD")+' ('+escapeHtml(o.payment_status||"Unpaid") +')</small></div><select aria-label="Order status" data-card-status="'+escapeHtml(o.id)+'" class="os-status '+st+'">'+statuses.map(([v,l])=>'<option value="'+v+'" '+(v===st?'selected':'')+'>'+l+'</option>').join("")+'</select></div><div class="os-itembox">'+(itemHtml||'পণ্যের তথ্য নেই')+'</div><div class="os-line"><a class="os-phone" href="tel:'+escapeHtml(phone)+'">☎ '+escapeHtml(phone||"—")+'</a><button class="os-view" data-open-order="'+escapeHtml(o.id)+'">View</button></div></article>';
+ }).join(""):'<p class="empty">কোনো অর্ডার পাওয়া যায়নি।</p>';
 }
+document.getElementById("orders-list")?.addEventListener("change",async e=>{const s=e.target.closest("[data-card-status]");if(!s)return;const o=orderRows.find(x=>String(x.id)===s.dataset.cardStatus);if(!o)return;if(!confirm("অর্ডারের স্ট্যাটাস পরিবর্তন করবেন?")){renderOrders();return;}s.disabled=true;await updateOrderStatus(o.id,s.value);});
 function orderFieldLabel(key){
  const labels={customer_name:"কাস্টমারের নাম",phone:"মোবাইল নম্বর",address:"ঠিকানা",district:"জেলা",upazila:"উপজেলা",thana:"থানা",area:"এলাকা",division:"বিভাগ",delivery_area:"ডেলিভারি এলাকা",payment_method:"পেমেন্ট পদ্ধতি",subtotal:"পণ্যের মূল্য",delivery_charge:"ডেলিভারি চার্জ",shipping_charge:"ডেলিভারি চার্জ",total:"সর্বমোট",total_amount:"সর্বমোট",note:"অর্ডার নোট",customer_note:"কাস্টমারের মন্তব্য",email:"ইমেইল",postal_code:"পোস্ট কোড",landmark:"নিকটস্থ পরিচিত স্থান"};
  return labels[key]||key.replace(/_/g," ").replace(/\\b\\w/g,s=>s.toUpperCase());
