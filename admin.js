@@ -169,6 +169,26 @@ function renderOrderFilters(){
  const pending=fabOrders.filter(o=>String(o.status||"pending").toLowerCase()==="pending").length;
  const panel=document.getElementById("orders-panel");if(panel)panel.dataset.pendingCount=String(pending);
 }
+
+function fraudSummary(order){
+ const r=order.fraud_check_result||{},data=r.data||r.result?.data||r.result||{},summary=data.totalSummary||data.total_summary||r.totalSummary||{};
+ let total=Number(summary.total??summary.total_parcel??0),success=Number(summary.success??summary.success_parcel??0),cancel=Number(summary.cancel??summary.cancelled_parcel??0);
+ if(!total)for(const v of Object.values(data)){if(!v||typeof v!=="object")continue;total+=Number(v.total_parcel??v.total??0);success+=Number(v.success_parcel??v.success??0);cancel+=Number(v.cancelled_parcel??v.cancel??v.cancelled??0);}
+ const ratio=Number(r.success_ratio??summary.success_ratio??summary.successRate??(total?success/total*100:NaN));
+ return{total,success,cancel,ratio:Number.isFinite(ratio)?ratio:null,risk:String(order.fraud_risk_level||r.risk_level||r.riskLevel||"").toLowerCase()};
+}
+function fraudCardHtml(order){
+ const s=fraudSummary(order),status=String(order.fraud_check_status||"not_checked").toLowerCase();
+ const labels={completed:"Checked",not_checked:"Not checked",pending:"Checking…",failed:"Check failed",not_configured:"API not configured",needs_phone:"Phone needed"};
+ const risks={safe:"Safe",low:"Low risk",medium:"Medium risk",high:"High risk",danger:"Danger"};
+ const n=v=>Number(v||0).toLocaleString("en-BD");
+ return '<section class="fraud-order-card"><div class="fraud-order-top"><strong>🛡 Courier Fraud Check</strong><span class="fraud-status fraud-'+esc(status)+'">'+esc(labels[status]||status)+'</span></div>'+
+ '<div class="fraud-order-phone">Phone: '+esc(order.phone||"—")+'</div>'+
+ '<div class="fraud-order-stats"><div><small>Total parcels</small><b>'+(s.total?n(s.total):"—")+'</b></div><div><small>Delivered</small><b>'+(s.total?n(s.success):"—")+'</b></div><div><small>Cancelled / Returned</small><b>'+(s.total?n(s.cancel):"—")+'</b></div><div><small>Success rate</small><b>'+(s.ratio===null?"—":s.ratio.toFixed(1)+"%")+'</b></div></div>'+
+ '<div class="fraud-order-bottom"><span class="fraud-risk risk-'+esc(s.risk||"unknown")+'">Risk: '+esc(risks[s.risk]||"—")+'</span><button type="button" class="action fraud-check-button" data-order-action="fraud-check" data-id="'+esc(order.id)+'" '+(!order.phone?'disabled':'')+'>'+(status==="pending"?"Checking…":"↻ Check number")+'</button></div>'+
+ (order.fraud_check_error?'<small class="fraud-error">'+esc(order.fraud_check_error)+'</small>':order.fraud_checked_at?'<small class="fraud-checked-at">Checked: '+esc(new Date(order.fraud_checked_at).toLocaleString("bn-BD"))+'</small>':'')+'</section>';
+}
+
 function renderOrders(){
  const box=document.getElementById("orders-list");if(!box)return;
  const q=String(document.getElementById("order-search")?.value||"").trim().toLowerCase();
@@ -197,7 +217,8 @@ function renderOrders(){
   const total=Number(o.total??o.total_amount??0),delivery=orderDelivery(o),discount=Number(o.discount_amount||0);
   const phone=String(o.phone||""),area=orderArea(o),displayAddress=orderAddressDisplay(o);
   const subtotal=items.reduce((sum,i)=>sum+Number(i.price||0)*Number(i.quantity||1),0);
-  const dateText=o.created_at?new Date(o.created_at).toLocaleString("bn-BD",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"";
+  const dateText=o.created_at?new Date(o.created_at).toLocaleString("bn-BD",{day:"2-digit",month:"shorfraudCardHtml(o)+
+   t",year:"numeric",hour:"2-digit",minute:"2-digit"}):"";
   const itemHtml=items.map(i=>{
    const qty=Number(i.quantity||1),price=Number(i.price||0),name=i.product_name||i.name||"Product";
    const variant=[i.color,i.size].filter(Boolean).join(" · "),image=orderProductImage(i);
@@ -279,6 +300,12 @@ document.getElementById("orders-list")?.addEventListener("click",async e=>{
  const b=e.target.closest("[data-order-action]");if(!b)return;
  const order=fabOrders.find(o=>String(o.id)===String(b.dataset.id));if(!order)return;
  const action=b.dataset.orderAction;
+ if(action==="fraud-check"){
+  b.disabled=true;b.textContent="Checking…";
+  try{const {data,error}=await db.functions.invoke("automatic-fraud-check",{body:{order_id:order.id}});if(error)throw error;if(data?.error)throw new Error(data.error);await loadOrders();}
+  catch(err){alert("Fraud Check হয়নি: "+(err.message||"API error"));b.disabled=false;b.textContent="↻ Check number";}
+  return;
+ }
  if(action==="send-pathao"){
   if(String(order.status||"").toLowerCase()!=="confirmed"||order.tracking_id){alert("শুধু Confirmed এবং আগে Pathao-তে না পাঠানো অর্ডার পাঠানো যাবে।");return;}
   const amount=Number(order.total??order.total_amount??0);
