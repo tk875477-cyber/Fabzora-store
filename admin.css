@@ -508,41 +508,66 @@ body.dark #fraud-check-modal .os-fraud-controls input{background:#172438;border-
 body.dark #fraud-check-modal .os-fraud-result .bdcourier-summary article{background:#172438;border-color:#29364a}
 
 
-/* FABZORA Admin — premium monochrome typography and icon system */
-:root{--ink:#111;--muted:#666;--paper:#f4f4f4;--line:#dedede;--accent:#111}
-html,body{background:#f4f4f4;color:#111;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-body{color:#111}
-.top,.admin-header,.sidebar,.admin-sidebar{background:#fff}
-.brand,.brand span,.eyebrow{color:#111}
-.panel,.card,.stat-card,.dashboard-card,.order-card,.product-card,.modal-content{border-color:#dedede}
-.panel,.card,.stat-card,.dashboard-card{background:#fff;box-shadow:0 5px 20px rgba(0,0,0,.045)}
-h1,h2,h3,h4,strong,.info-value,.order-id,.order-number{color:#111}
-p,.muted,small,.eyebrow{color:#666}
-.primary,.btn-primary,.active,.nav-link.active{background:#111!important;color:#fff!important;border-color:#111!important}
-.secondary,.btn-secondary{background:#eee!important;color:#111!important;border:1px solid #ddd!important}
-input,select,textarea{color:#111!important;border-color:#d5d5d5!important;border-radius:8px}
-input:focus,select:focus,textarea:focus{outline:2px solid #111!important;outline-offset:1px}
-.order-status,.status,.badge{background:#eee!important;color:#222!important}
-.status-pending,.status-confirmed,.status-shipped,.status-delivered,.status-cancelled{background:#eee!important;color:#222!important}
-.order-card,.product-card{background:#fff!important;box-shadow:0 4px 16px #0000000a!important}
-#fraud-check-modal .os-fraud-controls button{background:#111!important;color:#fff!important}
-#fraud-check-modal .os-fraud-result .bdcourier-summary article{background:#f5f5f5!important;border-color:#dedede!important}
-button,a,.nav-link{transition:background .18s ease,border-color .18s ease,transform .18s ease}
-button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:2px}
 
-/* Icons aligned with section names */
-.panel-head h2,.section-heading h2,.page-heading h2{display:flex;align-items:center;gap:9px}
-.panel-head h2:before,.section-heading h2:before,.page-heading h2:before{
- content:"";display:inline-grid;place-items:center;flex:0 0 30px;width:30px;height:30px;
- border:1px solid #dedede;border-radius:9px;background:#f5f5f5;color:#111;font-size:15px;font-weight:800
+/* FABZORA Admin — colorful, readable visual system inspired by Orders */
+:root{
+ --ink:#17243a;--muted:#65748b;--page:#f3f6fc;--panel:#edf3ff;--card:#fff;
+ --line:#dce5f2;--accent:#2160e8;--radius:14px
 }
-#dashboard .panel-head h2:before,[data-section="dashboard"] h2:before{content:"⌂"}
-#orders-panel .panel-head h2:before,[data-section="orders"] h2:before{content:"▤"}
-#products-panel .panel-head h2:before,[data-section="products"] h2:before{content:"▣"}
-#inventory-panel .panel-head h2:before,[data-section="inventory"] h2:before{content:"▥"}
-#customers-panel .panel-head h2:before,[data-section="customers"] h2:before{content:"♙"}
-#courier-panel .panel-head h2:before,[data-section="courier"] h2:before{content:"⇢"}
-#banner-panel .panel-head h2:before,[data-section="banners"] h2:before{content:"▧"}
-#reports-panel .panel-head h2:before,[data-section="reports"] h2:before{content:"▥"}
-#settings-panel .panel-head h2:before,[data-section="settings"] h2:before{content:"⚙"}
-@media(max-width:600px){.panel-head h2:before,.section-heading h2:before,.page-heading h2:before{width:27px;height:27px;flex-basis:27px;font-size:13px}}
+html,body{background:var(--page);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,"Noto Sans Bengali",sans-serif}
+.top{background:linear-gradient(110deg,#e8f0ff 0%,#f3edff 52%,#e7f8f5 100%);border:1px solid #dbe5f5;box-shadow:0 5px 18px #264d8b10}
+.top .brand,.top .brand-word{color:#1747a6!important}
+.top .brand-logo{fill:#2160e8}
+.top>span{color:#586987}
+.top>a:last-child{color:#1758c7;font-weight:700}
+.admin-toolbar{background:#e8f0ff;color:#34527e;border:1px solid #d8e5fb}
+.welcome,.page-heading{background:linear-gradient(115deg,#e8f1ff,#f0edff 60%,#e8f8f4);border:1px solid #dce6f7}
+.eyebrow{color:#3868b8;font-weight:800}
+.page-heading h2{color:#172f59}
+.page-heading p:not(.eyebrow),.muted{color:#65748b}
+.sidebar{background:linear-gradient(180deg,#edf3ff,#f4efff 60%,#eef8f7);border:1px solid #dce5f2;box-shadow:0 5px 18px #264d8b0b}
+.menu-label{color:#6d7fa0}
+.menu-item{background:#fff;border:1px solid #dce5f2;color:#34445f;box-shadow:0 1px 3px #1d3b6908;transition:all .18s ease}
+.menu-item:hover{background:#e6efff;color:#174fb8;border-color:#b9cff7;transform:translateY(-1px)}
+.menu-item.active{background:linear-gradient(110deg,#2160e8,#604be8);color:#fff;border-color:#2160e8;box-shadow:0 5px 14px #2160e833}
+.menu-item.active:hover{background:linear-gradient(110deg,#2160e8,#604be8);color:#fff}
+.panel{background:#fff;border:1px solid #e0e8f3;box-shadow:0 5px 18px #243d6810}
+.stats article{background:linear-gradient(145deg,#fff,#f5f8ff);border:1px solid #dce6f5;box-shadow:0 4px 14px #243d680c}
+.stats article:nth-child(4n+1){border-top:3px solid #2871ed}
+.stats article:nth-child(4n+2){border-top:3px solid #8a55df}
+.stats article:nth-child(4n+3){border-top:3px solid #12a58a}
+.stats article:nth-child(4n+4){border-top:3px solid #ed9a35}
+.stats span{color:#64748b}
+.stats strong{color:#193b70}
+.dashboard-kpis article:nth-child(1){background:linear-gradient(145deg,#eaf2ff,#fff);border-color:#cbdcff}
+.dashboard-kpis article:nth-child(2){background:linear-gradient(145deg,#f1edff,#fff);border-color:#ded2ff}
+.dashboard-kpis article:nth-child(3){background:linear-gradient(145deg,#fff3e4,#fff);border-color:#ffe0bd}
+.dashboard-kpis article:nth-child(4){background:linear-gradient(145deg,#e6f8f1,#fff);border-color:#c7ecdc}
+.dashboard-kpis article:nth-child(1) strong{color:#2160e8}
+.dashboard-kpis article:nth-child(2) strong{color:#7650d5}
+.dashboard-kpis article:nth-child(3) strong{color:#c56b13}
+.dashboard-kpis article:nth-child(4) strong{color:#07845e}
+.dashboard-panel-head h3{color:#1b3764}
+.dashboard-live-label{background:#e5f7ef;color:#08784f;border:1px solid #bdebd5;border-radius:999px;padding:5px 9px}
+.primary,.btn-primary{background:linear-gradient(110deg,#2160e8,#604be8);color:#fff;border-color:#2160e8;box-shadow:0 3px 9px #2160e822}
+.primary:hover,.btn-primary:hover{filter:brightness(1.05)}
+.secondary,.btn-secondary{background:#edf3ff;color:#2455a7;border-color:#cbdcf8}
+input,select,textarea,.product-form input,.product-form select,.product-form textarea,#banner-form input,#coupon-form input,#coupon-form select,#settings-form input,#settings-form textarea,#customer-search,.login-panel input{color:#17243a;border-color:#d7e1ef}
+input:focus,select:focus,textarea:focus{outline:2px solid #7ba5f7;outline-offset:1px}
+.order-row,.manage-row{border-color:#dce5f2;box-shadow:0 3px 12px #243d6809}
+.quick-links button{border-color:#d2def0;color:#2455a7;background:#f4f8ff}
+.color-image-manager{background:#f2f7ff;border-color:#d6e4f8}
+.product-form{border-color:#dce5f2}
+.order-detail{border-color:#cbdcf4;box-shadow:0 8px 24px #173b7314}
+.order-detail section{background:#f3f7ff;border-color:#dce7f8}
+#order-detail.os-modal:not([hidden]){border-color:#cbdcf4;box-shadow:0 0 0 100vmax rgba(24,38,54,.52),0 12px 40px #173b7330}
+#fraud-check-modal.os-modal:not([hidden]){border-color:#cbdcf4;box-shadow:0 0 0 100vmax rgba(24,38,54,.52),0 12px 40px #173b7330}
+#fraud-check-modal .os-fraud-controls button{background:#2160e8}
+button,a,.nav-link{transition:background .18s ease,border-color .18s ease,transform .18s ease}
+button:focus-visible,a:focus-visible{outline:2px solid #5688ef;outline-offset:2px}
+@media(max-width:760px){
+ .sidebar{background:linear-gradient(140deg,#edf3ff,#f4efff 65%,#eef8f7)}
+ .menu-item{background:#fff}
+ .menu-item.active{background:linear-gradient(110deg,#2160e8,#604be8)}
+ .page-heading{background:linear-gradient(115deg,#e8f1ff,#f0edff 60%,#e8f8f4)}
+}
