@@ -174,8 +174,8 @@ function fraudSummary(order){
  const r=order.fraud_check_result||{},data=r.data||r.result?.data||r.result||{},summary=data.totalSummary||data.total_summary||r.totalSummary||{};
  let total=Number(summary.total??summary.total_parcel??0),success=Number(summary.success??summary.success_parcel??0),cancel=Number(summary.cancel??summary.cancelled_parcel??0);
  if(!total)for(const v of Object.values(data)){if(!v||typeof v!=="object")continue;total+=Number(v.total_parcel??v.total??0);success+=Number(v.success_parcel??v.success??0);cancel+=Number(v.cancelled_parcel??v.cancel??v.cancelled??0);}
- const ratio=Number(r.success_ratio??summary.success_ratio??summary.successRate??(total?success/total*100:NaN));
- return{total,success,cancel,ratio:Number.isFinite(ratio)?ratio:null,risk:String(order.fraud_risk_level||r.risk_level||r.riskLevel||"").toLowerCase()};
+ const ratio=Number(r.success_ratio??data.success_ratio??summary.success_ratio??summary.successRate??(total?success/total*100:NaN));
+ return{total,success,cancel,ratio:Number.isFinite(ratio)?ratio:null,risk:String(order.fraud_risk_level||r.risk_verdict?.level||data.risk_verdict?.level||r.risk_level||r.riskLevel||"").toLowerCase()};
 }
 function fraudCardHtml(order){
  const s=fraudSummary(order),status=String(order.fraud_check_status||"not_checked").toLowerCase();
