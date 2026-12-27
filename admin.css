@@ -506,3 +506,43 @@ body.dark .os-fraud-controls input,body.dark .os-fraud-result .bdcourier-summary
 body.dark #fraud-check-modal.os-modal:not([hidden]){background:#111d2e;border-color:#29364a;color:#edf2fa}
 body.dark #fraud-check-modal .os-fraud-controls input{background:#172438;border-color:#29364a;color:#edf2fa}
 body.dark #fraud-check-modal .os-fraud-result .bdcourier-summary article{background:#172438;border-color:#29364a}
+
+
+/* FABZORA Admin — premium monochrome typography and icon system */
+:root{--ink:#111;--muted:#666;--paper:#f4f4f4;--line:#dedede;--accent:#111}
+html,body{background:#f4f4f4;color:#111;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+body{color:#111}
+.top,.admin-header,.sidebar,.admin-sidebar{background:#fff}
+.brand,.brand span,.eyebrow{color:#111}
+.panel,.card,.stat-card,.dashboard-card,.order-card,.product-card,.modal-content{border-color:#dedede}
+.panel,.card,.stat-card,.dashboard-card{background:#fff;box-shadow:0 5px 20px rgba(0,0,0,.045)}
+h1,h2,h3,h4,strong,.info-value,.order-id,.order-number{color:#111}
+p,.muted,small,.eyebrow{color:#666}
+.primary,.btn-primary,.active,.nav-link.active{background:#111!important;color:#fff!important;border-color:#111!important}
+.secondary,.btn-secondary{background:#eee!important;color:#111!important;border:1px solid #ddd!important}
+input,select,textarea{color:#111!important;border-color:#d5d5d5!important;border-radius:8px}
+input:focus,select:focus,textarea:focus{outline:2px solid #111!important;outline-offset:1px}
+.order-status,.status,.badge{background:#eee!important;color:#222!important}
+.status-pending,.status-confirmed,.status-shipped,.status-delivered,.status-cancelled{background:#eee!important;color:#222!important}
+.order-card,.product-card{background:#fff!important;box-shadow:0 4px 16px #0000000a!important}
+#fraud-check-modal .os-fraud-controls button{background:#111!important;color:#fff!important}
+#fraud-check-modal .os-fraud-result .bdcourier-summary article{background:#f5f5f5!important;border-color:#dedede!important}
+button,a,.nav-link{transition:background .18s ease,border-color .18s ease,transform .18s ease}
+button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:2px}
+
+/* Icons aligned with section names */
+.panel-head h2,.section-heading h2,.page-heading h2{display:flex;align-items:center;gap:9px}
+.panel-head h2:before,.section-heading h2:before,.page-heading h2:before{
+ content:"";display:inline-grid;place-items:center;flex:0 0 30px;width:30px;height:30px;
+ border:1px solid #dedede;border-radius:9px;background:#f5f5f5;color:#111;font-size:15px;font-weight:800
+}
+#dashboard .panel-head h2:before,[data-section="dashboard"] h2:before{content:"⌂"}
+#orders-panel .panel-head h2:before,[data-section="orders"] h2:before{content:"▤"}
+#products-panel .panel-head h2:before,[data-section="products"] h2:before{content:"▣"}
+#inventory-panel .panel-head h2:before,[data-section="inventory"] h2:before{content:"▥"}
+#customers-panel .panel-head h2:before,[data-section="customers"] h2:before{content:"♙"}
+#courier-panel .panel-head h2:before,[data-section="courier"] h2:before{content:"⇢"}
+#banner-panel .panel-head h2:before,[data-section="banners"] h2:before{content:"▧"}
+#reports-panel .panel-head h2:before,[data-section="reports"] h2:before{content:"▥"}
+#settings-panel .panel-head h2:before,[data-section="settings"] h2:before{content:"⚙"}
+@media(max-width:600px){.panel-head h2:before,.section-heading h2:before,.page-heading h2:before{width:27px;height:27px;flex-basis:27px;font-size:13px}}
