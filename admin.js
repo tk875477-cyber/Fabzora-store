@@ -146,6 +146,7 @@ function renderOrderDetail(id){
  '<div class="confirmation-message"><strong>কনফার্মেশন SMS</strong><p>'+escapeHtml(smsText)+'</p><button type="button" data-copy-confirmation="'+o.id+'">লেখাটি কপি করুন</button></div>'+
  '<div class="detail-actions"><button type="button" class="confirm-order-btn" data-confirm-order="'+o.id+'">অর্ডার কনফার্ম</button><button type="button" data-cancel-order="'+o.id+'">অর্ডার বাতিল</button></div>'+
  (String(o.status||"").toLowerCase()==="confirmed"&&!o.tracking_id?'<div class="detail-actions"><button type="button" class="primary" data-send-pathao="'+o.id+'">Send to Pathao</button></div>':"");
+ const close=document.createElement("button");close.type="button";close.dataset.closeOrder="";close.className="os-modal-close";close.textContent="Close";box.appendChild(close);
  const statusSelect=box.querySelector('#detail-status');if(statusSelect)statusSelect.value=String(o.status||'pending').toLowerCase();
  document.body.classList.add("os-modal-open");box.querySelector("[data-close-order]")?.focus();
 }
