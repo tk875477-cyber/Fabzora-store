@@ -482,3 +482,27 @@ body.os-modal-open{overflow:hidden}
 @media(max-width:420px){.os-fraud-controls{align-items:stretch;flex-direction:column}.os-fraud-controls button{width:100%}}
 body.dark .os-fraud-check{background:#111d2e;border-color:#29364a;color:#edf2fa}
 body.dark .os-fraud-controls input,body.dark .os-fraud-result .bdcourier-summary article{background:#172438;border-color:#29364a;color:#edf2fa}
+
+/* Compact standalone fraud checker modal, matching Order View */
+#fraud-check-modal.os-modal:not([hidden]){position:fixed;z-index:10002;top:50%;left:50%;transform:translate(-50%,-50%);width:min(92vw,480px);max-height:86vh;overflow:auto;margin:0;padding:20px;background:#fff;color:#17212f;border:1px solid #e1e5e9;border-radius:18px;box-shadow:0 0 0 100vmax rgba(24,38,54,.52),0 12px 40px #0003}
+#fraud-check-modal .detail-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+#fraud-check-modal .detail-head h3{margin:0;font-size:18px}
+#fraud-check-modal .detail-head small{display:block;color:#64748b;margin-top:4px}
+#fraud-check-modal .detail-head button{border:1px solid #d8dce2;background:#fff;color:#17212f;border-radius:9px;padding:8px 13px;font:inherit}
+#fraud-check-modal .fraud-modal-label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
+#fraud-check-modal .os-fraud-controls{display:flex;gap:8px}
+#fraud-check-modal .os-fraud-controls input{flex:1;min-width:0;height:42px;border:1px solid #cbd5e1;border-radius:9px;padding:0 11px;font-size:15px;background:#fff;color:#172033}
+#fraud-check-modal .os-fraud-controls button{height:42px;border:0;border-radius:9px;padding:0 14px;background:#173b73;color:#fff;font-weight:750;font-size:12px;white-space:nowrap}
+#fraud-check-modal .os-fraud-result{margin-top:14px;font-size:12px;overflow-wrap:anywhere}
+#fraud-check-modal .os-fraud-result:empty{display:none}
+#fraud-check-modal .os-fraud-result .bdcourier-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#fraud-check-modal .os-fraud-result .bdcourier-summary article{padding:10px;border-radius:9px;background:#f7faff;border:1px solid #e4eaf2}
+#fraud-check-modal .os-fraud-result .bdcourier-summary span{display:block;color:#64748b;font-size:10px}
+#fraud-check-modal .os-fraud-result .bdcourier-summary strong{display:block;margin-top:4px;font-size:16px}
+#fraud-check-modal .os-fraud-result .bdcourier-table-wrap{overflow-x:auto}
+#fraud-check-modal .os-fraud-result .bdcourier-table{width:100%;border-collapse:collapse;font-size:11px}
+#fraud-check-modal .os-fraud-result .bdcourier-table th,#fraud-check-modal .os-fraud-result .bdcourier-table td{padding:7px;border-bottom:1px solid #e5eaf1;text-align:left}
+@media(max-width:420px){#fraud-check-modal.os-modal:not([hidden]){padding:16px;width:92vw}#fraud-check-modal .os-fraud-controls{flex-direction:column}#fraud-check-modal .os-fraud-controls button{width:100%}}
+body.dark #fraud-check-modal.os-modal:not([hidden]){background:#111d2e;border-color:#29364a;color:#edf2fa}
+body.dark #fraud-check-modal .os-fraud-controls input{background:#172438;border-color:#29364a;color:#edf2fa}
+body.dark #fraud-check-modal .os-fraud-result .bdcourier-summary article{background:#172438;border-color:#29364a}
