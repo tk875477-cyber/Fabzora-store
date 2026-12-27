@@ -390,3 +390,17 @@ body.dark #orders-panel .fraud-order-card{background:#111d2e;border-color:#29364
 body.dark #orders-panel .fraud-order-stats>div{background:#172438;border-color:#29364a}
 body.dark #orders-panel .fraud-order-stats small,body.dark #orders-panel .fraud-order-phone{color:#9aa8bd}
 @media(max-width:420px){#orders-panel .fraud-order-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Manual phone-number search in each order card */
+#orders-panel .fraud-order-card{margin:12px 0;padding:12px;border:1px solid #dce5ef;border-radius:12px;background:#f8fbff;color:#172033}
+#orders-panel .fraud-order-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#orders-panel .fraud-order-top strong{font-size:13px;font-weight:800}
+#orders-panel .fraud-order-phone{font-size:11px;color:#64748b;margin:5px 0 9px}
+#orders-panel .fraud-search-row{display:flex;gap:8px;align-items:center}
+#orders-panel .fraud-phone-input{width:100%;min-width:0;height:38px;padding:0 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#172033;font-size:14px}
+#orders-panel .fraud-check-button{white-space:nowrap;min-height:38px;padding:7px 12px;border:1px solid #cbd8e8;background:#fff;color:#173b73;border-radius:8px;font-size:11px;font-weight:800}
+#orders-panel .fraud-report-summary{font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}
+#orders-panel .fraud-error{display:block;color:#b42318;font-size:11px;margin-top:7px}
+body.dark #orders-panel .fraud-order-card{background:#111d2e;border-color:#29364a;color:#edf2fa}
+body.dark #orders-panel .fraud-phone-input{background:#172438;border-color:#29364a;color:#edf2fa}
+@media(max-width:380px){#orders-panel .fraud-search-row{align-items:stretch;flex-direction:column}#orders-panel .fraud-check-button{width:100%}}
