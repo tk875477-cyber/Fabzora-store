@@ -122,7 +122,7 @@ let fabOrders=[];
 let selectedFabOrder=null;
 let orderRealtimeChannel=null;
 let orderRefreshTimer=null;
-let activeOrderFilter="all";
+
 const orderFilterDefs=[["all","All"],["pending","Pending"],["confirmed","Confirmed"],["shipped","Shipped"],["delivered","Delivered"],["cancelled","Cancelled"]];
 function orderStatusLabel(status){return({pending:"Pending COD",confirmed:"Confirmed",shipped:"Shipped",delivered:"Delivered",cancelled:"Cancelled"})[String(status||"pending").toLowerCase()]||String(status||"Unknown");}
 function orderTime(value){
