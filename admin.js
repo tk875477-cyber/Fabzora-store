@@ -217,8 +217,7 @@ function renderOrders(){
   const total=Number(o.total??o.total_amount??0),delivery=orderDelivery(o),discount=Number(o.discount_amount||0);
   const phone=String(o.phone||""),area=orderArea(o),displayAddress=orderAddressDisplay(o);
   const subtotal=items.reduce((sum,i)=>sum+Number(i.price||0)*Number(i.quantity||1),0);
-  const dateText=o.created_at?new Date(o.created_at).toLocaleString("bn-BD",{day:"2-digit",month:"shorfraudCardHtml(o)+
-   t",year:"numeric",hour:"2-digit",minute:"2-digit"}):"";
+  const dateText=o.created_at?new Date(o.created_at).toLocaleString("bn-BD",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"";
   const itemHtml=items.map(i=>{
    const qty=Number(i.quantity||1),price=Number(i.price||0),name=i.product_name||i.name||"Product";
    const variant=[i.color,i.size].filter(Boolean).join(" · "),image=orderProductImage(i);
@@ -236,6 +235,11 @@ function renderOrders(){
     '<div><div class="info-label">ORDERED PRODUCTS</div>'+(itemHtml||'<div class="product-meta">কোনো পণ্যের তথ্য পাওয়া যায়নি</div>')+'</div>'+
     '<div><div class="info-label">PAYMENT SUMMARY</div><div class="money"><span>Subtotal</span><b>'+money(subtotal)+'</b></div><div class="money"><span>Delivery</span><b>'+money(delivery)+'</b></div><div class="money"><span>Coupon / Discount</span><b>−'+money(discount)+'</b></div><div class="money total"><span>Total COD</span><b>'+money(total)+'</b></div></div>'+
    '</div>'+
+   '<section class="fraud-order-card"><div class="fraud-order-top"><strong>🛡 BDCourier Fraud Checker</strong><span class="fraud-status fraud-'+esc(String(o.fraud_check_status||"not_checked"))+'">'+esc(o.fraud_check_status||"Not checked")+'</span></div>'+
+    '<div class="fraud-order-phone">Customer number: '+esc(phone||"—")+'</div>'+
+    '<div class="fraud-search-row"><input class="fraud-phone-input" type="tel" inputmode="tel" value="'+esc(phone)+'" placeholder="01XXXXXXXXX" aria-label="Fraud check phone number" data-fraud-phone="'+esc(o.id)+'"><button type="button" class="action fraud-check-button" data-order-action="fraud-check" data-id="'+esc(o.id)+'">Search number</button></div>'+
+    (o.fraud_check_result?'<div class="fraud-report-summary">'+esc(JSON.stringify(o.fraud_check_result).slice(0,450))+'</div>':'')+
+    (o.fraud_check_error?'<small class="fraud-error">'+esc(o.fraud_check_error)+'</small>':'')+'</section>'+
    '<div class="order-actions">'+
     '<button type="button" class="action green" data-order-action="confirm" data-id="'+esc(o.id)+'" '+(!canConfirm?'disabled':'')+'>✓ Confirm</button>'+
     (canSendPathao?'<button type="button" class="action primary" data-order-action="send-pathao" data-id="'+esc(o.id)+'">↗ Send to Pathao</button>':'')+
@@ -301,9 +305,18 @@ document.getElementById("orders-list")?.addEventListener("click",async e=>{
  const order=fabOrders.find(o=>String(o.id)===String(b.dataset.id));if(!order)return;
  const action=b.dataset.orderAction;
  if(action==="fraud-check"){
-  b.disabled=true;b.textContent="Checking…";
-  try{const {data,error}=await db.functions.invoke("automatic-fraud-check",{body:{order_id:order.id}});if(error)throw error;if(data?.error)throw new Error(data.error);await loadOrders();}
-  catch(err){alert("Fraud Check হয়নি: "+(err.message||"API error"));b.disabled=false;b.textContent="↻ Check number";}
+  const card=b.closest("[data-order-card]");
+  const phoneInput=card?.querySelector("[data-fraud-phone]");
+  const phone=String(phoneInput?.value||"").trim();
+  if(!phone){alert("যে নাম্বারটি চেক করতে চান সেটি লিখুন।");phoneInput?.focus();return;}
+  b.disabled=true;b.textContent="Searching…";
+  try{
+   const {data,error}=await db.functions.invoke("automatic-fraud-check",{body:{order_id:order.id,phone}});
+   if(error)throw error;
+   if(data?.error)throw new Error(data.error);
+   await loadOrders();
+   if(data?.status==="failed")alert(data.error||"BDCourier check failed");
+  }catch(err){alert("Fraud Check হয়নি: "+(err.message||"API error"));b.disabled=false;b.textContent="Search number";}
   return;
  }
  if(action==="send-pathao"){
