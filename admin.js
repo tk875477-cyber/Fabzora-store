@@ -4,6 +4,7 @@ const loginPanel=document.getElementById("admin-login"),adminContent=document.ge
 const loginForm=document.getElementById("admin-login-form"),loginMessage=document.getElementById("login-message");
 const form=document.getElementById("product-form"),list=document.getElementById("products-list");
 let products=[];let currentImages=[];let currentColorImages={};let currentSizeGuideImage="";let activeOrderFilter="all";
+let categoryGuideRows=[];let currentCategoryGuideImage="";
 function showMessage(el,msg){el.textContent=msg;}
 async function loadDomainHosting(){
  const message=document.getElementById("domain-hosting-message"),box=document.getElementById("cloudflare-domain-list");
@@ -40,6 +41,61 @@ document.getElementById("add-domain-btn")?.addEventListener("click",async()=>{
 
 function resetForm(){form.reset();form.elements.id.value="";form.hidden=true;currentImages=[];currentColorImages={};currentSizeGuideImage="";document.getElementById("photo-preview").innerHTML="";document.getElementById("size-guide-preview").innerHTML="";document.getElementById("size-guide-file").value="";document.getElementById("remove-size-guide").hidden=true;form.elements.size_guide_type.value="";document.getElementById("size-guide-status").textContent="ছবি না দিলে Website-এ Size Guide অপশন দেখাবে না।";document.getElementById("color-image-fields").innerHTML="";showMessage(document.getElementById("form-message"),"");}
 function rowToProduct(p){return{id:p.id,name:p.name,category:p.cat||"Men",price:p.price,sale_price:p.old_price||"",description:p.descr||"",sizes:Array.isArray(p.sizes)?p.sizes:[],colors:Array.isArray(p.colors)?p.colors:[],color_images:p.color_images&&typeof p.color_images==="object"?p.color_images:{},stock_quantity:Number(p.stock_quantity||0),image:p.img||"",images:Array.isArray(p.images)&&p.images.length?p.images:(p.img?[p.img]:[]),size_guide_image:p.size_guide_image||"",size_guide_type:p.size_guide_type||""};}
+
+async function loadCategoryGuides(){
+ const select=document.getElementById("category-guide-select");if(!select)return;
+ const message=document.getElementById("category-guide-message");
+ const{data,error}=await db.from("categories").select("id,name,slug,size_guide_image,size_guide_type").order("name",{ascending:true});
+ if(error){message.textContent="Category load হয়নি: "+error.message;return;}
+ categoryGuideRows=data||[];
+ select.innerHTML='<option value="">ক্যাটাগরি নির্বাচন করুন</option>'+categoryGuideRows.map(c=>'<option value="'+c.id+'">'+esc(c.name)+'</option>').join("");
+ renderSelectedCategoryGuide();
+}
+function renderSelectedCategoryGuide(){
+ const id=document.getElementById("category-guide-select")?.value;
+ const category=categoryGuideRows.find(c=>String(c.id)===String(id));
+ const type=document.getElementById("category-guide-type"),preview=document.getElementById("category-guide-preview"),remove=document.getElementById("category-guide-remove"),file=document.getElementById("category-guide-file"),msg=document.getElementById("category-guide-message");
+ currentCategoryGuideImage=category?.size_guide_image||"";
+ if(type)type.value=category?.size_guide_type||"";
+ if(file)file.value="";
+ if(preview)preview.innerHTML=currentCategoryGuideImage?'<img src="'+esc(currentCategoryGuideImage)+'" alt="Category Size Guide">':"";
+ if(remove)remove.hidden=!currentCategoryGuideImage;
+ if(msg)msg.textContent=category?(currentCategoryGuideImage?"বর্তমান Category Size Guide যুক্ত আছে।":"এই ক্যাটাগরিতে এখনো Size Guide নেই।"):"প্রথমে ক্যাটাগরি নির্বাচন করুন।";
+}
+document.getElementById("category-guide-select")?.addEventListener("change",renderSelectedCategoryGuide);
+document.getElementById("category-guide-file")?.addEventListener("change",e=>{
+ const file=e.target.files?.[0],preview=document.getElementById("category-guide-preview"),msg=document.getElementById("category-guide-message");
+ if(!file){preview.innerHTML=currentCategoryGuideImage?'<img src="'+esc(currentCategoryGuideImage)+'" alt="Category Size Guide">':"";return;}
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){e.target.value="";msg.textContent="JPG, PNG বা WebP ছবি দিন; সর্বোচ্চ 5 MB।";return;}
+ preview.innerHTML="";const img=document.createElement("img");img.src=URL.createObjectURL(file);img.alt="New Category Size Guide";preview.appendChild(img);msg.textContent=file.name+" · "+(file.size/1024/1024).toFixed(2)+" MB";
+});
+document.getElementById("category-guide-save")?.addEventListener("click",async()=>{
+ const id=document.getElementById("category-guide-select").value,category=categoryGuideRows.find(c=>String(c.id)===String(id)),file=document.getElementById("category-guide-file").files?.[0],type=document.getElementById("category-guide-type").value,button=document.getElementById("category-guide-save"),msg=document.getElementById("category-guide-message");
+ if(!category){msg.textContent="আগে ক্যাটাগরি নির্বাচন করুন।";return;}
+ if(!file&&!currentCategoryGuideImage){msg.textContent="আগে Size Guide ছবি নির্বাচন করুন।";return;}
+ if(!type){msg.textContent="Chart Type নির্বাচন করুন।";return;}
+ button.disabled=true;msg.textContent="ছবি আপলোড হচ্ছে…";
+ let image=currentCategoryGuideImage;
+ if(file){
+  const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg",path="category-size-guides/"+Date.now()+"-"+crypto.randomUUID()+"."+ext;
+  const{error:uploadError}=await db.storage.from("product-images").upload(path,file,{upsert:false,contentType:file.type});
+  if(uploadError){button.disabled=false;msg.textContent="Upload ব্যর্থ: "+uploadError.message;return;}
+  image=db.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+ }
+ const{error}=await db.from("categories").update({size_guide_image:image,size_guide_type:type}).eq("id",category.id);
+ button.disabled=false;
+ if(error){msg.textContent="Save হয়নি: "+error.message;return;}
+ category.size_guide_image=image;category.size_guide_type=type;currentCategoryGuideImage=image;document.getElementById("category-guide-file").value="";
+ renderSelectedCategoryGuide();msg.textContent="সফল! "+category.name+" Category Size Guide সংরক্ষিত হয়েছে।";
+});
+document.getElementById("category-guide-remove")?.addEventListener("click",async()=>{
+ const id=document.getElementById("category-guide-select").value,category=categoryGuideRows.find(c=>String(c.id)===String(id)),button=document.getElementById("category-guide-remove"),msg=document.getElementById("category-guide-message");
+ if(!category||!currentCategoryGuideImage)return;
+ if(!confirm(category.name+" Category Size Guide সরাবেন?"))return;
+ button.disabled=true;const{error}=await db.from("categories").update({size_guide_image:null,size_guide_type:null}).eq("id",category.id);button.disabled=false;
+ if(error){msg.textContent="Remove হয়নি: "+error.message;return;}
+ category.size_guide_image=null;category.size_guide_type=null;currentCategoryGuideImage="";renderSelectedCategoryGuide();msg.textContent="Category Size Guide সরানো হয়েছে।";
+});
 
 async function loadHomepageBanner(){
  const img=document.getElementById("banner-current-image"),empty=document.getElementById("banner-current-empty"),msg=document.getElementById("banner-message"),del=document.getElementById("banner-delete-btn");
@@ -89,7 +145,7 @@ document.getElementById("banner-delete-btn")?.addEventListener("click",async()=>
  button.disabled=false;msg.textContent="Homepage Banner সরানো হয়েছে।";await loadHomepageBanner();
 });
 
-async function checkAdmin(session){if(!session){loginPanel.hidden=false;adminContent.hidden=true;return;}const{data,error}=await db.from("profiles").select("id,role").eq("id",session.user.id).maybeSingle();if(error){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"Profile check failed: "+error.message);return;}if(!data){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"No profile row found for logged-in UID: "+session.user.id);return;}if(data.role!=="admin"){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"Profile found, but role is: "+String(data.role)+". Expected admin.");return;}loginPanel.hidden=true;adminContent.hidden=false;await loadProducts();await loadOrders();setupOrderRealtime();await loadDomainHosting();await loadVisitorAnalytics();await loadHomepageBanner();}
+async function checkAdmin(session){if(!session){loginPanel.hidden=false;adminContent.hidden=true;return;}const{data,error}=await db.from("profiles").select("id,role").eq("id",session.user.id).maybeSingle();if(error){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"Profile check failed: "+error.message);return;}if(!data){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"No profile row found for logged-in UID: "+session.user.id);return;}if(data.role!=="admin"){loginPanel.hidden=false;adminContent.hidden=true;showMessage(loginMessage,"Profile found, but role is: "+String(data.role)+". Expected admin.");return;}loginPanel.hidden=true;adminContent.hidden=false;await loadProducts();await loadCategoryGuides();await loadOrders();setupOrderRealtime();await loadDomainHosting();await loadVisitorAnalytics();await loadHomepageBanner();}
 
 function analyticsTime(value){return value?new Date(value).toLocaleTimeString("bn-BD",{hour:"2-digit",minute:"2-digit"}):"";}
 async function loadVisitorAnalytics(){
