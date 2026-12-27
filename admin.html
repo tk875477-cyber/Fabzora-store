@@ -70,6 +70,16 @@
 <div id="order-filters" class="order-filters" aria-label="Order status filters"></div>
 <div id="orders-list"><p class="empty">Loading orders…</p></div>
 </section>
+<section class="panel" id="category-size-guide-panel">
+ <div class="panel-head"><div><p class="eyebrow">CATEGORY SIZE GUIDE</p><h2>Category Size Charts</h2></div></div>
+ <p class="upload-hint">একটি ক্যাটাগরি নির্বাচন করে তার Size Chart ছবি আপলোড করুন। ওই ক্যাটাগরির যেসব প্রোডাক্টে আলাদা Size Guide নেই, সেখানে এই চার্ট দেখাবে।</p>
+ <label>Category নির্বাচন করুন<select id="category-guide-select"><option value="">Loading categories…</option></select></label>
+ <label>Chart Type<select id="category-guide-type"><option value="">Select chart type</option><option value="Hoodie">Hoodie</option><option value="Polo">Polo</option><option value="T-shirt">T-shirt</option><option value="Winter">Winter</option></select></label>
+ <label>Size Guide Image<input id="category-guide-file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+ <div id="category-guide-preview" class="photo-preview-grid"></div>
+ <div class="form-actions"><button id="category-guide-save" class="primary" type="button">Save Category Size Guide</button><button id="category-guide-remove" class="secondary" type="button" hidden>Remove</button></div>
+ <p id="category-guide-message" class="upload-hint" role="status">প্রথমে ক্যাটাগরি নির্বাচন করুন।</p>
+</section>
 <section class="panel" id="products-panel"><div class="panel-head"><div><p class="eyebrow">YOUR CATALOGUE & INVENTORY</p><h2>Products & Stock</h2></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="seed-demo-products" class="secondary" type="button">＋ Add / Update 22 Products</button><button id="add-toggle" class="primary">＋ Add product</button></div></div>
 <form id="product-form" class="product-form" hidden><input type="hidden" name="id">
 <label>Product name<input name="name" required placeholder="e.g. Classic Cotton Tee"></label>
