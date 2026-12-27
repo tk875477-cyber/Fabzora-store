@@ -448,8 +448,8 @@ function openFraudCheck(orderId){
 document.getElementById("orders-list")?.addEventListener("click",e=>{
  const button=e.target.closest("[data-fraud-open]");if(button)openFraudCheck(button.dataset.fraudOpen);
 });
-document.getElementById("fraud-check-modal")?.addEventListener("click",async e=>{
- const modal=e.currentTarget;
+document.addEventListener("click",async e=>{
+ const modal=e.target.closest("#fraud-check-modal");if(!modal)return;
  if(e.target.closest("[data-close-fraud]")){modal.hidden=true;document.body.classList.remove("os-modal-open");return;}
  const button=e.target.closest("[data-fraud-run]");if(!button)return;
  const phone=(modal.querySelector("#fraud-modal-phone")?.value||"").trim(),result=modal.querySelector("#fraud-modal-result");
