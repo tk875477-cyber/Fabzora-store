@@ -463,3 +463,22 @@ body.os-modal-open{overflow:hidden}
 .order-search-wrap input{flex:1 1 auto;min-width:0;max-width:none!important;height:50px;border-radius:13px!important;background:#fff!important}
 .order-search-wrap #refresh-orders{flex:0 0 auto;min-height:50px;border-radius:13px;padding:10px 15px}
 @media(max-width:560px){.order-filters{gap:9px!important}.order-filters button{font-size:14px!important;padding:10px 15px!important;min-height:46px!important}.order-search-wrap{gap:8px}.order-search-wrap input{font-size:13px!important}.order-search-wrap #refresh-orders{font-size:13px;padding:9px 11px}}
+
+.os-fraud-check{margin-top:12px;padding:12px;border:1px solid #d7e0eb;border-radius:12px;background:#f7faff}
+.os-fraud-head{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:9px}
+.os-fraud-head b{font-size:13px}.os-fraud-head small{font-size:11px;color:#64748b}
+.os-fraud-controls{display:flex;gap:8px;align-items:center}
+.os-fraud-controls input{flex:1;min-width:0;height:39px;border:1px solid #cbd5e1;border-radius:8px;padding:0 10px;font-size:14px;background:#fff;color:#172033}
+.os-fraud-controls button{height:39px;border:0;border-radius:8px;padding:0 13px;background:#173b73;color:white;font-weight:750;font-size:12px;white-space:nowrap}
+.os-fraud-controls button:disabled{opacity:.55}.os-fraud-result{margin-top:9px;font-size:12px;overflow-wrap:anywhere}.os-fraud-result:empty{display:none}
+.os-fraud-result .bdcourier-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.os-fraud-result .bdcourier-summary article{padding:9px;border-radius:8px;background:#fff;border:1px solid #e4eaf2}
+.os-fraud-result .bdcourier-summary span{display:block;color:#64748b;font-size:10px}
+.os-fraud-result .bdcourier-summary strong{display:block;margin-top:3px;font-size:15px}
+.os-fraud-result .bdcourier-risk{margin:8px 0;font-weight:700}.os-fraud-result .bdcourier-table-wrap{overflow-x:auto}
+.os-fraud-result .bdcourier-table{width:100%;border-collapse:collapse;font-size:11px}
+.os-fraud-result .bdcourier-table th,.os-fraud-result .bdcourier-table td{padding:6px;border-bottom:1px solid #e5eaf1;text-align:left}
+.os-fraud-result .bdcourier-raw{white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto}
+@media(max-width:420px){.os-fraud-controls{align-items:stretch;flex-direction:column}.os-fraud-controls button{width:100%}}
+body.dark .os-fraud-check{background:#111d2e;border-color:#29364a;color:#edf2fa}
+body.dark .os-fraud-controls input,body.dark .os-fraud-result .bdcourier-summary article{background:#172438;border-color:#29364a;color:#edf2fa}
