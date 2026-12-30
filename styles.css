@@ -1677,3 +1677,38 @@ dialog.product-image-zoom[open] .product-image-zoom-tools{
   bottom:18px!important;
   transform:translateX(-50%)!important;
 }
+
+
+/* FABZORA compact cart popup: keep the cart comfortably sized on every screen. */
+.cart-drawer{
+  left:50%!important;
+  right:auto!important;
+  top:50%!important;
+  width:min(430px,calc(100vw - 32px))!important;
+  height:min(620px,calc(100dvh - 80px))!important;
+  max-height:82dvh!important;
+  padding:22px!important;
+  border:1px solid var(--line)!important;
+  border-radius:16px!important;
+  box-shadow:0 22px 70px rgba(0,0,0,.22)!important;
+  transform:translate(-50%,-46%) scale(.97)!important;
+  opacity:0!important;
+  visibility:hidden!important;
+  transition:transform .25s ease,opacity .25s ease,visibility .25s ease!important;
+}
+.cart-drawer.open{
+  transform:translate(-50%,-50%) scale(1)!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+@media(max-width:600px){
+  .cart-drawer{
+    width:calc(100vw - 28px)!important;
+    height:min(600px,78dvh)!important;
+    max-height:78dvh!important;
+    padding:18px!important;
+    border-radius:14px!important;
+  }
+  .cart-drawer .drawer-head h2{font-size:21px!important}
+  .cart-drawer .cart-items{min-height:0}
+}
