@@ -1,0 +1,38 @@
+/* Mobile scroll performance: preserve the visual theme while reducing costly compositing. */
+@media (max-width: 760px) {
+  /* Blur on fixed/sticky surfaces can force repeated full-screen repainting while scrolling. */
+  .site-header.reference-header,
+  .reference-category-nav,
+  .fabzora-bottom-nav {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  /* Keep translucent styling, but avoid per-frame blur and heavy layered shadows. */
+  #product-grid .product-card,
+  .product-card,
+  #shop-by-category .category-card,
+  .category-card,
+  .product-tag,
+  .product-badge,
+  .discount-badge,
+  .stock-badge,
+  #shop-by-category .category-card strong {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: 0 2px 8px rgba(25, 35, 45, .06) !important;
+  }
+
+  /* Avoid animating image transforms during normal scrolling. */
+  #product-grid .product-image img,
+  #shop-by-category .category-card img {
+    transition: none !important;
+  }
+
+  /* Let the browser skip painting off-screen decorative sections where supported. */
+  .fz-voyage-footer,
+  .reference-footer {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 520px;
+  }
+}
