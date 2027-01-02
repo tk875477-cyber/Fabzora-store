@@ -128,7 +128,7 @@ document.getElementById("banner-upload-btn")?.addEventListener("click",async()=>
  const bannerRow={image_url:url,image_path:path,original_width:dimensions.width,original_height:dimensions.height,updated_at:new Date().toISOString()};
  const saved=old?.id?await db.from("banner_settings").update(bannerRow).eq("id",old.id):await db.from("banner_settings").insert(bannerRow);
  if(saved.error){button.disabled=false;msg.textContent="Banner URL সেভ হয়েছে, কিন্তু image details সংরক্ষণ হয়নি: "+saved.error.message;await loadHomepageBanner();return;}
- const {error:publishError}=await db.from("banners").upsert({id:1,title:"Admin Homepage Banner",image_url:url,is_active:true});
+ const {error:publishError}=await db.from("banners").insert({title:"Admin Homepage Banner",image_url:url,link_url:null,is_active:true});
  if(publishError){button.disabled=false;msg.textContent="Website Banner publish হয়নি: "+publishError.message;return;}
  if(old?.image_path&&old.image_path!==path)await db.storage.from("fabzora-banners").remove([old.image_path]);
  button.disabled=false;input.value="";document.getElementById("banner-preview-image").hidden=true;
