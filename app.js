@@ -1,6 +1,6 @@
 const pageParams=new URLSearchParams(location.search);const pathParts=location.pathname.split("/").filter(Boolean);const collectionParam=pathParts[0]==="collections"?(pathParts[1]||""):(pageParams.get("collection")||"");let products=[];let categories=[];let activeFilter=collectionParam||"All";let searchTerm=pageParams.get("search")||"";if(collectionParam){document.body.classList.add("collection-view");}let cart=(()=>{try{return JSON.parse(localStorage.getItem("fabzora-cart")||"[]");}catch{return [];}})();
 const db=window.fabzoraSupabase;
-const money=n=>"৳"+Number(n||0).toLocaleString("en-BD");
+const money=n=>"TK "+Number(n||0).toLocaleString("en-BD");
 const grid=document.getElementById("product-grid");
 function fromRow(p){const discounted=Number(p.sale_price||0);const base=Number(p.price||0);const image=p.img||p.image_url||"https://placehold.co/600x800?text=Fabzora";return{id:p.id,name:p.name,category:String(p.cat||p.category||p.category_id||"Other"),price:discounted>0?discounted:base,oldPrice:discounted>0?base:Number(p.old_price||0),description:p.descr||p.description||"",tag:p.descr||p.description||"",image,images:Array.isArray(p.images)&&p.images.length?p.images:(image?[image]:[]),sizes:Array.isArray(p.sizes)?p.sizes:[],colors:Array.isArray(p.colors)?p.colors:[]};}
 function safeText(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
