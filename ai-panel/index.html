@@ -58,11 +58,12 @@ async function sendChat(mode){
  if(!message)return;
  addChatMessage(mode,'me',message);input.value='';send.disabled=true;status.textContent='AI উত্তর তৈরি করছে…';
  try{
-  let prompt=message;
+  const previous=chatState[mode].slice(-6).map(m=>(m.role==='user'?'Customer':'AI')+': '+m.text).join('\n').slice(-260);
+  let prompt=(previous?'Previous conversation (context only): '+previous+'\n':'')+'Latest message: '+message.slice(0,900);
   if(mode==='boss'){
    const {data:{session}}=await sb.auth.getSession();if(!session)throw new Error('Admin session নেই। আবার Login করুন।');
    const snapshot=await getBossSnapshot();
-   prompt='You are now speaking privately with the authenticated FABZORA business owner (Boss), not a customer. Reply in Bangla unless Boss uses another language. Be concise, practical and direct. Use only the live business snapshot below for factual answers. Explain that order totals cover at most the latest 100 records and include pending orders; do not call that net revenue. Never invent data. This is a read-only assistant: do not claim to change products, stock, orders, settings or send messages. Do not expose customer personal data.\nLIVE BUSINESS SNAPSHOT: '+JSON.stringify(snapshot)+'\nBOSS MESSAGE: '+message;
+   prompt='You are now speaking privately with the authenticated FABZORA business owner (Boss), not a customer. Reply in Bangla unless Boss uses another language. Be concise, practical and direct. Use only the live business snapshot below for factual answers. Explain that order totals cover at most the latest 100 records and include pending orders; do not call that net revenue. Never invent data. This is a read-only assistant: do not claim to change products, stock, orders, settings or send messages. Do not expose customer personal data.\nLIVE BUSINESS SNAPSHOT: '+JSON.stringify(snapshot).slice(0,430)+'\nPREVIOUS CHAT: '+previous.slice(-180)+'\nLATEST BOSS MESSAGE: '+message.slice(0,430);
    status.textContent='Live business snapshot যুক্ত করে উত্তর তৈরি হচ্ছে…';
   }
   const d=await callAgent(prompt,null);const answer=d.reply||'কোনো উত্তর পাওয়া যায়নি।';chatState[mode].push({role:'user',text:message},{role:'assistant',text:answer});addChatMessage(mode,'ai',answer);status.textContent=mode==='boss'?'Admin session verified · Live snapshot used · Read-only':'Customer simulation · No order saved';
