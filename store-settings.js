@@ -19,7 +19,7 @@ window.fabzoraSettingsPromise=(async()=>{
     host.replaceChildren();
     const slides=(Array.isArray(banners)?banners:[]).filter(b=>{try{return !!b.image_url&&["https:","http:"].includes(new URL(b.image_url).protocol);}catch{return false;}});
     if(slides.length){
-     host.style.cssText="position:relative;display:block;overflow:hidden;width:100%;aspect-ratio:1200/460;line-height:0;background:#f4f4f4";
+     host.style.cssText="position:relative;display:block;overflow:hidden;width:100%;aspect-ratio:16/9;line-height:0;background:#f4f4f4";
      const track=document.createElement("div");track.style.cssText="display:flex;width:100%;height:100%;transition:transform .55s ease";
      slides.forEach((b,i)=>{
       const frame=document.createElement("div");frame.style.cssText="flex:0 0 100%;width:100%;height:100%;position:relative";
