@@ -128,6 +128,8 @@ document.getElementById("banner-upload-btn")?.addEventListener("click",async()=>
  const bannerRow={image_url:url,image_path:path,original_width:dimensions.width,original_height:dimensions.height,updated_at:new Date().toISOString()};
  const saved=old?.id?await db.from("banner_settings").update(bannerRow).eq("id",old.id):await db.from("banner_settings").insert(bannerRow);
  if(saved.error){button.disabled=false;msg.textContent="Banner URL সেভ হয়েছে, কিন্তু image details সংরক্ষণ হয়নি: "+saved.error.message;await loadHomepageBanner();return;}
+ const {error:publishError}=await db.from("banners").upsert({id:1,title:"Admin Homepage Banner",image_url:url,is_active:true});
+ if(publishError){button.disabled=false;msg.textContent="Website Banner publish হয়নি: "+publishError.message;return;}
  if(old?.image_path&&old.image_path!==path)await db.storage.from("fabzora-banners").remove([old.image_path]);
  button.disabled=false;input.value="";document.getElementById("banner-preview-image").hidden=true;
  msg.textContent="সফল! Homepage Banner আপলোড হয়েছে। Website refresh করলেই দেখা যাবে।";
@@ -141,6 +143,8 @@ document.getElementById("banner-delete-btn")?.addEventListener("click",async()=>
  const{error}=await db.from("storefront_settings").delete().eq("key","cover_image_url");
  if(error){button.disabled=false;msg.textContent="Banner remove হয়নি: "+error.message;return;}
  if(old?.id)await db.from("banner_settings").delete().eq("id",old.id);
+ const {error:bannerError}=await db.from("banners").delete().eq("id",1).eq("title","Admin Homepage Banner");
+ if(bannerError){button.disabled=false;msg.textContent="Website Banner remove হয়নি: "+bannerError.message;return;}
  if(old?.image_path)await db.storage.from("fabzora-banners").remove([old.image_path]);
  button.disabled=false;msg.textContent="Homepage Banner সরানো হয়েছে।";await loadHomepageBanner();
 });
