@@ -58,8 +58,11 @@ async function sendChat(mode){
  if(!message)return;
  addChatMessage(mode,'me',message);input.value='';send.disabled=true;status.textContent='AI উত্তর তৈরি করছে…';
  try{
-  const previous=chatState[mode].slice(-6).map(m=>(m.role==='user'?'Customer':'AI')+': '+m.text).join('\n').slice(-260);
-  let prompt='RESPONSE STYLE RULES: Reply only to the latest message and relevant conversation context. Never ask “কেমন আছেন?” or “আপনি কেমন আছেন?” and never add small talk, filler, repeated greetings, or unrelated follow-up questions. If the customer explicitly greets with “আসসালামু আলাইকুম” (including spelling variations), reply “ওয়ালাইকুম আসসালাম” briefly, then address any product/order question in the same message. If there is no greeting, do not greet. For product questions, answer directly with the matching live catalog product details; do not ask which color when the customer already specified or showed it. Keep the answer short and natural.\\n'+(previous?'Previous conversation (context only): '+previous+'\\n':'')+'Latest message: '+message.slice(0,900);
+  const previous=mode==='boss'?chatState[mode].slice(-6).map(m=>(m.role==='user'?'Boss':'AI')+': '+m.text).join('\n').slice(-260):'';
+  if(mode==='customer'&&/^(?:আসসালামু\s+আলাইকুম|আসসালামু\s+আলাইকুম\s+ভাই|assalamu\s+alaikum|salam|সালাম)[।.!\s]*$/i.test(message)){
+   const answer='ওয়ালাইকুম আসসালাম। FABZORA-তে স্বাগতম।';chatState.customer.push({role:'user',text:message},{role:'assistant',text:answer});addChatMessage(mode,'ai',answer);status.textContent='Customer simulation · No order saved';send.disabled=false;input.focus();return;
+  }
+  let prompt='RESPONSE STYLE RULES: The LATEST CUSTOMER MESSAGE is the only question to answer. Ignore earlier customer topics and earlier AI replies unless the latest message clearly uses a pronoun or direct reference that requires them. Never repeat an earlier answer just because it appears in chat history. Never ask “কেমন আছেন?” or “আপনি কেমন আছেন?” and never add small talk, filler, repeated greetings, or unrelated follow-up questions. If the customer explicitly greets with “আসসালামু আলাইকুম” in a message containing another request, reply “ওয়ালাইকুম আসসালাম” briefly, then answer that request. If there is no greeting, do not greet. For product questions, answer only from the live catalog; do not claim a product exists unless it appears there. Do not ask which color when the customer already specified or showed it. Keep the answer short and natural.\nLATEST CUSTOMER MESSAGE: '+message.slice(0,900);
   if(mode==='boss'){
    const {data:{session}}=await sb.auth.getSession();if(!session)throw new Error('Admin session নেই। আবার Login করুন।');
    const snapshot=await getBossSnapshot();
