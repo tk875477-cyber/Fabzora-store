@@ -510,3 +510,50 @@ canvas {
 /* Reduce the footer developer credit name size. */
 .fz-footer-bottom .developer-credit,.fz-footer-bottom .developer-credit a{font-size:9px!important;line-height:1.5!important}
 @media(max-width:760px){.fz-footer-bottom .developer-credit,.fz-footer-bottom .developer-credit a{font-size:8px!important;line-height:1.4!important}}
+
+
+/* VOYAGE reference product cards — homepage catalogue only */
+#product-grid .product-card{
+  display:flex!important;flex-direction:column!important;gap:0!important;
+  padding:0!important;margin:0!important;border:0!important;border-radius:8px!important;
+  overflow:hidden!important;background:transparent!important;box-shadow:none!important;
+}
+#product-grid .product-image{
+  width:100%!important;aspect-ratio:7/8!important;height:auto!important;
+  max-height:none!important;background:#eee3d5!important;border-radius:8px 8px 0 0!important;
+  overflow:hidden!important;
+}
+#product-grid .product-image img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center!important;
+}
+#product-grid .product-meta{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:4px!important;min-height:0!important;
+  margin:0!important;padding:10px 4px 12px!important;text-align:center!important;
+  background:linear-gradient(180deg,#f7f1e6 0%,#f2ecdf 100%)!important;
+  border-radius:0 0 8px 8px!important;color:#29251f!important;
+}
+#product-grid .product-meta strong{
+  display:block!important;min-height:0!important;width:100%!important;
+  font-family:'Libre Baskerville',Georgia,serif!important;font-size:clamp(10px,1.05vw,14px)!important;
+  font-style:italic!important;font-weight:700!important;line-height:1.35!important;
+  color:#33291f!important;text-align:center!important;
+  white-space:normal!important;overflow:visible!important;
+}
+#product-grid .product-meta>span{
+  display:flex!important;align-items:baseline!important;justify-content:center!important;
+  flex-wrap:wrap!important;gap:5px!important;margin:0!important;min-height:0!important;
+  font-family:'Libre Baskerville',Georgia,serif!important;font-size:clamp(11px,1.1vw,15px)!important;
+  font-weight:700!important;line-height:1.35!important;color:#171713!important;
+}
+#product-grid .product-meta del{
+  margin:0!important;color:#777267!important;font-size:.88em!important;font-weight:400!important;
+}
+#product-grid .product-category{display:none!important}
+@media(max-width:760px){
+ #product-grid{gap:20px 10px!important}
+ #product-grid .product-meta{padding:9px 3px 11px!important;gap:3px!important}
+ #product-grid .product-meta strong{font-size:11px!important;line-height:1.4!important}
+ #product-grid .product-meta>span{font-size:12px!important;gap:4px!important}
+}
