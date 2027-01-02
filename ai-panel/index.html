@@ -34,7 +34,7 @@ function addChatMessage(mode,who,text){
 }
 function resetChat(mode){
  chatState[mode]=[];$(mode+'Messages').innerHTML='';
- addChatMessage(mode,'ai',mode==='customer'?'আসসালামু আলাইকুম! FABZORA-তে স্বাগতম। কী জানতে চান?':'আসসালামু আলাইকুম Boss! FABZORA-এর ব্যবসা, অর্ডার ও স্টক সম্পর্কে জিজ্ঞেস করুন।');
+ addChatMessage(mode,'ai',mode==='customer'?'পণ্য, দাম, স্টক বা অর্ডার সম্পর্কে জানতে মেসেজ করুন।':'FABZORA-এর ব্যবসা, অর্ডার বা স্টক সম্পর্কে সরাসরি প্রশ্ন করুন।');
  $(mode+'Status').textContent='নতুন আলাদা কথোপকথন শুরু হয়েছে।';
 }
 async function getBossSnapshot(){
@@ -59,11 +59,11 @@ async function sendChat(mode){
  addChatMessage(mode,'me',message);input.value='';send.disabled=true;status.textContent='AI উত্তর তৈরি করছে…';
  try{
   const previous=chatState[mode].slice(-6).map(m=>(m.role==='user'?'Customer':'AI')+': '+m.text).join('\n').slice(-260);
-  let prompt=(previous?'Previous conversation (context only): '+previous+'\n':'')+'Latest message: '+message.slice(0,900);
+  let prompt='RESPONSE STYLE RULES: Reply only to the latest message and relevant conversation context. Never ask “কেমন আছেন?” or “আপনি কেমন আছেন?” and never add small talk, filler, repeated greetings, or unrelated follow-up questions. If the customer explicitly greets with “আসসালামু আলাইকুম” (including spelling variations), reply “ওয়ালাইকুম আসসালাম” briefly, then address any product/order question in the same message. If there is no greeting, do not greet. For product questions, answer directly with the matching live catalog product details; do not ask which color when the customer already specified or showed it. Keep the answer short and natural.\\n'+(previous?'Previous conversation (context only): '+previous+'\\n':'')+'Latest message: '+message.slice(0,900);
   if(mode==='boss'){
    const {data:{session}}=await sb.auth.getSession();if(!session)throw new Error('Admin session নেই। আবার Login করুন।');
    const snapshot=await getBossSnapshot();
-   prompt='You are now speaking privately with the authenticated FABZORA business owner (Boss), not a customer. Reply in Bangla unless Boss uses another language. Be concise, practical and direct. Use only the live business snapshot below for factual answers. Explain that order totals cover at most the latest 100 records and include pending orders; do not call that net revenue. Never invent data. This is a read-only assistant: do not claim to change products, stock, orders, settings or send messages. Do not expose customer personal data.\nLIVE BUSINESS SNAPSHOT: '+JSON.stringify(snapshot).slice(0,430)+'\nPREVIOUS CHAT: '+previous.slice(-180)+'\nLATEST BOSS MESSAGE: '+message.slice(0,430);
+   prompt='You are now speaking privately with the authenticated FABZORA business owner (Boss), not a customer. Reply in Bangla unless Boss uses another language. Be concise, practical and direct. Never ask “কেমন আছেন?” or add greetings, small talk, filler, or unrelated follow-up questions; answer the Boss’s exact request directly. Use only the live business snapshot below for factual answers. Explain that order totals cover at most the latest 100 records and include pending orders; do not call that net revenue. Never invent data. This is a read-only assistant: do not claim to change products, stock, orders, settings or send messages. Do not expose customer personal data.\nLIVE BUSINESS SNAPSHOT: '+JSON.stringify(snapshot).slice(0,430)+'\nPREVIOUS CHAT: '+previous.slice(-180)+'\nLATEST BOSS MESSAGE: '+message.slice(0,430);
    status.textContent='Live business snapshot যুক্ত করে উত্তর তৈরি হচ্ছে…';
   }
   const d=await callAgent(prompt,null);const answer=d.reply||'কোনো উত্তর পাওয়া যায়নি।';chatState[mode].push({role:'user',text:message},{role:'assistant',text:answer});addChatMessage(mode,'ai',answer);status.textContent=mode==='boss'?'Admin session verified · Live snapshot used · Read-only':'Customer simulation · No order saved';
