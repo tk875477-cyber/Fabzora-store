@@ -4,7 +4,7 @@ window.fabzoraSettingsPromise=(async()=>{
  // Start homepage banner loading alongside the settings request to avoid a serial network waterfall.
  const isHomePage=location.pathname === "/" || /\/index\.html$/i.test(location.pathname);
  const homepageBannersPromise=isHomePage
-  ? db.from("banners").select("id,title,image_url,link_url").eq("is_active",true).order("created_at",{ascending:false})
+  ? db.from("banners").select("id,title,image_url,link_url").eq("is_active",true).order("created_at",{ascending:false}).limit(1)
   : Promise.resolve({data:null,error:null});
  const {data,error}=await db.from("settings").select("data").eq("id",1).maybeSingle();
  if(error){console.warn("Store settings unavailable",error);return {};}
@@ -16,11 +16,12 @@ window.fabzoraSettingsPromise=(async()=>{
    const {data:banners,error:bannerError}=await homepageBannersPromise;
    if(bannerError) throw bannerError;
    if(Array.isArray(banners)&&banners.length){
+    host.replaceChildren();
     const host=document.getElementById("fabzora-home-banners")||document.createElement("section");
     host.id="fabzora-home-banners";
     host.setAttribute("aria-label","Homepage banners");
     // Show only the newest active homepage banner; keep category links directly below it.
-    banners.slice(0,1).forEach(b=>{
+    banners.forEach(b=>{
      if(!b.image_url)return;
      let imageUrl="";try{const u=new URL(b.image_url);if(["https:","http:"].includes(u.protocol))imageUrl=u.href;}catch{}
      if(!imageUrl)return;
