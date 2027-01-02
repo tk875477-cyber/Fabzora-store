@@ -62,6 +62,13 @@ async function sendChat(mode){
   if(mode==='customer'&&/^(?:আসসালামু\s+আলাইকুম|আসসালামু\s+আলাইকুম\s+ভাই|assalamu\s+alaikum|salam|সালাম)[।.!\s]*$/i.test(message)){
    const answer='ওয়ালাইকুম আসসালাম। FABZORA-তে স্বাগতম।';chatState.customer.push({role:'user',text:message},{role:'assistant',text:answer});addChatMessage(mode,'ai',answer);status.textContent='Customer simulation · No order saved';send.disabled=false;input.focus();return;
   }
+  if(mode==='customer'&&/^(?:M|L|XL|XXL|S|মি|এল|এক্সএল)$/i.test(message)&&/কোন সাইজ|সাইজ নিতে চান|which size/i.test(chatState.customer.slice(0,-1).filter(m=>m.role==='assistant').slice(-1)[0]?.text||'')){
+   const prior=chatState.customer.slice(0,-1).filter(m=>m.role==='assistant').slice(-1)[0]?.text||'';
+   const productMatch=prior.match(/(?:North Face|Real Madrid)[^।.!?]*/i);
+   const product=productMatch?productMatch[0].trim():'আপনার নির্বাচিত পণ্য';
+   const answer='আপনার নির্বাচিত সাইজ: '+message.toUpperCase()+'. অর্ডার করার ২টি উপায়:\\n১) Messenger-এ অর্ডার: '+product+' — সাইজ '+message.toUpperCase()+'. অর্ডার সম্পন্ন করতে একসাথে আপনার পূর্ণ নাম, মোবাইল নম্বর এবং এলাকা/গ্রাম, থানা/উপজেলা ও জেলা পাঠান। এরপর অর্ডারের সারাংশ দেখিয়ে আপনার চূড়ান্ত সম্মতি নেওয়া হবে।\\n২) ওয়েবসাইটে অর্ডার: https://fabzora.shop/checkout.html';
+   chatState.customer.push({role:'user',text:message},{role:'assistant',text:answer});addChatMessage(mode,'ai',answer);status.textContent='Customer simulation · No order saved';send.disabled=false;input.focus();return;
+  }
   if(mode==='customer'&&/(?:অর্ডার|order|কিনতে চাই|কিনবো|কিনব|নিতে চাই|নিবো|নেবো|buy|purchase)/i.test(message)){
    const answer='অবশ্যই! অর্ডার করার ২টি উপায়:\n১) Messenger-এ অর্ডার: পণ্যের নাম, সাইজ ও রং (যদি প্রযোজ্য হয়), পূর্ণ নাম, মোবাইল নম্বর এবং এলাকা/গ্রাম, থানা/উপজেলা ও জেলা পাঠান। অর্ডার চূড়ান্ত করার আগে আপনাকে সারাংশ দেখিয়ে নিশ্চিত করা হবে।\n২) ওয়েবসাইটে অর্ডার: https://fabzora.shop/checkout.html';chatState.customer.push({role:'user',text:message},{role:'assistant',text:answer});addChatMessage(mode,'ai',answer);status.textContent='Customer simulation · No order saved';send.disabled=false;input.focus();return;
   }
